@@ -1,0 +1,19 @@
+# Previous versions of this site, frozen as static snapshots in static/archive/<year>/.
+# To archive the current site before a redesign, see AGENTS.md ("Archiving a version").
+- year: 2026
+  title: Nuxt, SQLite and an admin panel
+  stack: [Nuxt 4, Vue, SQLite, GSAP, Raspberry Pi]
+  note: >-
+    Built in my final year of uni. It had a full in-app CMS and the first live
+    GitHub ticker. The admin panel was still too much work to keep it fresh,
+    which is why this version has none.
+  path: /archive/2026/
+  cover: /archive/covers/2026.webp
+- year: 2025
+  title: React, stars and waves
+  stack: [React, CSS, GitHub Pages]
+  note: >-
+    My first proper portfolio, built over two weeks while I was a first-year
+    engineering student. Hosted on GitHub Pages.
+  path: /archive/2025/
+  cover: /archive/covers/2025.webp

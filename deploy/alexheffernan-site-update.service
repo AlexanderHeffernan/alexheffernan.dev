@@ -1,0 +1,6 @@
+[Unit]
+Description=Publish alexheffernan.dev from main
+
+[Service]
+Type=oneshot
+ExecStart=%h/alexheffernan-site/repo/deploy/update.sh

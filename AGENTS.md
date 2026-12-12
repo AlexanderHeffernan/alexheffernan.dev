@@ -1,0 +1,113 @@
+# alexheffernan.dev
+
+Alex Heffernan's personal site. SvelteKit 3 (Svelte 5 runes), adapter-node, no database, no CMS.
+**All content is plain files in `content/`.** Updating the site means editing a file, checking it, and shipping.
+
+Alex will usually ask for things like "add X to my site", "I shipped Y", "turn this thread into a post".
+Do the whole job: write it, verify it renders, commit, and (if he's asked you to ship) push.
+
+## Content map
+
+| What | File | Notes |
+| --- | --- | --- |
+| Intro, outlook, experience, education, links | `content/profile.yaml` | Keep the intro to two sentences. `headline` is for the social preview. |
+| Projects | `content/projects/<slug>.md` | Front matter + Markdown body. Schema below. |
+| Writing | `content/writing/<slug>.md` | Front matter + Markdown body. Schema below. |
+| Previous portfolios | `content/archive.yaml` + `static/archive/<year>/` | Static snapshots, never edited. |
+| Images | `static/projects/`, `static/writing/<slug>/`, `static/images/` | WebP, max 1600px wide (`magick in.png -resize '1600x1600>' -quality 82 out.webp`). |
+
+Everything is bundled at build time, so a change only goes live after a build and deploy.
+
+### Project front matter
+
+```yaml
+title: Stoke
+tagline: One line, what it is for the user.      # card + OG image
+description: >-                                    # 1–3 sentences, meta description + llms.txt
+  ...
+date: 2026-10                                      # YYYY-MM it started; list is sorted by this
+status: live                                       # live | beta | alpha | in-progress | archived
+kind: macOS & Windows app · Open source            # "Open source", "app", "CLI", "game" drive the filters
+featured: 3                                        # optional; home shows featured 1–6 as equal cards. Keep 6 max, renumber others.
+accent: '#3ddc84'                                  # brand colour; tints the card and the generated cover
+cover: /projects/stoke.webp                        # optional 1440x900 screenshot; without one, src/lib/Cover.svelte draws artwork from accent + kind
+icon: /logos/stoke.webp                           # optional; show the app icon until hover or keyboard focus reveals the cover
+github: AlexanderHeffernan/Stoke                   # prevents duplicates in Fresh on GitHub
+links: { site: https://..., repo: https://..., writing: /writing/... }
+stack: [Tauri, Rust, TypeScript]
+metrics:                                           # optional, 2 or 4 items, shown on the project page only
+  - { value: 124k, label: requests in 30 days }
+```
+
+Body: who it's for, the problem, what was hard, what's interesting. Short is fine for small projects.
+To capture a cover: `agent-browser set viewport 1440 900 1`, open the live site, screenshot, convert to WebP.
+
+New public GitHub repos with a description show up under "Fresh on GitHub" on /projects automatically. Write a project file when one deserves a story.
+
+### Post front matter
+
+```yaml
+title: ...
+description: ...            # the dek; also meta description and RSS
+date: 2026-11-29
+updated: 2026-12-01         # optional
+tags: [AI, Agents]
+cover: /writing/<slug>/cover.webp   # optional
+coverAlt: ...
+draft: true                 # optional; hidden everywhere until removed
+```
+
+Body starts at the first paragraph (no `# Title`). `##` for sections.
+
+## Alex's voice (read before writing any words)
+
+Source: his X/LinkedIn history in LastPeek (`lastpeek` MCP: `list_drafts`) and his feedback on drafts. When in doubt, pull a few recent posts and match them.
+
+- Plain, specific, first person. Kiwi-casual, not corporate. Short sentences.
+- Say what happened and why it mattered to a real person. Concrete numbers he's okayed.
+- Small edits to his own words, not rewrites. If he gave rough notes, tighten them, don't replace them.
+- **Never**: hype words (game-changer, revolutionary, unleash, supercharge), "procurement", "putting tokens to use", "it's not X, it's Y" constructions, em dashes in headlines, emoji in UI, hashtags, sales pitches for Autohive or Amp.
+- Don't name teammates, customers, internal codenames, PR numbers or internal metrics unless Alex says so. Autohive's internal usage data is private.
+- He likes Amp a lot but this site is about *his* work. Don't parrot Amp's own lines ("company of the future", "features are meaningless"). Show it through what he ships.
+- No emoji.
+- Don't lead with commit counts, streaks or contribution stats. They aren't what this site is about.
+
+## Common requests
+
+- **"I shipped X"** → update the project's file (status, body, `links`, cover).
+- **"New project X"** → project file and cover screenshot (or just an `accent`). Ask before making it featured.
+- **"Write a post about …"** → draft in `content/writing/` with `draft: true`, show Alex the rendered page, remove `draft` when he approves. Offer to draft the X/LinkedIn post in LastPeek.
+- **"New job / role"** → `profile.yaml` experience (newest first; roles newest first), `intro`, `role`, and the JSON-LD `jobTitle`/`worksFor` in `src/routes/+page.svelte`.
+
+## Archiving a version
+
+Before a redesign: build and run the current site, then snapshot it into `static/archive/<year>/` with scripts stripped and links rewritten under that prefix with `scripts/snapshot-site.py` (run `npm run build && PORT=4310 node build`, then pass the base URL, the year and every page path). Add a cover to `static/archive/covers/` and an entry to `content/archive.yaml`. Snapshots are `noindex`.
+
+## Live data
+
+Keep GitHub data public only. If GitHub fails, the ticker links to Alex’s profile and the projects page hides “Fresh on GitHub”.
+
+## SEO
+
+Every page uses `src/lib/Seo.svelte` (title, description, canonical, OG/Twitter, JSON-LD). OG cards are generated at build time in `src/routes/og/[...path]/+server.ts`. `sitemap.xml`, `rss.xml`, `robots.txt` and `llms.txt` are generated from `content/`, so new content is picked up automatically. Keep descriptions under ~160 characters where possible and write real `coverAlt` text.
+
+## Checks before shipping
+
+```sh
+npm run check     # types + svelte
+npm run build     # must succeed; prerenders posts, projects, OG images, feeds
+```
+
+Then look at the changed page in a browser (dev server: `amp orb services ensure`, portal "alexheffernan.dev (dev)") at desktop and 390px wide. For new content, view the OG image under `build/prerendered/og/`.
+
+## Code conventions
+
+- Import from `#lib/...` (SvelteKit 3), with `.ts` extensions for TypeScript modules.
+- Design tokens live in `src/app.css` (`--accent`, `--display`, etc.). Reuse `.card`, `.chip`, `.button`, `.eyebrow`, `.status`, `[data-reveal]`.
+- Respect `prefers-reduced-motion`. No new dependencies without a reason.
+- Keep pages fast: prerender anything that only changes on deploy, load live data in the browser.
+- Keep Alex’s portrait clear and undistorted. Check both sunset and night in `src/lib/Harbour.svelte` when changing the hero.
+
+## Deploy
+
+See `deploy/README.md`. Pushing to `main` publishes within about a minute.

@@ -1,0 +1,114 @@
+# Who Alex is. Edit this file to change the hero, experience, education and links.
+# Read AGENTS.md (voice rules) before changing any wording.
+
+name: Alexander Heffernan
+shortName: Alex Heffernan
+role: AI software engineer
+location: Wellington, New Zealand
+timeZone: Pacific/Auckland
+email: heffernan.alexander@icloud.com
+url: https://alexheffernan.dev
+
+# The hero. `accent` is drawn in the ember gradient on its own line.
+headline:
+  plain: I build with AI,
+  accent: and help people do the same.
+
+# One statement about Alex, under the headline. Two sentences at most.
+intro: >-
+  I’m a software engineer at Autohive. I’m fascinated by what small teams can already achieve with AI, and I want to build the tools that let us aim even higher.
+
+# Used for search results, social cards and llms.txt.
+description: >-
+  Alex Heffernan is an AI software engineer in Wellington, New Zealand. He works
+  on Autohive's AI agent platform and builds open-source developer tools, apps
+  and games.
+
+links:
+  github: https://github.com/AlexanderHeffernan
+  x: https://x.com/AlexH2035
+  linkedin: https://www.linkedin.com/in/alexander-heffernan
+  resume: /resume.pdf
+
+# Newest first. Roles within a company newest first. `cover` is a portrait image:
+# a team photo, or the company's share image padded to 1200x1500. `accent` is the company's brand colour
+# and tints the card; `logo` is a small square mark shown by the name.
+experience:
+  - company: Autohive
+    url: https://autohive.com
+    cover: /experience/autohive.webp
+    coverAlt: Me with the Autohive interns
+    logo: /logos/autohive.png
+    accent: '#ffd21f'
+    location: Wellington, NZ
+    roles:
+      - title: AI Software Engineer
+        start: 2026-11
+      - title: AI Agent Developer
+        start: 2025-11
+        end: 2026-02
+    summary: >-
+      Autohive is a platform for building and running AI agents. I started out
+      building agents on it, and now I work on the platform itself.
+    highlights:
+      - I work on the chat interface, the .NET backend and how we connect to language models.
+      - I’m working on letting people choose the kind of work they need an agent to do without having to keep up with every model release.
+      - Shipped 10+ marketplace agents and integrations with Xero, Facebook, Instagram, Nano Banana Pro and Veo 3.1.
+    stack: [C#, .NET, TypeScript, LLMs, Agents]
+
+  - company: HomeStagedIT
+    url: https://homestagedit.com
+    cover: /experience/homestagedit.webp
+    logo: /logos/homestagedit.svg
+    accent: '#6d765d'
+    location: Wellington, NZ (remote)
+    roles:
+      - title: Software Engineer (contract)
+        start: 2024-03
+    summary: >-
+      Software for home staging companies. I work directly with the CEO and the
+      teams who use it every day.
+    highlights:
+      - Designed and built the .NET API behind their mobile app, which now handles around 124k requests a month.
+      - Led the redesign of their core platform.
+    stack: [C#, .NET, SQL Server, Azure, Vue]
+
+  - company: External Reporting Board (XRB)
+    url: https://www.xrb.govt.nz
+    cover: /experience/xrb.webp
+    logo: /logos/xrb.webp
+    accent: '#5a9a35'
+    location: Wellington, NZ
+    roles:
+      - title: Website Administrator
+        start: 2020-12
+        end: 2024-03
+    summary: >-
+      My first job, at 15. I ran the public website day to day and helped with
+      its 2022 redesign alongside internal teams and outside developers.
+    highlights: []
+    stack: [Silverstripe, HTML, CSS]
+
+# Same idea: `accent` is the school's colour, `logo` its crest, `photo` a portrait-ish image.
+education:
+  - school: Victoria University of Wellington
+    degree: Bachelor of Engineering with Honours in Software Engineering
+    honours: First Class Honours
+    logo: /logos/vuw.png
+    accent: '#1f7a55'
+    photo: /education/honours-poster.webp
+    photoAlt: My ENGR489 honours project poster, An API for the Incremental Modernisation of HomeStagedIT
+    photoLink: /education/honours-poster-full.webp
+    detail: Specialised in Artificial Intelligence. Dean's List in 2023 and 2024.
+    start: 2023
+    end: 2026
+  - school: St Patrick's College Silverstream
+    degree: NCEA Level 3 with Excellence
+    honours: Dux, first in school
+    logo: /logos/st-pats.png
+    accent: '#5fb0cf'
+    photo: /education/st-pats-dux.webp
+    photoAlt: Alex in his St Patrick's College blazer behind the Dux cup and his 2022 awards
+    detail: Digital technology, maths, English, economics, history and accounting.
+    start: 2018
+    end: 2022

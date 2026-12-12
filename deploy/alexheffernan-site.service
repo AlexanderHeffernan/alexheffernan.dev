@@ -1,0 +1,14 @@
+[Unit]
+Description=alexheffernan.dev (SvelteKit, port 3000)
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/alexheffernan-site/live
+EnvironmentFile=-%h/alexheffernan-site/.env
+Environment=PORT=3000 ORIGIN=https://alexheffernan.dev NODE_ENV=production
+ExecStart=/usr/bin/node build
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target

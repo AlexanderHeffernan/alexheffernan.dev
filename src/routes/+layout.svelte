@@ -1,0 +1,189 @@
+<script lang="ts">
+	import '../app.css';
+	import displayFont from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
+	import bodyFont from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
+	import Icon from '#lib/Icon.svelte';
+	import Mark from '#lib/Mark.svelte';
+	import FirstLight from '#lib/FirstLight.svelte';
+	import { setTheme } from '#lib/theme.ts';
+	import { reveal, relative, formatDate, prepareImages } from '#lib/reveal.ts';
+	import { onMount } from 'svelte';
+	import { page } from '$app/state';
+	import type { LayoutProps } from './$types';
+
+	let { data, children }: LayoutProps = $props();
+	const { profile, archive, updated } = $derived(data);
+
+	// Pages are prerendered, so the relative time is worked out in the browser.
+	let updatedText = $state('');
+	let floating = $state(false);
+	let open = $state(false);
+	let toggle: HTMLButtonElement;
+	let clock = $state<Record<string, string>>({});
+	let override = $state<boolean>();
+	const theme = setTheme({
+		get hour() { return Number(clock.hour); },
+		get minute() { return clock.minute; },
+		get weekday() { return clock.weekday; },
+		get automatic() { return override === undefined; },
+		get night() { return override ?? (this.hour < 6 || this.hour >= 20); },
+		toggle(event) {
+			override = !theme.night;
+			if (!('registerProperty' in CSS) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+			const scene = (event.currentTarget as HTMLElement).closest('.scene, .studio')!;
+			const target = scene.querySelector<HTMLElement>(override ? '.horizon.night' : '.horizon.day')!;
+			const { left, top, width, height } = target.getBoundingClientRect();
+			const x = event.detail ? event.clientX - left : width * .486;
+			const y = event.detail ? event.clientY - top : height * .334;
+			const feather = Math.min(150, width * .18);
+			const radius = Math.hypot(Math.max(x, width - x), Math.max(y, height - y)) + feather;
+			const mask = `radial-gradient(circle at var(--wave-x) var(--wave-y), black calc(var(--wave-radius) - ${feather}px), transparent var(--wave-radius))`;
+
+			// Retarget from the painted edge, even when clicks arrive faster than a frame.
+			const moving = scene.querySelector<HTMLElement>('.horizon[data-wave]');
+			const layer = moving ?? target;
+			const style = getComputedStyle(layer);
+			const from = (key: string, fallback: number) => moving ? style.getPropertyValue(key) : `${fallback}px`;
+			const start = { '--wave-radius': from('--wave-radius', 0), '--wave-x': from('--wave-x', x), '--wave-y': from('--wave-y', y) };
+			const end = { '--wave-radius': layer === target ? `${radius}px` : '0px', '--wave-x': `${x}px`, '--wave-y': `${y}px` };
+			const distance = Math.abs(parseFloat(end['--wave-radius']) - parseFloat(start['--wave-radius']));
+			moving?.getAnimations()[0]?.cancel();
+			layer.dataset.wave = '';
+			layer.style.maskImage = mask;
+			const wave = layer.animate([start, end].map(frame => ({ ...frame, zIndex: 2 })), {
+				fill: 'forwards',
+				duration: moving ? 120 + 650 * Math.min(distance / radius, 1) : 1050,
+				easing: moving ? 'cubic-bezier(.16,.53,.32,1)' : 'cubic-bezier(.28,.14,.29,1)'
+			});
+			wave.onfinish = () => {
+				if (wave.playState !== 'finished') return;
+				layer.style.removeProperty('mask-image');
+				delete layer.dataset.wave;
+				wave.cancel();
+			};
+		}
+	});
+	$effect(() => { document.documentElement.classList.toggle('night', theme.night); });
+	onMount(() => {
+		const formatter = new Intl.DateTimeFormat('en-GB', { timeZone: profile.timeZone, hour: '2-digit', minute: '2-digit', weekday: 'short' });
+		const update = () => {
+			clock = Object.fromEntries(formatter.formatToParts(new Date()).map(({ type, value }) => [type, value]));
+		};
+		update();
+		const timer = setInterval(update, 10000);
+		updatedText = relative(updated);
+		const cleanup = prepareImages();
+		return () => { clearInterval(timer); cleanup(); };
+	});
+
+	const home = $derived(page.url.pathname === '/3d' ? '/3d' : '/');
+	const nav = [
+		{ href: '/#projects', index: '/projects', label: 'Projects' },
+		{ href: '/#experience', label: 'Experience' },
+		{ href: '/#education', label: 'Education' },
+		{ href: '/#writing', index: '/writing', label: 'Writing' }
+	];
+</script>
+
+<svelte:window onscroll={() => floating = scrollY > 24}
+	onkeydown={(e) => { if (open && e.key === 'Escape') { open = false; toggle.focus(); } }}
+	onpointerdown={(e) => { if (!(e.target as Element).closest('.nav')) open = false; }} />
+
+<svelte:head>
+	<link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin="anonymous" />
+	<link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin="anonymous" />
+	<link rel="alternate" type="application/rss+xml" title="Alex Heffernan: Writing" href="/rss.xml" />
+</svelte:head>
+
+{#if page.url.pathname === home}<FirstLight />{/if}
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="nav-shell" class:floating class:open>
+	<nav class="nav" aria-label="Main" onfocusout={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) open = false; }}>
+		<a class="brand" href="{home}#top" aria-label="Alex Heffernan, home" onclick={() => open = false}>
+			<Mark />
+		</a>
+		<button class="menu" bind:this={toggle} aria-expanded={open} aria-controls="sections" onclick={() => open = !open}>{open ? 'Close' : 'Menu'} <span></span></button>
+		<div id="sections" class="links">
+			{#each nav as item}
+				<a href={page.url.pathname === home ? home + item.href.slice(1) : item.index ?? item.href} onclick={() => open = false} aria-current={item.index && page.url.pathname.startsWith(item.index) ? 'page' : undefined}>{item.label}</a>
+			{/each}
+		</div>
+		<div class="socials">
+			<a class="icon" href={profile.links.github} aria-label="GitHub" rel="me noopener"><Icon name="github" /></a>
+			<a class="icon" href={profile.links.x} aria-label="X" rel="me noopener"><Icon name="x" /></a>
+			<a class="icon hide-sm" href={profile.links.linkedin} aria-label="LinkedIn" rel="me noopener"><Icon name="linkedin" /></a>
+			<a class="button ghost small" href="{home}#contact" onclick={() => open = false}>Contact <Icon name="external"/></a>
+		</div>
+	</nav>
+</div>
+
+<main id="main" use:reveal>
+	{@render children()}
+</main>
+
+<footer class="footer wrap">
+	<a class="archive" href="/archive">
+		<span class="thumbs" aria-hidden="true">
+			{#each archive.slice(0, 3) as site}<img src={site.cover} alt="" width="72" height="45" loading="lazy" />{/each}
+		</span>
+		<span>Past versions <Icon name="arrow" size={13} /></span>
+	</a>
+	<p class="updated">Updated <time datetime={updated} title={formatDate(updated.slice(0, 10))}>{updatedText || formatDate(updated.slice(0, 10))}</time></p>
+</footer>
+
+<style>
+	.nav-shell { position: sticky; top: 0; height: 80px; z-index: 20; padding-top: 10px; pointer-events: none; }
+	.nav {
+		position: relative; pointer-events: auto; display: flex; align-items: center; gap: 6px; width: var(--wrap); margin: auto; height: 60px;
+		border: 1px solid transparent; border-radius: 30px;
+		transition: width .5s cubic-bezier(.2,1,.3,1), padding .4s, background .3s, border-color .3s, box-shadow .3s;
+	}
+	.floating .nav, .open .nav { width: min(930px, 96%); padding: 0 10px 0 16px; background: #101122ed; backdrop-filter: blur(18px) saturate(1.6); border-color: #ffffff21; box-shadow: 0 12px 36px #0006; }
+	.floating .small { border-radius: 24px; }
+	.menu { display: none; }
+	.brand { display: inline-flex; align-items: center; gap: 10px; font: 700 1.02rem/1 var(--display); letter-spacing: -0.02em; text-decoration: none; white-space: nowrap; }
+	.links { display: flex; gap: 2px; margin: 0 auto 0 20px; }
+	.links a, .icon { padding: 8px 13px; border-radius: 10px; color: #edeef6; font-size: 0.95rem; font-weight: 500; text-decoration: none; transition: color 160ms, background 160ms; text-shadow: 0 1px 5px #080819; }
+	.links a:hover, .icon:hover, .links a[aria-current] { color: var(--text); background: rgb(255 255 255 / 0.06); }
+	.socials { display: flex; align-items: center; gap: 2px; }
+	.icon { display: grid; place-items: center; width: 38px; height: 38px; padding: 0; }
+	.small { min-height: 38px; padding: 0 16px; font-size: 0.9rem; margin-left: 14px; border-color: #ffffff50; background: #0b0c1a80; }
+
+	.footer { display: flex; align-items: center; justify-content: space-between; margin-top: clamp(60px, 7vw, 100px); padding: 36px 0 32px; border-top: 1px solid var(--line); }
+	main:has(:global(#contact)) + .footer { margin-top: 0; border: 0; }
+	.archive { display: inline-flex; align-items: center; gap: 14px; color: var(--muted); font-size: 0.88rem; text-decoration: none; }
+	.archive > span:last-child { display: inline-flex; align-items: center; gap: 6px; }
+	.archive:hover { color: var(--text); }
+	.thumbs { position: relative; display: block; width: 72px; height: 45px; margin-left: 8px; }
+	.thumbs img {
+		position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 6px;
+		border: 1px solid var(--line-strong); box-shadow: 0 6px 16px rgb(0 0 0 / 0.5); filter: grayscale(0.6) brightness(0.8);
+		transition: transform 350ms cubic-bezier(.3,.7,.4,1.3), filter 300ms;
+	}
+	.thumbs img:nth-child(1) { transform: rotate(-7deg) translate(-4px, 1px); }
+	.thumbs img:nth-child(2) { transform: rotate(4deg) translate(5px, -1px); }
+	.archive:hover .thumbs img { filter: none; }
+	.archive:hover .thumbs img:nth-child(1) { transform: rotate(-12deg) translate(-12px, -2px); }
+	.archive:hover .thumbs img:nth-child(2) { transform: rotate(8deg) translate(12px, -4px); }
+	.updated { margin: 0; color: var(--faint); font-size: 0.85rem; }
+
+	@media (max-width: 930px) {
+		.socials .icon { display: none; }
+		.links { margin: auto; }
+		.links a { padding: 10px; font-size: .87rem; }
+	}
+	@media (max-width: 700px) {
+		.thumbs { width: 48px; height: 30px; }
+		.archive, .updated { font-size: .78rem; }
+		.open .links { animation: unfold .25s ease-out; }
+		@keyframes unfold { from { opacity: 0; transform: translateY(-8px); } }
+		.nav { height: 54px; }
+		.menu { display: flex; align-items: center; gap: 8px; margin-left: auto; font-size: 14px; padding: 12px; }
+		.menu span { width: 15px; height: 7px; border-block: 1.5px solid; }
+		.links { display: none; position: absolute; left: 0; right: 0; top: 60px; border-radius: 20px; background: #121323; box-shadow: 0 14px 30px #0006; border: 1px solid var(--line-strong); padding: 8px; }
+		.open .links { display: grid; }
+		.links a { padding: 12px 16px; font-size: 16px; }
+		.small { margin: 0; padding: 0 12px; font-size: 14px; }
+	}
+</style>
