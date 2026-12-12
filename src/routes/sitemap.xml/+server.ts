@@ -6,9 +6,6 @@ export const GET = () => {
 	const today = new Date().toISOString().slice(0, 10);
 	const urls: [string, string][] = [
 		['/', today],
-		['/projects', today],
-		['/writing', posts[0]?.date ?? today],
-		['/archive', today],
 		...projects.map((p): [string, string] => [`/projects/${p.slug}`, `${p.date}-01`]),
 		...posts.map((p): [string, string] => [`/writing/${p.slug}`, p.updated ?? p.date])
 	];

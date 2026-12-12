@@ -18,6 +18,7 @@
 	let updatedText = $state('');
 	let floating = $state(false);
 	let open = $state(false);
+	let past = $state(false);
 	let toggle: HTMLButtonElement;
 	let clock = $state<Record<string, string>>({});
 	let override = $state<boolean>();
@@ -78,10 +79,10 @@
 
 	const home = $derived(page.url.pathname === '/3d' ? '/3d' : '/');
 	const nav = [
-		{ href: '/#projects', index: '/projects', label: 'Projects' },
+		{ href: '/#projects', match: '/projects/', label: 'Projects' },
 		{ href: '/#experience', label: 'Experience' },
 		{ href: '/#education', label: 'Education' },
-		{ href: '/#writing', index: '/writing', label: 'Writing' }
+		{ href: '/#writing', match: '/writing/', label: 'Writing' }
 	];
 </script>
 
@@ -106,7 +107,7 @@
 		<button class="menu" bind:this={toggle} aria-expanded={open} aria-controls="sections" onclick={() => open = !open}>{open ? 'Close' : 'Menu'} <span></span></button>
 		<div id="sections" class="links">
 			{#each nav as item}
-				<a href={page.url.pathname === home ? home + item.href.slice(1) : item.index ?? item.href} onclick={() => open = false} aria-current={item.index && page.url.pathname.startsWith(item.index) ? 'page' : undefined}>{item.label}</a>
+				<a href={page.url.pathname === home ? home + item.href.slice(1) : item.href} onclick={() => open = false} aria-current={item.match && page.url.pathname.startsWith(item.match) ? 'page' : undefined}>{item.label}</a>
 			{/each}
 		</div>
 		<div class="socials">
@@ -122,13 +123,25 @@
 	{@render children()}
 </main>
 
-<footer class="footer wrap">
-	<a class="archive" href="/archive">
+<footer class="footer wrap" class:past>
+	<button class="archive" aria-expanded={past} aria-controls="past" onclick={() => past = !past}>
 		<span class="thumbs" aria-hidden="true">
 			{#each archive.slice(0, 3) as site}<img src={site.cover} alt="" width="72" height="45" loading="lazy" />{/each}
 		</span>
 		<span>Past versions <Icon name="arrow" size={13} /></span>
-	</a>
+	</button>
+	<div class="drawer" id="past" inert={!past}>
+		<ul>
+			{#each archive as site, i}
+				<li style="--i: {i}">
+					<a href={site.path}>
+						<img src={site.cover} alt="The {site.year} version of this site" width="120" height="75" loading="lazy" />
+						<span><b>{site.year}</b>{site.title}</span>
+					</a>
+				</li>
+			{/each}
+		</ul>
+	</div>
 	<p class="updated">Updated <time datetime={updated} title={formatDate(updated.slice(0, 10))}>{updatedText || formatDate(updated.slice(0, 10))}</time></p>
 </footer>
 
@@ -150,22 +163,39 @@
 	.icon { display: grid; place-items: center; width: 38px; height: 38px; padding: 0; }
 	.small { min-height: 38px; padding: 0 16px; font-size: 0.9rem; margin-left: 14px; border-color: #ffffff50; background: #0b0c1a80; }
 
-	.footer { display: flex; align-items: center; justify-content: space-between; margin-top: clamp(60px, 7vw, 100px); padding: 36px 0 32px; border-top: 1px solid var(--line); }
+	.footer { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 18px; align-items: center; margin-top: clamp(60px, 7vw, 100px); padding: 36px 0 32px; border-top: 1px solid var(--line); }
 	main:has(:global(#contact)) + .footer { margin-top: 0; border: 0; }
-	.archive { display: inline-flex; align-items: center; gap: 14px; color: var(--muted); font-size: 0.88rem; text-decoration: none; }
+	.archive { display: inline-flex; align-items: center; gap: 14px; justify-self: start; padding: 0; color: var(--muted); font: inherit; font-size: 0.88rem; }
 	.archive > span:last-child { display: inline-flex; align-items: center; gap: 6px; }
-	.archive:hover { color: var(--text); }
+	.archive > span:last-child :global(svg) { transition: rotate 300ms cubic-bezier(.2,.7,.2,1); }
+	.past .archive > span:last-child :global(svg) { rotate: 180deg; }
+	.archive:hover, .past .archive { color: var(--text); }
 	.thumbs { position: relative; display: block; width: 72px; height: 45px; margin-left: 8px; }
 	.thumbs img {
 		position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 6px;
 		border: 1px solid var(--line-strong); box-shadow: 0 6px 16px rgb(0 0 0 / 0.5); filter: grayscale(0.6) brightness(0.8);
-		transition: transform 350ms cubic-bezier(.3,.7,.4,1.3), filter 300ms;
+		transition: transform 350ms cubic-bezier(.3,.7,.4,1.3), filter 300ms, opacity 300ms;
 	}
 	.thumbs img:nth-child(1) { transform: rotate(-7deg) translate(-4px, 1px); }
 	.thumbs img:nth-child(2) { transform: rotate(4deg) translate(5px, -1px); }
 	.archive:hover .thumbs img { filter: none; }
 	.archive:hover .thumbs img:nth-child(1) { transform: rotate(-12deg) translate(-12px, -2px); }
 	.archive:hover .thumbs img:nth-child(2) { transform: rotate(8deg) translate(12px, -4px); }
+	.thumbs { transition: width 400ms cubic-bezier(.2,.8,.2,1), margin 400ms; }
+	.past .thumbs { width: 0; margin-left: -14px; }
+	.past .thumbs img { opacity: 0; transform: translateY(14px) scale(.8); }
+	/* The drawer slides open sideways, in the same row as its button, so the page never has to scroll. */
+	.drawer { display: grid; grid-template-columns: 0fr; justify-self: start; min-width: 0; max-width: 100%; transition: grid-template-columns 520ms cubic-bezier(.2,.8,.2,1); }
+	.past .drawer { grid-template-columns: 1fr; }
+	.drawer ul { min-width: 0; overflow: hidden; display: flex; gap: 10px; margin: 0; padding: 6px 4px; list-style: none; }
+	.drawer li { flex: none; opacity: 0; transform: translateX(-18px); transition: opacity 250ms, transform 420ms cubic-bezier(.2,.8,.2,1); }
+	.past .drawer li { opacity: 1; transform: none; transition-delay: calc(140ms + var(--i) * 80ms); }
+	.drawer a { display: flex; align-items: center; gap: 12px; padding: 6px 14px 6px 6px; border: 1px solid var(--line-strong); border-radius: 12px; color: var(--muted); font-size: .8rem; line-height: 1.25; text-decoration: none; white-space: nowrap; transition: border-color 200ms, background 200ms; }
+	.drawer img { width: 72px; height: 45px; object-fit: cover; object-position: top; border-radius: 7px; transition: transform 300ms cubic-bezier(.2,.7,.2,1); }
+	.drawer a:hover { color: var(--text); border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+	.drawer a:hover img { transform: rotate(-3deg) scale(1.06); }
+	.drawer b { display: block; color: var(--text); font: 600 .9rem/1.3 var(--display); }
+	@media (prefers-reduced-motion: reduce) { .drawer, .drawer li { transition: none; } }
 	.updated { margin: 0; color: var(--faint); font-size: 0.85rem; }
 
 	@media (max-width: 930px) {
@@ -175,6 +205,11 @@
 	}
 	@media (max-width: 700px) {
 		.thumbs { width: 48px; height: 30px; }
+		.footer { grid-template-columns: auto minmax(0, 1fr); row-gap: 14px; }
+		.updated { grid-column: 1 / -1; }
+		.drawer ul { overflow-x: auto; scrollbar-width: none; }
+		.drawer a span { display: none; }
+		.drawer img { width: 60px; height: 38px; }
 		.archive, .updated { font-size: .78rem; }
 		.open .links { animation: unfold .25s ease-out; }
 		@keyframes unfold { from { opacity: 0; transform: translateY(-8px); } }

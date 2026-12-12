@@ -29,16 +29,16 @@
 <section class="section" id="contact" bind:this={contact}>
 	<div class="wrap" data-reveal>
 		<h2>Say hello<span>.</span></h2>
-		<p>What are you working on? I’d love to see it.</p>
+		<p>Got an idea, a role, or something you’ve built with AI? I’m always keen to chat.</p>
 		<a class="button primary" href="mailto:{profile.email}"><Icon name="mail" />{profile.email}</a>
 		<div class="social">
-			<a href={profile.links.github}><Icon name="github" />GitHub</a>
-			<a href={profile.links.x}><Icon name="x" />X</a>
-			<a href={profile.links.linkedin}><Icon name="linkedin" />LinkedIn</a>
+			<a href={profile.links.github} aria-label="GitHub" title="GitHub" rel="me noopener"><Icon name="github" /></a>
+			<a href={profile.links.x} aria-label="X" title="X" rel="me noopener"><Icon name="x" /></a>
+			<a href={profile.links.linkedin} aria-label="LinkedIn" title="LinkedIn" rel="me noopener"><Icon name="linkedin" /></a>
 		</div>
 	</div>
 	{#if showCanvas || Workstation}
-		<button class="studio" use:parallax={webgl ? undefined : 'desk'} aria-label="Night mode at my desk" aria-pressed={theme.night} onclick={theme.toggle}>
+		<button class="studio" class:discover={theme.automatic} use:parallax={webgl ? undefined : 'desk'} aria-label="Night mode at my desk" aria-pressed={theme.night} onclick={theme.toggle}>
 			{#if webgl}
 			<canvas aria-hidden="true" use:webgl={'desk'}></canvas>
 			{:else if Workstation}
@@ -59,12 +59,14 @@
 	.wrap { padding-block: 54px; z-index: 1; pointer-events: none; }
 	.wrap a { pointer-events: auto; }
 	.studio:is(:hover,:focus-visible) { --ring: .8; }
+	.discover { --pulse: visible; }
 	.studio:focus-visible::after { content: ''; position: absolute; inset: 12% 10%; border: 2px solid var(--accent); border-radius: 12px; }
-	h2 { font: 750 clamp(5rem, 8.6vw, 9rem)/.9 var(--display); letter-spacing: -.05em; max-width: 4em; margin-left: -.045em; }
+	h2 { font: 750 clamp(5rem, 8.6vw, 9rem)/1 var(--display); letter-spacing: -.05em; max-width: 4em; margin-left: -.045em; }
 	span, .social a:hover { color: var(--accent); }
-	p { color: #d0cfdc; max-width: 29vw; margin: 26px 0; font-size: 1.1rem; text-wrap: balance; }
-	.social, .social a { display: flex; align-items: center; gap: 8px; text-decoration: none; }
-	.social { margin-top: 24px; gap: 24px; font-size: .95rem; }
+	p { color: #d0cfdc; max-width: min(29vw, 25em); margin: 30px 0 28px; font-size: 1.1rem; line-height: 1.55; text-wrap: balance; }
+	.social { display: flex; gap: 10px; margin-top: 22px; }
+	.social a { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line-strong); background: #ffffff08; text-decoration: none; transition: color 200ms, border-color 200ms, background 200ms, transform 300ms cubic-bezier(.3,.7,.4,1.4); }
+	.social a:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); transform: translateY(-2px); }
 	.studio {
 		position: relative; justify-self: end; width: min(65%, max(98svh, 760px), 990px);
 		margin-right: max(0px, (100vw - 1500px) / 2);

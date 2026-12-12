@@ -43,7 +43,7 @@
 		{
 			'@type': 'BreadcrumbList',
 			itemListElement: [
-				{ '@type': 'ListItem', position: 1, name: 'Writing', item: 'https://alexheffernan.dev/writing' },
+				{ '@type': 'ListItem', position: 1, name: 'Writing', item: 'https://alexheffernan.dev/#writing' },
 				{ '@type': 'ListItem', position: 2, name: post.title, item: url }
 			]
 		}
@@ -54,7 +54,7 @@
 
 <article class="page">
 	<header class="wrap">
-		<a class="back" href="/writing"><Icon name="back" size={16} /> All writing</a>
+		<a class="back" href="/#writing"><Icon name="back" size={16} /> Writing</a>
 		<p class="meta"><time datetime={post.date}>{formatDate(post.date)}</time> · {post.readingMinutes} min read</p>
 		<h1>{post.title}</h1>
 		<p class="dek">{post.description}</p>

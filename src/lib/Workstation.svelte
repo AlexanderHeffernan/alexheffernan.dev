@@ -6,11 +6,6 @@
 		[2.25,1,1,1,1,1,1,1,1,1,1,1.75,1],
 		[1.25,1.25,1.25,6.25,1,1,1,1,1]
 	];
-	const legends = [
-		'esc 1 2 3 4 5 6 7 8 9 0 - = ⌫', 'tab Q W E R T Y U I O P [ ] \\',
-		'caps A S D F G H J K L ; ’ return', 'shift Z X C V B N M , . / shift ↑',
-		'ctrl alt cmd _ cmd fn ← ↓ →'
-	].map(row => row.split(' '));
 	const syntax = ['#f59586','#a3c8ff','#c9a2fd','#f7cd92','#81cbbf'];
 </script>
 
@@ -132,7 +127,7 @@
 					<rect y="2" width={width*13-1} height="10" rx="2" fill={dark?'#30233a':'var(--cloud,#a36559)'}/>
 					<rect width={width*13-1} height="8" rx="2" fill={i+j===0?'#ff7540':dark?'#534359':'var(--silver,#ffdeae)'}/>
 					<path stroke="var(--light,#fff1bb)" opacity=".64" d="M2 1h{width*13-5}"/>
-					{#if width<5}<text x={width*6.5-.5} y="6" text-anchor="middle" font-weight="600" font-size={width>1?4:5.3} fill={dark?'#ffc692':'#593642'}>{legends[i][j]}</text>{/if}
+					{#if width<5 && (i*5+j*3)%4}<path stroke={dark?'#ffc69266':'#59364255'} stroke-width="1.3" stroke-linecap="round" d="M{width*6.5-1.6} 4.6h{width>1?4.4:3.2}"/>{/if}
 				</g>
 			{/each}
 		</g>
@@ -154,7 +149,7 @@
 		<rect x="6" y="-5" width="77" height="129" rx="5" fill="url(#metal)"/>
 		<rect x="3" y="-2" width="76" height="129" rx="5" fill="#251c34"/>
 		<rect width="77" height="129" rx="5" fill="url(#lid)" stroke="var(--silver,#ffce94)" stroke-width=".9"/>
-		<path fill="#302337" transform="translate(38 58) scale(.62 .86) skewY(-22)" d="M0-9C-7-13-15-8-12 3S-5 15 0 12C5 15 9 14 13 5Q4 0 12-7Q8-13 0-9M0-11Q0-18 7-19Q7-13 0-11"/>
+		<g fill="var(--shadow,#564864)" opacity=".85" transform="translate(39 62) scale(.78)"><path d="M0-6.5C-3.2-9-9.2-8.6-11-3.6-12.8 1.6-10 9.6-6.2 12-4.4 13.2-2.6 12.6 0 11.8 2.6 12.6 4.4 13.2 6.2 12 8.6 10.4 10.4 6.6 11.2 3.6 8 2.4 6.4-1.6 9.4-5.6 7.6-8.2 3-8.8 0-6.5Z"/><path d="M.6-8.4C.4-11.8 2.8-14.4 6-14.8 6.2-11.4 3.8-8.8.6-8.4Z"/></g>
 		<path stroke="#211b2b" stroke-width="2" stroke-linecap="round" d="M81 13v10m0 6v6m0 5v6"/>
 	</g>
 	<path fill="#100f1e" d="M740 565l9-24q1-3 5-2l54 22q4 1 3 6l-5 26z"/>
@@ -164,7 +159,7 @@
 	<path fill="none" stroke="#1c1020" stroke-width="7" d="M850 440q10-39 24 0"/>
 	<rect x="843" y="437" width="37" height="20" rx="5" fill="url(#metal)"/>
 	<path fill="none" stroke="var(--silver,#ed9868)" d="M844 453q17 4 35 0M839 479v100M850 437q6-21 15-18"/>
-	<ellipse cx="889" cy="674" rx="47" ry="16" fill="var(--shadow,#402030)" stroke="var(--glint,#d38552)" stroke-width="4"/>
+	<ellipse cx="889" cy="666" rx="46" ry="15" fill="var(--shadow,#402030)" stroke="var(--glint,#d38552)" stroke-width="4"/>
 	<path fill="url(#metal)" d="M852 563h74l-5 102q-31 17-64 0z"/>
 	<ellipse cx="889" cy="563" rx="35" ry="9" fill="#24172b" stroke="url(#paper)" stroke-width="4"/>
 	<path fill="none" stroke="var(--glint,#ce7b61)" d="M855 574q34 15 68 0m-65 82q32 12 62 0"/>

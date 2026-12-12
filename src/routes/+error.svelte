@@ -11,8 +11,8 @@
 	<p>{page.status === 404 ? "This page doesn't exist, or it moved when I rebuilt the site." : page.error?.message}</p>
 	<div class="cta">
 		<a class="button primary" href="/">Go home <Icon name="arrow" /></a>
-		<a class="button ghost" href="/projects">Browse projects</a>
-		<a class="button ghost" href="/writing">Read writing</a>
+		<a class="button ghost" href="/#projects">See my projects</a>
+		<a class="button ghost" href="/#writing">Read my writing</a>
 	</div>
 </section>
 

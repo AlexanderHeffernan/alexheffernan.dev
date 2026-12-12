@@ -16,6 +16,8 @@ export type Project = {
 	featured?: number;
 	accent?: string;
 	icon?: string;
+	motion?: string; // short muted mp4 shown on hover; a .webp poster sits beside it
+	media?: { src: string; alt: string; poster?: string; audio?: boolean }[]; // the project page's viewer, in order
 	cover?: string;
 	github?: string; // owner/repo, used to match live GitHub data
 	links: Link;

@@ -13,7 +13,7 @@ Do the whole job: write it, verify it renders, commit, and (if he's asked you to
 | Intro, outlook, experience, education, links | `content/profile.yaml` | Keep the intro to two sentences. `headline` is for the social preview. |
 | Projects | `content/projects/<slug>.md` | Front matter + Markdown body. Schema below. |
 | Writing | `content/writing/<slug>.md` | Front matter + Markdown body. Schema below. |
-| Previous portfolios | `content/archive.yaml` + `static/archive/<year>/` | Static snapshots, never edited. |
+| Previous portfolios | `content/archive.yaml` + `static/archive/<year>/` | Static snapshots, never edited. Listed under "Past versions" in the footer. |
 | Images | `static/projects/`, `static/writing/<slug>/`, `static/images/` | WebP, max 1600px wide (`magick in.png -resize '1600x1600>' -quality 82 out.webp`). |
 
 Everything is bundled at build time, so a change only goes live after a build and deploy.
@@ -28,11 +28,12 @@ description: >-                                    # 1–3 sentences, meta descr
 date: 2026-10                                      # YYYY-MM it started; list is sorted by this
 status: live                                       # live | beta | alpha | in-progress | archived
 kind: macOS & Windows app · Open source            # "Open source", "app", "CLI", "game" drive the filters
-featured: 3                                        # optional; home shows featured 1–6 as equal cards. Keep 6 max, renumber others.
+featured: 3                                        # optional; the home grid shows every featured project in this order. Renumber the others.
 accent: '#3ddc84'                                  # brand colour; tints the card and the generated cover
 cover: /projects/stoke.webp                        # optional 1440x900 screenshot; without one, src/lib/Cover.svelte draws artwork from accent + kind
-icon: /logos/stoke.webp                           # optional; show the app icon until hover or keyboard focus reveals the cover
-github: AlexanderHeffernan/Stoke                   # prevents duplicates in Fresh on GitHub
+icon: /logos/stoke.webp                           # the card shows the icon on a tile styled for the project in ProjectCard.svelte
+motion: /projects/motion/stoke.mp4                 # optional 768x480 muted loop (~10–15s) with a .webp poster beside it; plays on hover, or in view on phones
+github: AlexanderHeffernan/Stoke                   # matches live GitHub activity
 links: { site: https://..., repo: https://..., writing: /writing/... }
 stack: [Tauri, Rust, TypeScript]
 metrics:                                           # optional, 2 or 4 items, shown on the project page only
@@ -42,7 +43,7 @@ metrics:                                           # optional, 2 or 4 items, sho
 Body: who it's for, the problem, what was hard, what's interesting. Short is fine for small projects.
 To capture a cover: `agent-browser set viewport 1440 900 1`, open the live site, screenshot, convert to WebP.
 
-New public GitHub repos with a description show up under "Fresh on GitHub" on /projects automatically. Write a project file when one deserves a story.
+There is no projects index: the home page shows the featured projects and GitHub holds the rest. Write a project file when one deserves a story.
 
 ### Post front matter
 
@@ -85,7 +86,7 @@ Before a redesign: build and run the current site, then snapshot it into `static
 
 ## Live data
 
-Keep GitHub data public only. If GitHub fails, the ticker links to Alex’s profile and the projects page hides “Fresh on GitHub”.
+Keep GitHub data public only. If GitHub fails, the ticker links to Alex’s profile.
 
 ## SEO
 

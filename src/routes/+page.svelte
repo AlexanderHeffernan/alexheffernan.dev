@@ -9,11 +9,29 @@
 	import { formatDate } from '#lib/reveal.ts';
 	import { getTheme } from '#lib/theme.ts';
 	import type { PageProps } from './$types';
+	import { flip } from 'svelte/animate';
+	import { fade, slide } from 'svelte/transition';
+	import { cubicOut } from 'svelte/easing';
 
 	let { data }: PageProps = $props();
 	const { profile, projects, posts } = $derived(data);
 
 	const theme = getTheme();
+	let allPosts = $state(false);
+	let query = $state('');
+	let tag = $state('');
+	// Most-used tags first.
+	const tags = $derived.by(() => {
+		const count = new Map<string, number>();
+		for (const t of posts.flatMap((p) => p.tags)) count.set(t, (count.get(t) ?? 0) + 1);
+		return [...count].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0])).map(([t]) => t);
+	});
+	const shownPosts = $derived.by(() => {
+		if (!allPosts) return posts.slice(0, 3);
+		const q = query.trim().toLowerCase();
+		return posts.filter((p) => (!tag || p.tags.includes(tag)) && (!q || `${p.title} ${p.description} ${p.tags.join(' ')}`.toLowerCase().includes(q)));
+	});
+	const motion = { duration: 420, easing: cubicOut };
 	const { hour, minute, weekday } = $derived(theme);
 	const time = $derived(minute ? `${hour % 12 || 12}:${minute} ${hour < 12 ? 'AM' : 'PM'}` : '');
 	const dark = $derived(hour < 6 || hour >= 20);
@@ -99,8 +117,8 @@
 
 <section id="projects" class="section wrap">
 	<div class="section-head" data-reveal>
-		<h2>Selected projects</h2>
-		<a class="all" href="/projects">All projects <Icon name="arrow" size={16} /></a>
+		<h2>Things I’ve built</h2>
+		<a class="all" href={profile.links.github} rel="noopener">More on GitHub <Icon name="external" size={16} /></a>
 	</div>
 	<ul class="grid">
 		{#each projects as p, i}
@@ -122,15 +140,17 @@
 					</a>
 				{/if}
 				<div class="what">
-					<div class="roles">
-						{#each job.roles as role}
-							<p><b>{role.title}</b><span>{span(role)}</span></p>
-						{/each}
+					<div class="top">
+						<h3>
+							{#if job.logo}<img class="logo" src={job.logo} alt="" width="36" height="36" loading="lazy" />{/if}
+							{#if job.url}<a href={job.url} rel="noopener">{job.company}</a>{:else}{job.company}{/if}
+						</h3>
+						<div class="roles">
+							{#each job.roles as role}
+								<p><b>{role.title}</b><span>{span(role)}</span></p>
+							{/each}
+						</div>
 					</div>
-					<h3>
-						{#if job.logo}<img class="logo" src={job.logo} alt="" width="36" height="36" loading="lazy" />{/if}
-						{#if job.url}<a href={job.url} rel="noopener">{job.company}</a>{:else}{job.company}{/if}
-					</h3>
 					<p class="summary">{job.summary}</p>
 					{#if job.highlights.length}
 						<ul>{#each job.highlights as h}<li>{h}</li>{/each}</ul>
@@ -148,18 +168,20 @@
 	</div>
 	<div class="schools">
 		{#each profile.education as ed, i}
-			<article class="school card" class:has-photo={ed.photo} data-reveal style="--delay: {i * 80}ms; --tone: {ed.accent ?? 'var(--accent)'}">
+			<article class="school card" data-reveal style="--delay: {i * 80}ms; --tone: {ed.accent ?? 'var(--accent)'}">
 				{#if ed.photo}
-					<svelte:element this={ed.photoLink ? 'a' : 'div'} class="photo" href={ed.photoLink} title={ed.photoLink ? 'Open full size' : undefined}>
+					<div class="photo" class:poster={ed.photoLink}>
 						<img src={ed.photo} alt={ed.photoAlt ?? ''} width="720" height="960" loading="lazy" decoding="async" />
-					</svelte:element>
+					</div>
 				{/if}
-				<div>
-				<span class="years">{ed.start} – {ed.end}</span>
-				{#if ed.honours}<p class="honours">{ed.honours}</p>{/if}
-				<h3>{ed.degree}</h3>
-				<p class="where">{#if ed.logo}<img class="logo small" src={ed.logo} alt="" width="26" height="26" loading="lazy" />{/if}{ed.school}</p>
-				<p class="detail">{ed.detail}</p>
+				<div class="school-body">
+					<p class="where">{#if ed.logo}<img class="logo small" src={ed.logo} alt="" width="26" height="26" loading="lazy" />{/if}<span>{ed.school}</span><span class="years">{ed.start} – {ed.end}</span></p>
+					{#if ed.honours}<p class="honours">{ed.honours}</p>{/if}
+					<h3>{ed.degree}</h3>
+					<p class="detail">{ed.detail}</p>
+					{#if ed.photoLink}
+						<a class="cta" href={ed.photoLink} target="_blank" rel="noopener">See the full poster <Icon name="external" size={15} /></a>
+					{/if}
 				</div>
 			</article>
 		{/each}
@@ -170,13 +192,33 @@
 	<section id="writing" class="section wrap">
 		<div class="section-head" data-reveal>
 			<h2>Writing</h2>
-			<a class="all" href="/writing">All writing <Icon name="arrow" size={16} /></a>
 		</div>
-		<ul class="posts">
-			{#each posts as post, i}
-				<li data-reveal style="--delay: {i * 80}ms"><PostCard {post} /></li>
+		{#if allPosts}
+			<div class="filters" transition:slide={motion}>
+				<label class="search">
+					<Icon name="search" size={16} />
+					<input type="search" placeholder="Search posts" bind:value={query} aria-label="Search posts" />
+				</label>
+				<div class="tags" role="group" aria-label="Filter by tag">
+					<button class:on={!tag} aria-pressed={!tag} onclick={() => tag = ''}>All</button>
+					{#each tags as t}<button class:on={tag === t} aria-pressed={tag === t} onclick={() => tag = tag === t ? '' : t}>{t}</button>{/each}
+				</div>
+			</div>
+		{/if}
+		<ul class="posts" id="post-list" data-reveal>
+			{#each shownPosts as post, i (post.slug)}
+				<li animate:flip={motion} in:slide={{ ...motion, delay: allPosts ? 60 + i * 40 : 0 }} out:slide={{ duration: 260, easing: cubicOut }}>
+					<div in:fade={{ duration: 360, delay: allPosts ? 120 + i * 40 : 0 }}><PostCard {post} /></div>
+				</li>
+			{:else}
+				<li class="empty" in:fade={{ duration: 200 }}>No posts match that yet.</li>
 			{/each}
 		</ul>
+		{#if posts.length > 3}
+			<button class="all expand" aria-expanded={allPosts} aria-controls="post-list" onclick={() => { allPosts = !allPosts; query = ''; tag = ''; }}>
+				{allPosts ? 'Show fewer' : `Show all ${posts.length} posts`} <Icon name="arrow" size={16} />
+			</button>
+		{/if}
 	</section>
 {/if}
 
@@ -206,60 +248,86 @@
 	.cta { display: flex; flex-wrap: wrap; gap: 10px; }
 
 	.section-head h2 { display: flex; gap: .4em; align-items: center; font: 700 clamp(1.55rem, 3vw, 2.65rem)/1.15 var(--display); letter-spacing: -.045em; }
-	.grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+	/* Six tracks so a lone last card can sit centred instead of leaving a hole. */
+	.grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; }
+	.grid > li { grid-column: span 2; }
+	.grid > li:last-child:nth-child(3n + 1) { grid-column: 3 / span 2; }
 	.all { display: inline-flex; align-items: center; gap: 8px; font-size: .92rem; color: var(--accent); font-weight: 500; text-decoration: none; white-space: nowrap; }
 	.all:hover { color: var(--text); }
 
-	.jobs { list-style: none; padding: 0; margin: 0; display: grid; gap: 18px; }
+	.jobs { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
 	.job {
-		display: grid; grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr); overflow: hidden;
-		background: radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--tone) 20%, transparent), transparent 60%), var(--raised);
+		display: grid; grid-template-columns: minmax(200px, 0.42fr) minmax(0, 1.58fr); overflow: hidden;
+		background: radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--tone) 16%, transparent), transparent 60%), var(--raised);
 		transition: border-color 300ms;
 	}
 	.job:hover { border-color: color-mix(in srgb, var(--tone) 40%, var(--line)); }
-	.job-cover { position: relative; display: block; min-height: 240px; overflow: hidden; border-right: 1px solid var(--line); background: var(--raised-2); }
-	.job-cover img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 55%; transition: transform 600ms cubic-bezier(.2,.7,.2,1); }
-	.job:hover .job-cover img { transform: scale(1.03); }
-	.what { padding: clamp(22px, 3vw, 34px); }
-	.roles { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-bottom: 14px; }
-	.roles p { margin: 0; display: grid; }
-	.roles b { font-weight: 600; font-size: 0.92rem; }
-	.roles span { font: 0.78rem var(--mono); color: var(--faint); }
-	.what h3 { display: flex; align-items: center; gap: 12px; font-size: 1.7rem; margin-bottom: 10px; }
-	.logo { flex: none; width: 40px; height: 40px; object-fit: contain; }
-	.logo[src$='autohive.png'] { border-radius: 9px; }
-	.logo[src$='xrb.webp'] { width: 68px; object-fit: cover; border-radius: 6px; }
-	.logo.small { width: 28px; height: 28px; }
+	.job-cover { position: relative; display: block; min-height: 200px; overflow: hidden; border-right: 1px solid var(--line); background: var(--raised-2); }
+	.job-cover img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 45%; transition: transform 600ms cubic-bezier(.2,.7,.2,1); }
+	.job:hover .job-cover img { transform: scale(1.04); }
+	.what { padding: clamp(20px, 2.4vw, 28px) clamp(20px, 2.8vw, 32px); }
+	.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; margin-bottom: 8px; }
+	.roles { display: flex; flex-wrap: wrap; gap: 2px 18px; }
+	.roles p { margin: 0; font-size: .86rem; color: var(--muted); }
+	.roles b { font-weight: 600; color: var(--text); }
+	.roles span { margin-left: 8px; font: 0.76rem var(--mono); color: var(--faint); }
+	.what h3 { display: flex; align-items: center; gap: 12px; font-size: 1.5rem; margin: 0; }
+	.logo { flex: none; width: 36px; height: 36px; object-fit: contain; border-radius: 9px; }
+	.logo.small { width: 26px; height: 26px; border-radius: 7px; }
 	.what h3 a { text-decoration: none; }
 	.what h3 a:hover { color: var(--tone); }
-	.summary { margin: 0 0 14px; color: var(--muted); }
-	.what ul:not(.chips) { margin: 0 0 18px; padding-left: 1.2em; color: #dcdfe6; }
-	.what ul:not(.chips) li + li { margin-top: 8px; }
+	.summary { margin: 0 0 12px; color: var(--muted); }
+	.what ul:not(.chips) { margin: 0 0 16px; padding-left: 1.1em; color: #dcdfe6; font-size: .96rem; }
+	.what ul:not(.chips) li + li { margin-top: 6px; }
 	.what li::marker { color: var(--tone); }
 
-	.schools { display: grid; grid-template-columns: 1fr 1.15fr; gap: 18px; }
+	.schools { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 	.school {
-		padding: clamp(24px, 3vw, 36px); overflow: hidden;
-		background: radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--tone) 30%, transparent), transparent 60%), var(--raised);
-		border-color: color-mix(in srgb, var(--tone) 40%, var(--line));
+		display: flex; flex-direction: column; overflow: hidden;
+		background: radial-gradient(ellipse at 100% 100%, color-mix(in srgb, var(--tone) 22%, transparent), transparent 62%), var(--raised);
+		transition: border-color 300ms;
 	}
-	.has-photo { display: grid; grid-template-columns: minmax(150px, 0.75fr) 1fr; gap: 26px; align-items: center; }
-	.photo { display: block; transition: transform 300ms cubic-bezier(.2,.7,.2,1); }
-	a.photo:hover { transform: rotate(-1.5deg) scale(1.02); }
-	.photo img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center 40%; border-radius: 16px; border: 1px solid var(--line-strong); box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.7); }
-	a.photo img { object-position: top; }
-	.years { font: 0.8rem var(--mono); color: var(--faint); }
-	.honours { color: color-mix(in oklab, var(--tone) 55%, white); margin: 18px 0 10px; font: 800 clamp(1.7rem, 3vw, 2.4rem)/1 var(--display); letter-spacing: -0.04em; }
-	.school h3 { font-size: 1.15rem; font-family: var(--body); font-weight: 600; letter-spacing: -0.01em; }
-	.where { display: flex; align-items: center; gap: 9px; margin: 6px 0 14px; color: var(--muted); }
+	.school:hover { border-color: color-mix(in srgb, var(--tone) 45%, var(--line)); }
+	.photo { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border-bottom: 1px solid var(--line); }
+	.photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 55%, color-mix(in srgb, var(--raised) 70%, transparent)); }
+	.photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 22%; transition: transform 600ms cubic-bezier(.2,.7,.2,1); }
+	.poster img { object-position: center 8%; }
+	.school:hover .photo img { transform: scale(1.04); }
+	.school-body { padding: clamp(20px, 2.6vw, 30px); }
+	.where { display: flex; align-items: center; gap: 10px; margin: 0; color: var(--muted); font-size: .92rem; }
+	.years { margin-left: auto; font: 0.78rem var(--mono); color: var(--faint); white-space: nowrap; }
+	.honours { color: color-mix(in oklab, var(--tone) 55%, white); margin: 18px 0 8px; font: 750 clamp(1.6rem, 2.5vw, 2.15rem)/1.05 var(--display); letter-spacing: -0.04em; }
+	.school h3 { font-size: 1.05rem; font-family: var(--body); font-weight: 600; letter-spacing: -0.01em; margin: 0 0 10px; }
 	.detail { margin: 0; color: var(--faint); font-size: 0.94rem; }
+	.cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 9px 15px; border: 1px solid color-mix(in srgb, var(--tone) 45%, var(--line-strong)); border-radius: 999px; color: var(--text); font-size: .88rem; font-weight: 550; text-decoration: none; transition: background 200ms, border-color 200ms; }
+	.cta:hover { background: color-mix(in srgb, var(--tone) 16%, transparent); border-color: var(--tone); }
+	.cta :global(svg) { transition: translate 200ms; }
+	.cta:hover :global(svg) { translate: 2px -2px; }
 
+	.posts + .expand { margin-top: 18px; }
+	.expand :global(svg) { rotate: 90deg; transition: rotate 300ms; }
+	.expand[aria-expanded='true'] :global(svg) { rotate: -90deg; }
+	.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; padding-bottom: 20px; }
+	.search { display: flex; align-items: center; gap: 10px; flex: 0 1 300px; height: 42px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--raised); color: var(--faint); transition: border-color 200ms, box-shadow 200ms; }
+	.search:focus-within { border-color: color-mix(in srgb, var(--accent) 60%, var(--line)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 14%, transparent); }
+	.search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--text); font: inherit; font-size: .94rem; }
+	.search input::-webkit-search-cancel-button { filter: invert(.6); }
+	.tags { display: flex; gap: 6px; flex: 1 1 320px; min-width: 0; overflow-x: auto; scrollbar-width: none; margin-left: -16px; padding: 2px 24px 2px 16px; mask: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 48px), transparent); }
+	.tags::-webkit-scrollbar { display: none; }
+	.tags button { flex: none; }
+	.tags button { height: 32px; padding: 0 13px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--muted); font: 0.78rem var(--mono); transition: color 200ms, background 200ms, border-color 200ms; }
+	.tags button:hover { color: var(--text); border-color: var(--faint); }
+	.tags button.on { color: var(--bg); background: var(--accent); border-color: var(--accent); }
+	.empty { padding: 26px 0; border-top: 1px solid var(--line-strong); color: var(--faint); }
 
 	@media (max-width: 980px) {
 		.hero-copy { width: 49%; }
 		h1 { font-size: 8.7vw; }
-		.grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		.grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+		.grid > li:last-child:nth-child(3n + 1) { grid-column: span 2; }
+		.grid > li:last-child:nth-child(odd) { grid-column: 2 / span 2; }
 		.schools, .job { grid-template-columns: minmax(0, 1fr); }
+		.top { flex-direction: column; align-items: flex-start; }
 		.what h3 { font-size: clamp(1.35rem, 5vw, 1.7rem); overflow-wrap: anywhere; }
 		.job-cover { border-right: 0; border-bottom: 1px solid var(--line); aspect-ratio: 1200 / 630; }
 		.job-cover { min-height: 0; }
@@ -287,7 +355,7 @@
 	}
 	@media (max-width: 640px) {
 		.grid { grid-template-columns: minmax(0, 1fr); }
-		.has-photo { grid-template-columns: 1fr; gap: 20px; }
-		.photo img { aspect-ratio: 4 / 3; object-position: center 18%; }
+		.grid > li, .grid > li:last-child:nth-child(odd) { grid-column: auto; }
+		.where { flex-wrap: wrap; }
 	}
 </style>

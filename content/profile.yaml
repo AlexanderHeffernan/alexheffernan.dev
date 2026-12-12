@@ -48,12 +48,12 @@ experience:
         start: 2025-11
         end: 2026-02
     summary: >-
-      Autohive is a platform for building and running AI agents. I started out
-      building agents on it, and now I work on the platform itself.
+      Back for my second summer at Autohive, an AI agent platform. Last time I
+      built agents on it. This time I'm working on the platform itself.
     highlights:
-      - I work on the chat interface, the .NET backend and how we connect to language models.
-      - I’m working on letting people choose the kind of work they need an agent to do without having to keep up with every model release.
-      - Shipped 10+ marketplace agents and integrations with Xero, Facebook, Instagram, Nano Banana Pro and Veo 3.1.
+      - Built computer use for the desktop app. Auto can click, type and fill in forms on your own computer, and asks before it does anything.
+      - Built a new model picker, so you pick what you need, like quick asks or deep thinking, instead of a model name. We keep the picks up to date as new models come out.
+      - Built a tool to test agent changes against fake integrations.
     stack: [C#, .NET, TypeScript, LLMs, Agents]
 
   - company: HomeStagedIT
@@ -67,16 +67,17 @@ experience:
         start: 2024-03
     summary: >-
       Software for home staging companies. I work directly with the CEO and the
-      teams who use it every day.
+      teams who use it on job sites every day.
     highlights:
-      - Designed and built the .NET API behind their mobile app, which now handles around 124k requests a month.
-      - Led the redesign of their core platform.
-    stack: [C#, .NET, SQL Server, Azure, Vue]
+      - Built the .NET API behind their new mobile app for my honours project. It handles around 124k requests a month.
+      - Worked on the app with Cara Lill, including the admin area, push notifications and inventory flows.
+      - Led the redesign of their platform, from mock-ups through to the frontend.
+    stack: [C#, .NET, React Native, SQL Server, Azure]
 
   - company: External Reporting Board (XRB)
     url: https://www.xrb.govt.nz
     cover: /experience/xrb.webp
-    logo: /logos/xrb.webp
+    logo: /logos/xrb.svg
     accent: '#5a9a35'
     location: Wellington, NZ
     roles:
@@ -84,8 +85,8 @@ experience:
         start: 2020-12
         end: 2024-03
     summary: >-
-      My first job, at 15. I ran the public website day to day and helped with
-      its 2022 redesign alongside internal teams and outside developers.
+      My first job, at 15. I looked after their public website day to day, and
+      helped with its 2022 redesign alongside the team and outside developers.
     highlights: []
     stack: [Silverstripe, HTML, CSS]
 

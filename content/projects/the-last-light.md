@@ -8,16 +8,31 @@ description: >-
 date: 2026-08
 status: live
 kind: Browser game · Open source
-featured: 4
+featured: 6
 accent: '#ff4d4d'
 cover: /projects/the-last-light.webp
 github: AlexanderHeffernan/TheLastLight
+motion: /projects/motion/the-last-light.mp4
+icon: /logos/the-last-light.png
 links:
   site: https://thelastlight.alexheffernan.dev
   repo: https://github.com/AlexanderHeffernan/TheLastLight
 stack: [Phaser, TypeScript, Node.js, Docker, Raspberry Pi]
+media:
+  - src: /projects/the-last-light/gameplay.mp4
+    poster: /projects/the-last-light/gameplay.webp
+    alt: A minute of gameplay, from a supply drop to a flare-lit firefight
+  - src: /projects/the-last-light/boss.mp4
+    poster: /projects/the-last-light/boss.webp
+    alt: The Breaker boss fight
+  - src: /projects/the-last-light/hero.webp
+    alt: The Last Light title art
 ---
 
-A small game with a deliberately limited asset set that leans on lighting, shadows, procedural ambience and reactive effects for spectacle. Runs are short: learn the outpost, use the barrels and floodlights, call in supplies and flares, and survive long enough to place on the leaderboard.
+Started as a weekend project. You hold a failing floodlit outpost against an endless horde, using barrels, floodlights, supply drops and flares to last long enough to make the leaderboard.
 
-It's open source and ships as a multi-architecture Docker image running on my Raspberry Pi. If you like it, [Dead Kingdoms](/projects/dead-kingdoms) is a multiplayer RTS I'm building with the same undead problem.
+The asset set is deliberately small, so the lighting does most of the work: dynamic darkness, directional floodlights, projected shadows, and crimson flares that light up the whole map. The monster sounds are procedural.
+
+You can also play a private duo with a friend. The host's browser runs the game and sends it to the other player over WebRTC.
+
+It's open source and runs as a Docker image on my Raspberry Pi.

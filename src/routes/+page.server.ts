@@ -6,6 +6,6 @@ export const prerender = true;
 
 export const load = () => ({
 	profile,
-	projects: featured.slice(0, 6).map(({ html, metrics, ...p }) => p),
-	posts: posts.slice(0, 3).map(({ html, ...p }) => p)
+	projects: featured.map(({ html, metrics, ...p }) => p),
+	posts: posts.map(({ html, ...p }) => p)
 });

@@ -12,7 +12,7 @@ tags:
   - AI Agents
   - Engineering Workflow
 cover: /writing/better-ai-development-through-iteration/cover.webp
-coverAlt: ""
+coverAlt: A spiral loop through discuss, investigate, decide, implement, test and refine, beside the words "Better software, built in loops."
 ---
 
 You often see people sharing software they “one-shotted” with AI.

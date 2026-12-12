@@ -12,7 +12,7 @@ tags:
   - swift
   - cross-platform
 cover: /writing/taking-rashun-cross-platform/cover.webp
-coverAlt: Rashun banner
+coverAlt: The Rashun CLI showing the same AI usage status in macOS, Ubuntu and PowerShell terminals
 ---
 
 Last week I wrote about building Rashun and the free-tier stack I use to access top AI models without paying for any of them. The response was great — but one reaction kept coming up: "Cool, but I'm not on macOS."

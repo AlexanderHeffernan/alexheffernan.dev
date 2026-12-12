@@ -10,7 +10,7 @@ tags:
   - Software Development
   - Developer Tools
 cover: /writing/using-ai-every-day-without-spending-a-dollar/cover.webp
-coverAlt: ""
+coverAlt: A large $0 beside three quota rings for Amp, Codex and Copilot around the Rashun icon
 ---
 
 I use AI coding tools every single day. Opus 4.6, GPT Codex 5.3, Claude Sonnet 4.6 — the same models that developers on $20–$200/month plans are using. And I'm not paying for any of it.

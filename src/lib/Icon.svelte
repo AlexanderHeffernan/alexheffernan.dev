@@ -14,7 +14,8 @@
 		file: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
 		star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/>',
 		commit: '<circle cx="12" cy="12" r="3.5"/><path d="M3 12h5.5M15.5 12H21"/>',
-		back: '<path d="M19 12H5M11 18l-6-6 6-6"/>'
+		back: '<path d="M19 12H5M11 18l-6-6 6-6"/>',
+		search: '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/>'
 	};
 </script>
 
