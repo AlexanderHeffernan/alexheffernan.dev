@@ -2,7 +2,7 @@
 	import Icon from '#lib/Icon.svelte';
 	import Bay from './Bay.svelte';
 	import { getContext, onMount } from 'svelte';
-	const webgl = getContext<typeof import('../routes/3d/render.ts').renderScene>('webgl');
+	const webgl = getContext<typeof import('../routes/3d/render.ts').renderScene | undefined>('webgl');
 	import { getTheme } from './theme.ts';
 	import { parallax } from './parallax.ts';
 	const theme = getTheme();
@@ -14,11 +14,16 @@
 		const observer = new IntersectionObserver(([entry]) => {
 			if (!entry.isIntersecting) return;
 			observer.disconnect();
+			if (webgl) {
+				showCanvas = true;
+				return;
+			}
 			import('./Workstation.svelte').then(module => Workstation = module.default);
 		}, { rootMargin: '1500px 0px' });
 		observer.observe(contact);
 		return () => observer.disconnect();
 	});
+	let showCanvas = $state(false);
 </script>
 
 <section class="section" id="contact" bind:this={contact}>
@@ -32,11 +37,14 @@
 			<a href={profile.links.linkedin}><Icon name="linkedin" />LinkedIn</a>
 		</div>
 	</div>
-	{#if Workstation}
-		<button class="studio" use:parallax={'desk'} aria-label="Night mode at my desk" aria-pressed={theme.night} onclick={theme.toggle}>
+	{#if showCanvas || Workstation}
+		<button class="studio" use:parallax={webgl ? undefined : 'desk'} aria-label="Night mode at my desk" aria-pressed={theme.night} onclick={theme.toggle}>
+			{#if webgl}
+			<canvas aria-hidden="true" use:webgl={'desk'}></canvas>
+			{:else if Workstation}
 			<Bay windowView />
 			<Workstation />
-			{#if webgl}<canvas aria-hidden="true" use:webgl={'desk'}></canvas>{/if}
+			{/if}
 		</button>
 	{:else}
 		<div class="studio" aria-hidden="true"></div>

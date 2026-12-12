@@ -70,6 +70,21 @@ function display(m: Model, x: number, y: number, z: number, wide: boolean) {
 
 export function desk(material: ShaderMaterial) {
 	const m = new Model();
+	// Recessed window and timber reveals behind the monitors.
+	m.box([0, 457, 1140], [1800, 600, 78], dark);
+	m.box([0, 156, 1104], [894, 18, 124], metal, 3);
+	m.box([0, 146, 1104], [894, 3, 124], edge);
+	m.box([0, -335, 1140], [1800, 220, 78], dark);
+	m.box([0, -175, 1140], [880, 9, 35], dark);
+	m.box([0, -170, 1140], [880, 2, 35], edge);
+	for (const s of [-1, 1]) {
+		m.box([s * 642, 0, 1140], [425, 770, 85], dark);
+		for (const x of [195, 424]) {
+			m.box([s * x, -40, 1122], [22, 380, 64], dark, 2);
+			m.box([s * (x - 11), -40, 1123], [3, 380, 61], metal);
+			m.box([s * (x + 7), -40, 1089], [3, 380, 2], metal);
+		}
+	}
 	m.box([0, 271, 794], [850, 22, 480], [0x864257, 0x33325b], 5);
 	m.box([0, 266, 554], [836, 2, 1], edge);
 	display(m, -247, 143, 874, false);

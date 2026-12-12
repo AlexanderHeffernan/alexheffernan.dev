@@ -2,6 +2,7 @@ import { Mesh, PerspectiveCamera, Scene, WebGLRenderer } from 'three';
 import { paint } from './model.ts';
 import { harbour } from './harbour.ts';
 import { desk } from './desk.ts';
+import { coast } from './coast.ts';
 
 export function renderScene(canvas: HTMLCanvasElement, view: 'harbour' | 'desk') {
 	const context = canvas.getContext('webgl2', { alpha: true, antialias: true });
@@ -12,6 +13,7 @@ export function renderScene(canvas: HTMLCanvasElement, view: 'harbour' | 'desk')
 	const camera = new PerspectiveCamera((2 * Math.atan(0.4) * 180) / Math.PI, 1.25, 12, 8500);
 	const outside = view === 'harbour';
 	const material = paint(outside);
+	const animateCoast = coast(world, material, outside);
 	const train = outside ? harbour(world, material) : undefined;
 	if (!outside) world.add(desk(material));
 	const region = canvas.closest<HTMLElement>('.scene, .studio')!;
@@ -55,8 +57,9 @@ export function renderScene(canvas: HTMLCanvasElement, view: 'harbour' | 'desk')
 			1000,
 			800
 		);
+		if (!still && !root.contains('starting')) travel += dt;
+		animateCoast(travel - 8);
 		if (train) {
-			if (!still && !root.contains('starting')) travel += dt;
 			const t = 1 - Math.abs((travel % 42) / 21 - 1);
 			// Slow on the approach, pass completely beyond the camera, then retrace the line.
 			train.position.z = 2070 - 2180 * t * t * (3 - 2 * t);
@@ -64,16 +67,7 @@ export function renderScene(canvas: HTMLCanvasElement, view: 'harbour' | 'desk')
 		}
 		renderer.render(world, camera);
 		if (!canvas.hasAttribute('data-rendered')) canvas.dataset.rendered = '';
-		if (
-			!still &&
-			(train ||
-				Math.abs(goal - night) +
-					Math.abs(targetX - x) +
-					Math.abs(targetY - y) +
-					Math.abs(targetScroll - scroll) >
-					0.001)
-		)
-			schedule();
+		if (!still) schedule();
 	}
 	function schedule() {
 		if (active && !frame) frame = requestAnimationFrame(draw);
@@ -127,7 +121,11 @@ export function renderScene(canvas: HTMLCanvasElement, view: 'harbour' | 'desk')
 			visibility.disconnect();
 			theme.disconnect();
 			cancelAnimationFrame(frame);
-			for (const child of world.children) if (child instanceof Mesh) child.geometry.dispose();
+			for (const child of world.children)
+				if (child instanceof Mesh) {
+					child.geometry.dispose();
+					if (child.material !== material) child.material.dispose();
+				}
 			material.dispose();
 			renderer.dispose();
 		}

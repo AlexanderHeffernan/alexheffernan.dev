@@ -12,6 +12,5 @@
 
 <style>
 	:global(.landscape canvas), :global(.studio canvas) { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-	:global(.landscape:has(canvas[data-rendered]) > svg[data-depth=".92"]),
-	:global(.studio:has(canvas[data-rendered]) > svg[data-depth="1"]) { display: none; }
+	:global(canvas:not([data-rendered])) { background: radial-gradient(ellipse at center, var(--accent), transparent 68%); opacity: .25; }
 </style>
