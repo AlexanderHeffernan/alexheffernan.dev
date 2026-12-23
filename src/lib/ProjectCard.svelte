@@ -1,10 +1,12 @@
 <script lang="ts">
 	import type { Project } from '#lib/server/content.ts';
+	import Icon from './Icon.svelte';
 
 	let { p }: { p: Omit<Project, 'html'> } = $props();
 	let video = $state<HTMLVideoElement>();
 	let playing = $state(false);
 	const pixel = $derived(/\.png$/.test(p.icon ?? ''));
+	const live = $derived(p.links.site ?? p.links.repo);
 
 	// Stoke's tile is a small contribution graph, shaded the same way on every build.
 	const cells = Array.from({ length: 7 * 22 }, (_, i) => (i * 37 + (i % 7) * 11 + ((i * i) % 13)) % 5);
@@ -56,7 +58,8 @@
 	};
 </script>
 
-<a class="project card" href="/projects/{p.slug}" style="--tone: {p.accent ?? 'var(--accent)'}"
+<!-- The whole card opens the write-up through "Read more"; "Check it out" sits above it and goes to the product. -->
+<article class="project card" style="--tone: {p.accent ?? 'var(--accent)'}"
 	onpointermove={glow} onpointerenter={(e) => e.pointerType === 'mouse' && play()} onpointerleave={stop} onfocus={play} onblur={stop} use:watch>
 	<div class="shot {p.slug}" class:playing>
 		<div class="art" aria-hidden="true">
@@ -106,8 +109,6 @@
 				<div class="log">
 					<div class="lines">{#each [...requests, ...requests] as [method, path, code, ms]}<p><b>{method}</b><span>{path}</span><i>{code}</i><em>{ms} ms</em></p>{/each}</div>
 				</div>
-			{:else if p.slug === 'hostile-takeover'}
-				<span class="cloud one"></span><span class="cloud two"></span>
 			{/if}
 			{#if p.icon}<img class="icon" class:pixel src={p.icon} alt="" width="128" height="128" loading="lazy" />{/if}
 		</div>
@@ -117,13 +118,16 @@
 	</div>
 	<div class="body">
 		<div class="meta">
-			<span class="status {p.status}">{p.status.replace('-', ' ')}</span>
 			<span class="kind">{p.kind.split(' · ')[0]}</span>
 		</div>
 		<h3>{p.title}</h3>
 		<p>{p.tagline}</p>
+		<div class="actions">
+			{#if live}<a class="go" href={live}>Check it out <Icon name="external" size={15} /></a>{/if}
+			<a class="more" href="/projects/{p.slug}" aria-label="Read more about {p.title}">Read more <Icon name="arrow" size={15} /></a>
+		</div>
 	</div>
-</a>
+</article>
 
 <style>
 	.project {
@@ -135,7 +139,7 @@
 		background: radial-gradient(380px circle at var(--x, 50%) var(--y, 50%), color-mix(in srgb, var(--tone) 14%, transparent), transparent 60%);
 	}
 	.project:hover::before { opacity: 1; }
-	.project:hover, .project:focus-visible {
+	.project:hover, .project:focus-within {
 		transform: translateY(-4px);
 		border-color: color-mix(in srgb, var(--tone) 50%, var(--line));
 		box-shadow: 0 24px 60px -28px color-mix(in srgb, var(--tone) 60%, transparent);
@@ -221,18 +225,25 @@
 	.the-last-light .art { background: radial-gradient(circle at 56% 18%, #ff2a1f70, transparent 32%), linear-gradient(#0000, #0a0505d0), url('/projects/motion/tll-bg.webp') center / cover #140c0a; }
 	.the-last-light .icon { border-radius: 10%; box-shadow: 0 0 0 3px #3b1b16, 0 0 60px #ff3b2a80, 0 18px 30px -10px #000; }
 
-	.hostile-takeover .art { background: url('/projects/motion/ht-city.webp') bottom / auto 72% repeat-x, linear-gradient(#1f6de6, #5ea5ff); image-rendering: pixelated; }
-	.hostile-takeover .icon { border-radius: 10%; }
-	.cloud { position: absolute; width: 16%; height: 7%; background: #fff; border-radius: 0; box-shadow: 8px -8px 0 #fff, 22px -4px 0 #fff, -10px 0 0 #fff; animation: drift 26s linear infinite; }
-	.cloud.one { top: 14%; left: -20%; }
-	.cloud.two { top: 30%; left: -20%; scale: .7; animation-delay: -13s; }
-	@keyframes drift { to { translate: 780% 0; } }
 
-	@media (prefers-reduced-motion: reduce) { .bubble, .mini, .row, .meter i, .plan, .lines, .cloud { animation: none; } .cloud { left: 60%; } }
+	@media (prefers-reduced-motion: reduce) { .bubble, .mini, .row, .meter i, .plan, .lines { animation: none; } }
 
-	.body { padding: 18px 20px 22px; }
+	.body { display: flex; flex-direction: column; flex: 1; padding: 18px 20px 20px; }
 	.meta { display: flex; justify-content: space-between; gap: 12px; }
+	.actions { display: flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 18px; }
+	.actions a { position: relative; display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 14px; border-radius: 9px; font-size: .86rem; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background-color 240ms ease, border-color 240ms ease, color 240ms ease, box-shadow 280ms ease; }
+	.actions :global(svg) { transition: translate 320ms cubic-bezier(.2,.8,.2,1); }
+	.go { z-index: 6; background: color-mix(in srgb, var(--tone) 88%, white); color: #0b0c14; }
+	.go:hover { box-shadow: 0 8px 26px -6px color-mix(in srgb, var(--tone) 70%, transparent); }
+	.go:hover :global(svg) { translate: 2px -2px; }
+	.more { z-index: 5; color: var(--muted); border: 1px solid var(--line-strong); }
+	/* Read more stretches over the whole card, so a click anywhere but "Check it out" opens the write-up. */
+	.more::after { content: ''; position: absolute; inset: -999px; }
+	.project { isolation: isolate; }
+	.project:hover .more { color: var(--text); border-color: color-mix(in srgb, var(--tone) 55%, var(--line-strong)); }
+	.project:hover .more :global(svg) { translate: 3px 0; }
 	.kind { font: 0.74rem var(--mono); color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 	h3 { font-size: 1.4rem; margin: 12px 0 6px; }
-	p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+	.body > p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+	.row p { color: var(--muted); font-size: 0.95rem; }
 </style>

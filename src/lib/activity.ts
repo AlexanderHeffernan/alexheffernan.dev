@@ -4,7 +4,7 @@ export type Activity = {
 	week: number | null;
 	streak: number | null;
 	lastCommit: { message: string; repo: string; url: string; at: string } | null;
-	languages: { name: string; percent: number }[];
+	languages: { name: string; percent: number; color: string | null }[];
 };
 
 let pending: Promise<Activity | null> | undefined;

@@ -29,6 +29,15 @@
 		get automatic() { return override === undefined; },
 		get night() { return override ?? (this.hour < 6 || this.hour >= 20); },
 		toggle(event) {
+			// A sun, moon or glow still moving picks up from where it is, instead of the next animation
+			// restarting from its first keyframe, which flashes the sky on quick clicks.
+			for (const el of document.querySelectorAll<SVGElement>('.horizon :is(.body, .leaving, .glow)')) {
+				const moving = el.getAnimations().some((a) => a.playState === 'running');
+				const style = getComputedStyle(el);
+				const y = `${new DOMMatrixReadOnly(style.transform === 'none' ? undefined : style.transform).f}px`;
+				for (const [key, value] of [['--y0', y], ['--y1', y], ['--o0', style.opacity], ['--o1', style.opacity]])
+					if (moving) el.style.setProperty(key, value); else el.style.removeProperty(key);
+			}
 			override = !theme.night;
 			if (!('registerProperty' in CSS) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 			const scene = (event.currentTarget as HTMLElement).closest('.scene, .studio')!;
@@ -38,7 +47,6 @@
 			const y = event.detail ? event.clientY - top : height * .334;
 			const feather = Math.min(150, width * .18);
 			const radius = Math.hypot(Math.max(x, width - x), Math.max(y, height - y)) + feather;
-			const mask = `radial-gradient(circle at var(--wave-x) var(--wave-y), black calc(var(--wave-radius) - ${feather}px), transparent var(--wave-radius))`;
 
 			// Retarget from the painted edge, even when clicks arrive faster than a frame.
 			const moving = scene.querySelector<HTMLElement>('.horizon[data-wave]');
@@ -50,7 +58,7 @@
 			const distance = Math.abs(parseFloat(end['--wave-radius']) - parseFloat(start['--wave-radius']));
 			moving?.getAnimations()[0]?.cancel();
 			layer.dataset.wave = '';
-			layer.style.maskImage = mask;
+			layer.style.setProperty('--feather', `${feather}px`);
 			const wave = layer.animate([start, end].map(frame => ({ ...frame, zIndex: 2 })), {
 				fill: 'forwards',
 				duration: moving ? 120 + 650 * Math.min(distance / radius, 1) : 1050,
@@ -58,7 +66,6 @@
 			});
 			wave.onfinish = () => {
 				if (wave.playState !== 'finished') return;
-				layer.style.removeProperty('mask-image');
 				delete layer.dataset.wave;
 				wave.cancel();
 			};
@@ -74,7 +81,19 @@
 		const timer = setInterval(update, 10000);
 		updatedText = relative(updated);
 		const cleanup = prepareImages();
-		return () => { clearInterval(timer); cleanup(); };
+		// Anything that leaves the site, or a file like the résumé, opens in a new tab.
+		const outbound = (event: MouseEvent) => {
+			const a = (event.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
+			if (!a || a.target || a.hasAttribute('download')) return;
+			if (!a.protocol.startsWith('http')) return;
+			if (a.origin !== location.origin || a.pathname.endsWith('.pdf') || a.pathname.startsWith('/archive/')) {
+				a.target = '_blank';
+				a.rel = 'noopener';
+			}
+		};
+		document.addEventListener('click', outbound, true);
+		document.addEventListener('auxclick', outbound, true);
+		return () => { clearInterval(timer); cleanup(); document.removeEventListener('click', outbound, true); document.removeEventListener('auxclick', outbound, true); };
 	});
 
 	const home = $derived(page.url.pathname === '/3d' ? '/3d' : '/');
@@ -136,7 +155,7 @@
 				<li style="--i: {i}">
 					<a href={site.path}>
 						<img src={site.cover} alt="The {site.year} version of this site" width="120" height="75" loading="lazy" />
-						<span><b>{site.year}</b>{site.title}</span>
+						<span><b>{site.year}</b></span>
 					</a>
 				</li>
 			{/each}
@@ -152,7 +171,9 @@
 		border: 1px solid transparent; border-radius: 30px;
 		transition: width .5s cubic-bezier(.2,1,.3,1), padding .4s, background .3s, border-color .3s, box-shadow .3s;
 	}
-	.floating .nav, .open .nav { width: min(930px, 96%); padding: 0 10px 0 16px; background: #101122ed; backdrop-filter: blur(18px) saturate(1.6); border-color: #ffffff21; box-shadow: 0 12px 36px #0006; }
+	/* Floating, the bar is glass: a light tint over a strong blur, with a lit top edge, so the page shows through it. */
+	.floating .nav, .open .nav { width: min(930px, 96%); padding: 0 10px 0 16px; background: linear-gradient(180deg, rgb(255 255 255 / .09), rgb(255 255 255 / .02)), rgb(16 17 34 / .42); -webkit-backdrop-filter: blur(14px) saturate(1.8) brightness(1.05); backdrop-filter: blur(14px) saturate(1.8) brightness(1.05); border-color: rgb(255 255 255 / .16); box-shadow: inset 0 1px 0 rgb(255 255 255 / .14), 0 12px 36px #0005; }
+	.open .nav { background: linear-gradient(180deg, rgb(255 255 255 / .09), rgb(255 255 255 / .02)), rgb(16 17 34 / .72); }
 	.floating .small { border-radius: 24px; }
 	.menu { display: none; }
 	.brand { display: inline-flex; align-items: center; gap: 10px; font: 700 1.02rem/1 var(--display); letter-spacing: -0.02em; text-decoration: none; white-space: nowrap; }

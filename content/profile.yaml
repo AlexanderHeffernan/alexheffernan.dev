@@ -53,7 +53,7 @@ experience:
     highlights:
       - Built computer use for the desktop app. Auto can click, type and fill in forms on your own computer, and asks before it does anything.
       - Built a new model picker, so you pick what you need, like quick asks or deep thinking, instead of a model name. We keep the picks up to date as new models come out.
-      - Built a tool to test agent changes against fake integrations.
+      - Built a tool that runs agent changes against fake integrations. The team uses it to prove execution engine improvements before they ship.
     stack: [C#, .NET, TypeScript, LLMs, Agents]
 
   - company: HomeStagedIT
@@ -66,12 +66,14 @@ experience:
       - title: Software Engineer (contract)
         start: 2024-03
     summary: >-
-      Software for home staging companies. I work directly with the CEO and the
-      teams who use it on job sites every day.
+      A platform home staging companies use to run their jobs, stock, contacts
+      and calendars. I started on the existing website in 2024 and have made over
+      600 commits to it. In 2026 I built a new API on the live database as my
+      honours project, and it now runs behind the new mobile app.
     highlights:
-      - Built the .NET API behind their new mobile app for my honours project. It handles around 124k requests a month.
-      - Worked on the app with Cara Lill, including the admin area, push notifications and inventory flows.
-      - Led the redesign of their platform, from mock-ups through to the frontend.
+      - Built the HomeStagedIT API on my own. It sits over the live SQL Server database, with JWT auth, per-company data scoping and over 1,200 automated tests, and runs in production on Azure.
+      - Redesigned the legacy website and built its dashboard widgets, an AI-assisted Add Stock page, mobile job planning and automated client emails.
+      - Helped integrate the new mobile app with the API, then took it on after the handover and built the admin area, push notifications, search and an agent portal.
     stack: [C#, .NET, React Native, SQL Server, Azure]
 
   - company: External Reporting Board (XRB)
@@ -81,13 +83,16 @@ experience:
     accent: '#5a9a35'
     location: Wellington, NZ
     roles:
-      - title: Website Administrator
+      - title: Website Administrator / Office Assistant
         start: 2020-12
         end: 2024-03
     summary: >-
-      My first job, at 15. I looked after their public website day to day, and
-      helped with its 2022 redesign alongside the team and outside developers.
-    highlights: []
+      My first job, at 15, and where I learned to work with people who aren't
+      technical. I looked after their public website and helped with its 2022
+      redesign.
+    highlights:
+      - Ran the site day to day in Silverstripe. Staff brought me what they needed, and I worked out how to make it work on the site.
+      - Went between the team and the outside developers during the 2022 redesign, on content, structure and layout.
     stack: [Silverstripe, HTML, CSS]
 
 # Same idea: `accent` is the school's colour, `logo` its crest, `photo` a portrait-ish image.

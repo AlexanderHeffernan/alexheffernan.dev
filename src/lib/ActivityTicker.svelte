@@ -4,7 +4,7 @@
 	import { onMount } from 'svelte';
 	import { getActivity, type Activity } from '#lib/activity.ts';
 
-	type Line = { text: string; quote?: string; href?: string };
+	type Line = { text: string; quote?: string; href?: string; bar?: Activity['languages'] };
 
 	let lines = $state<Line[]>([]);
 	let index = $state(0);
@@ -16,8 +16,11 @@
 		if (a?.lastCommit) {
 			out.push({ text: `${a.lastCommit.repo} / `, quote: a.lastCommit.message, href: a.lastCommit.url });
 		}
-		if (a && a.languages.length > 1) {
-			out.push({ text: `This week / ${a.languages.map((l) => l.name).join(' · ')}` });
+		if (a?.languages.length) {
+			out.push({ text: `This week / ${a.languages.map((l) => `${l.name} ${l.percent}%`).join(' · ')}`, bar: a.languages });
+		}
+		if (a?.streak && a.streak > 1) {
+			out.push({ text: `${a.streak}-day streak${a.today ? ` · ${a.today} today` : ' · nothing yet today'}` });
 		}
 		if (a?.week) out.push({ text: `${a.week} contribution${a.week === 1 ? '' : 's'} this week` });
 		if (!out.length) out.push({ text: '', quote: '@AlexanderHeffernan', href: 'https://github.com/AlexanderHeffernan' });
@@ -74,6 +77,10 @@
 			{shownText}{#if line.href && shownQuote}<a href={line.href} rel="noopener">{shownQuote}</a>{/if}
 		</span>
 		<span class="cursor" class:typing aria-hidden="true"></span>
+		{#if line.bar && !typing}
+			{@const sum = line.bar.reduce((t, l) => t + l.percent, 0)}
+			<span class="bar" aria-hidden="true">{#each line.bar as l}<i style="flex:{l.percent / sum};background:{l.color ?? 'var(--accent)'}"></i>{/each}</span>
+		{/if}
 	{/if}
 </p>
 
@@ -87,5 +94,8 @@
 	.text a:hover { color: var(--accent); }
 	.cursor { flex: none; width: 0.6em; height: 1.1em; margin-left: -6px; background: var(--accent); animation: blink 1s steps(1) infinite; }
 	.cursor.typing { animation: none; }
+	.bar { flex: none; display: flex; gap: 2px; width: 64px; height: 6px; margin-left: 6px; border-radius: 3px; overflow: hidden; animation: grow .6s cubic-bezier(.2,.8,.2,1) both; transform-origin: left; }
+	.bar i { min-width: 3px; }
+	@keyframes grow { from { transform: scaleX(0); opacity: 0; } }
 	@keyframes blink { 50% { opacity: 0; } }
 </style>

@@ -1,5 +1,5 @@
-// Live GitHub data. Everything is public, so no token is required; set
-// GITHUB_TOKEN only to raise the REST rate limit. Results are cached in memory
+// Live GitHub data. Works without a token from public data. Set GITHUB_TOKEN to raise the
+// REST rate limit, and give it read access to Alex's private repos so their languages count too. Results are cached in memory
 // and refreshed in the background, so a slow or failing GitHub never blocks a page.
 
 export const GITHUB_USER = 'AlexanderHeffernan';
@@ -198,5 +198,78 @@ export function getRepos() {
 				);
 		},
 		[] as Repo[]
+	);
+}
+
+export type Language = { name: string; percent: number; color: string | null };
+
+// GitHub's own colours for the languages Alex uses most, for when the REST API leaves them out.
+const COLORS: Record<string, string> = {
+	TypeScript: '#3178c6', JavaScript: '#f1e05a', Swift: '#F05138', Svelte: '#ff3e00', Rust: '#dea584',
+	'C#': '#178600', Python: '#3572A5', CSS: '#663399', HTML: '#e34c26', Vue: '#41b883', Go: '#00ADD8', Shell: '#89e051'
+};
+
+type LanguageEdges = { totalSize: number; edges: { size: number; node: { name: string; color: string | null } }[] };
+
+/**
+ * What Alex has been writing this week, as percentages. Each repo he committed to counts by its
+ * language mix, weighted by his commits there. With a GITHUB_TOKEN that can read his private repos,
+ * private work counts too; only language names and percentages ever leave the server.
+ */
+export function getLanguages() {
+	return cached(
+		'languages',
+		60 * 60_000,
+		async () => {
+			const weights = new Map<string, { size: number; color: string | null }>();
+			const add = (langs: LanguageEdges, weight: number) => {
+				for (const { size, node } of langs.edges) {
+					const entry = weights.get(node.name) ?? { size: 0, color: node.color };
+					entry.size += (size / Math.max(1, langs.totalSize)) * weight;
+					weights.set(node.name, entry);
+				}
+			};
+
+			if (process.env.GITHUB_TOKEN) {
+				const from = new Date(Date.now() - 7 * 864e5).toISOString();
+				const res = await fetch('https://api.github.com/graphql', {
+					method: 'POST',
+					headers: { ...headers(), 'Content-Type': 'application/json' },
+					signal: AbortSignal.timeout(8000),
+					body: JSON.stringify({
+						query: `query($login: String!, $from: DateTime!) { user(login: $login) { contributionsCollection(from: $from) {
+							commitContributionsByRepository(maxRepositories: 50) {
+								contributions { totalCount }
+								repository { languages(first: 8, orderBy: { field: SIZE, direction: DESC }) { totalSize edges { size node { name color } } } }
+							} } } }`,
+						variables: { login: GITHUB_USER, from }
+					})
+				});
+				if (!res.ok) throw new Error(`graphql → ${res.status}`);
+				const data = await res.json();
+				for (const r of data.data?.user?.contributionsCollection?.commitContributionsByRepository ?? []) {
+					add(r.repository.languages, r.contributions.totalCount);
+				}
+			} else {
+				// Without a token only public repos are visible: weight each repo pushed this week equally.
+				const weekAgo = Date.now() - 7 * 864e5;
+				const recent = (await getRepos()).filter((r) => new Date(r.pushedAt).getTime() > weekAgo).slice(0, 8);
+				await Promise.all(
+					recent.map(async (r) => {
+						const bytes = await json<Record<string, number>>(`https://api.github.com/repos/${r.fullName}/languages`);
+						const totalSize = Object.values(bytes).reduce((a, b) => a + b, 0);
+						add({ totalSize, edges: Object.entries(bytes).map(([name, size]) => ({ size, node: { name, color: COLORS[name] ?? null } })) }, 1);
+					})
+				);
+			}
+
+			const total = [...weights.values()].reduce((a, b) => a + b.size, 0);
+			if (!total) return [];
+			const top = [...weights].sort((a, b) => b[1].size - a[1].size).slice(0, 3);
+			return top
+				.map(([name, { size, color }]) => ({ name, percent: Math.round((size / total) * 100), color }))
+				.filter((l) => l.percent > 0);
+		},
+		[] as Language[]
 	);
 }

@@ -22,12 +22,22 @@ media:
   - src: /projects/stoke/film.mp4
     poster: /projects/stoke/film.webp
     audio: true
-    alt: A short film of Stoke keeping a 42-day streak alive
-  - src: /projects/stoke.webp
-    alt: The Stoke website
+    alt: A short film of Stoke saving a streak at 11:59 PM, then chasing a new daily best
+  - src: /projects/stoke/popover.webp
+    alt: The Stoke popover with today's count, the streak and the contribution grid
+  - src: /projects/stoke/streak-grid.webp
+    alt: The streak and a year of contributions
+  - src: /projects/stoke/favourites.webp
+    alt: Favourites and a team leaderboard
+  - src: /projects/stoke/settings.webp
+    alt: Settings, with themes, menu bar styles and celebrations
+  - src: /projects/stoke/windows-tray.webp
+    alt: Stoke in the Windows system tray after a new daily best
+  - src: /projects/stoke/celebration.webp
+    alt: The celebration when a push lands
 ---
 
-Stoke started as GitGaze, a little Mac menu bar app for keeping an eye on my own GitHub contributions. Adding a few friends so I had someone to chase made it a lot more fun, and it grew from there.
+Stoke started as a little Mac menu bar app for keeping an eye on my own GitHub contributions. Adding a few friends so I had someone to chase made it a lot more fun, and it grew from there.
 
 Now it runs on macOS and Windows, with six menu bar styles, a dashboard you can rearrange, a leaderboard for people you follow, and celebrations that only go off once GitHub confirms new activity.
 

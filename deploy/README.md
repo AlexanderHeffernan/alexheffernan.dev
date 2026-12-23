@@ -7,7 +7,7 @@ alexheffernan.dev runs on Alex's Raspberry Pi 5 (`alexs-pi`, user `alexh`), the 
 - `alexheffernan-site-update.timer` runs `deploy/update.sh` every minute. When `main` moves, it runs `npm ci` (only if the lockfile changed) and `npm run build`, swaps `build/` into `~/alexheffernan-site/live`, restarts the server and checks it answers. A failed build or health check leaves the previous release running.
 - `alexheffernan-site.service` runs `node build` on port 3000.
 - The existing Cloudflare tunnel `alexheffernan` (`~/.cloudflared/config.yml`, system `cloudflared.service`) already sends alexheffernan.dev to `localhost:3000`, so it needs no change.
-- `~/alexheffernan-site/.env` (mode 600, not committed) holds optional `GITHUB_TOKEN` for higher GitHub API limits.
+- `~/alexheffernan-site/.env` (mode 600, not committed) holds `GITHUB_TOKEN`: a classic token with `repo` and `read:user` scopes. It raises the GitHub API limits and lets private repos count toward the "This week" languages in the hero. Without it the site still works from public data.
 
 ## Install (once)
 

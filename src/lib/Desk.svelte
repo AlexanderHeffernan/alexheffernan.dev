@@ -29,7 +29,7 @@
 <section class="section" id="contact" bind:this={contact}>
 	<div class="wrap" data-reveal>
 		<h2>Say hello<span>.</span></h2>
-		<p>Got an idea, a role, or something you’ve built with AI? I’m always keen to chat.</p>
+		<p>Keen to hear what you’re building, or to talk agents and dev tools. Email’s the quickest way to reach me.</p>
 		<a class="button primary" href="mailto:{profile.email}"><Icon name="mail" />{profile.email}</a>
 		<div class="social">
 			<a href={profile.links.github} aria-label="GitHub" title="GitHub" rel="me noopener"><Icon name="github" /></a>

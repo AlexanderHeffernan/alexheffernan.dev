@@ -101,13 +101,107 @@
 
 <style>
 	:global(html.night) .car { --silver: #ffd1a1; --glint: #f57959; }
-	.car { transform-origin: 175px 430px; animation: ride 21s -9s linear infinite alternate; }
-	/* Shuttle along the same rails, braking beyond the frame and behind the trees. */
+	.car { transform-origin: 175px 430px; animation: ride 20s -8s linear infinite alternate; }
+	/* Drive the rails at one steady ground speed: size is 1/distance, so the frames below come from distance
+	   along the track (made by .amp/in/orb-backup/ride.py). Past the brow the track drops away, so the car sinks
+	   behind the hill; at the near end it runs out of the frame. It only starts and stops out of view. */
 	@keyframes ride {
-		0%, 3% { transform: scale(.45); animation-timing-function: cubic-bezier(.33,0,.65,.65); }
-		40% { transform: scale(.86); }
-		61% { transform: scale(1.12); animation-timing-function: cubic-bezier(.55,.06,.83,.48); }
-		95% { transform: scale(3.75); animation-timing-function: ease-out; }
-		100% { transform: scale(4.1); }
+		0% { transform: translateY(43.3px) scale(0.3175); }
+		3% { transform: translateY(43.3px) scale(0.3175); }
+		4% { transform: translateY(43.1px) scale(0.3177); }
+		5% { transform: translateY(42.6px) scale(0.3182); }
+		6% { transform: translateY(41.7px) scale(0.3192); }
+		7% { transform: translateY(40.5px) scale(0.3205); }
+		8% { transform: translateY(39.0px) scale(0.3223); }
+		9% { transform: translateY(37.2px) scale(0.3245); }
+		10% { transform: translateY(35.1px) scale(0.3271); }
+		11% { transform: translateY(32.7px) scale(0.3302); }
+		12% { transform: translateY(30.2px) scale(0.3337); }
+		13% { transform: translateY(27.6px) scale(0.3375); }
+		14% { transform: translateY(25.1px) scale(0.3414); }
+		15% { transform: translateY(22.8px) scale(0.3454); }
+		16% { transform: translateY(20.6px) scale(0.3495); }
+		17% { transform: translateY(18.5px) scale(0.3536); }
+		18% { transform: translateY(16.5px) scale(0.3579); }
+		19% { transform: translateY(14.6px) scale(0.3623); }
+		20% { transform: translateY(12.8px) scale(0.3667); }
+		21% { transform: translateY(11.2px) scale(0.3713); }
+		22% { transform: translateY(9.6px) scale(0.3760); }
+		23% { transform: translateY(8.2px) scale(0.3809); }
+		24% { transform: translateY(6.9px) scale(0.3858); }
+		25% { transform: translateY(5.7px) scale(0.3909); }
+		26% { transform: translateY(4.6px) scale(0.3961); }
+		27% { transform: translateY(3.6px) scale(0.4015); }
+		28% { transform: translateY(2.8px) scale(0.4070); }
+		29% { transform: translateY(2.0px) scale(0.4127); }
+		30% { transform: translateY(1.4px) scale(0.4185); }
+		31% { transform: translateY(0.9px) scale(0.4245); }
+		32% { transform: translateY(0.5px) scale(0.4307); }
+		33% { transform: translateY(0.2px) scale(0.4370); }
+		34% { transform: translateY(0.1px) scale(0.4435); }
+		35% { transform: scale(0.4503); }
+		36% { transform: scale(0.4572); }
+		37% { transform: scale(0.4644); }
+		38% { transform: scale(0.4718); }
+		39% { transform: scale(0.4794); }
+		40% { transform: scale(0.4873); }
+		41% { transform: scale(0.4954); }
+		42% { transform: scale(0.5038); }
+		43% { transform: scale(0.5125); }
+		44% { transform: scale(0.5216); }
+		45% { transform: scale(0.5309); }
+		46% { transform: scale(0.5406); }
+		47% { transform: scale(0.5506); }
+		48% { transform: scale(0.5610); }
+		49% { transform: scale(0.5718); }
+		50% { transform: scale(0.5831); }
+		51% { transform: scale(0.5948); }
+		52% { transform: scale(0.6070); }
+		53% { transform: scale(0.6196); }
+		54% { transform: scale(0.6329); }
+		55% { transform: scale(0.6467); }
+		56% { transform: scale(0.6611); }
+		57% { transform: scale(0.6762); }
+		58% { transform: scale(0.6919); }
+		59% { transform: scale(0.7085); }
+		60% { transform: scale(0.7258); }
+		61% { transform: scale(0.7440); }
+		62% { transform: scale(0.7632); }
+		63% { transform: scale(0.7833); }
+		64% { transform: scale(0.8046); }
+		65% { transform: scale(0.8270); }
+		66% { transform: scale(0.8508); }
+		67% { transform: scale(0.8759); }
+		68% { transform: scale(0.9025); }
+		69% { transform: scale(0.9309); }
+		70% { transform: scale(0.9610); }
+		71% { transform: scale(0.9932); }
+		72% { transform: scale(1.0277); }
+		73% { transform: scale(1.0646); }
+		74% { transform: scale(1.1042); }
+		75% { transform: scale(1.1469); }
+		76% { transform: scale(1.1930); }
+		77% { transform: scale(1.2431); }
+		78% { transform: scale(1.2974); }
+		79% { transform: scale(1.3568); }
+		80% { transform: scale(1.4219); }
+		81% { transform: scale(1.4935); }
+		82% { transform: scale(1.5727); }
+		83% { transform: scale(1.6608); }
+		84% { transform: scale(1.7593); }
+		85% { transform: scale(1.8703); }
+		86% { transform: scale(1.9962); }
+		87% { transform: scale(2.1403); }
+		88% { transform: scale(2.3067); }
+		89% { transform: scale(2.5013); }
+		90% { transform: scale(2.7318); }
+		91% { transform: scale(3.0090); }
+		92% { transform: scale(3.3488); }
+		93% { transform: scale(3.7738); }
+		94% { transform: scale(4.2273); }
+		95% { transform: scale(4.6243); }
+		96% { transform: scale(4.9005); }
+		97% { transform: scale(5.0000); }
+		100% { transform: scale(5.0000); }
 	}
 </style>

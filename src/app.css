@@ -54,6 +54,10 @@
 @property --wave-radius { syntax: '<length>'; initial-value: 0px; inherits: false; }
 @property --wave-x { syntax: '<length>'; initial-value: 0px; inherits: false; }
 @property --wave-y { syntax: '<length>'; initial-value: 0px; inherits: false; }
+/* Both sky layers always carry the wave mask, so a theme switch only animates its radius and never
+   adds a mask mid-click (which can paint one unmasked frame). At rest the radius covers everything. */
+.horizon { --feather: 150px; mask-image: radial-gradient(circle at var(--wave-x) var(--wave-y), #000 calc(var(--wave-radius) - var(--feather)), transparent var(--wave-radius)); }
+.horizon:not([data-wave]) { --wave-radius: 9999px; }
 
 :root, h1 span, h2 span, .eyebrow, .location small, .clock svg { transition: background-color .8s, color .8s; }
 :where(.scene, .studio) :is([fill^="var("], [stroke^="var("], [stop-color^="var("]) {
@@ -62,7 +66,7 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { scroll-padding-top: 88px; }
-html:has(main > #projects) { scroll-behavior: smooth; }
+html:has(main > #projects), html:has(#story) { scroll-behavior: smooth; }
 main > .page { animation: enter .45s ease-out; }
 @keyframes enter { from { opacity: 0; translate: 0 8px; } }
 body { margin: 0; overflow-x: hidden; min-height: 100vh; }
@@ -70,7 +74,8 @@ body { margin: 0; overflow-x: hidden; min-height: 100vh; }
 
 @media (max-width: 760px) { :root { --wrap: calc(100% - 40px); } }
 
-a { color: inherit; text-underline-offset: 0.2em; text-decoration-color: rgb(var(--accent-rgb) / 0.5); }
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-color: rgb(var(--accent-rgb) / 0.5); transition: color 220ms ease, text-decoration-color 220ms ease; }
+.all svg { transition: translate 320ms cubic-bezier(.2,.8,.2,1); }
 a:hover { text-decoration-color: var(--accent); }
 button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; padding: 0; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
@@ -106,12 +111,15 @@ em { font-style: normal; background: var(--ember); -webkit-background-clip: text
 .button {
 	display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 0 22px;
 	border-radius: 10px; font-weight: 550; text-decoration: none; white-space: nowrap;
-	transition: transform 160ms ease, background 200ms, box-shadow 200ms, border-color 200ms;
+	transition: transform 160ms ease, background-color 280ms ease, box-shadow 320ms ease, border-color 280ms ease, color 280ms ease;
 }
 .button:active { transform: translateY(1px) scale(0.99); }
-.button svg { width: 18px; height: 18px; }
+.button svg { width: 18px; height: 18px; flex: none; transition: translate 320ms cubic-bezier(.2,.8,.2,1); }
+/* Each button's own icon leans the way it goes: out of the site up and right, down the page downwards. */
+:is(.button, .poster-link, a.all):hover svg { translate: 2px -2px; }
+:is(.button, .poster-link, a.all)[href^="#"]:hover svg { translate: 0 3px; }
 .button.primary {
-	transition: transform 160ms ease, background-color .78s, box-shadow .48s;
+	transition: transform 160ms ease, background-color .78s, box-shadow 320ms ease;
 	background: var(--accent); color: #1a0a04;
 	box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4);
 }

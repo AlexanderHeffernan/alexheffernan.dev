@@ -42,12 +42,10 @@
 		if (hour < 9) return 'One quick fix before breakfast';
 		if (hour >= 23) return 'Still on that “one last change”';
 		if (hour >= 21) return 'Right, one last change…';
-		if (weekday === 'Sat') return 'How much can I build by Sunday?';
-		if (weekday === 'Sun') return 'Trying to ship it before Monday';
-		if (hour < 12) return 'Building agents at Autohive';
-		if (hour < 17) return 'Using agents to build agents';
-		if (weekday === 'Fri') return 'Picking a weekend project';
-		return 'Building a tool I wanted today';
+		// Most of the day the line is just true; the jokes are for the odd hours.
+		if (weekday === 'Sat' || weekday === 'Sun') return 'Working on side projects';
+		if (hour < 17) return 'Working at Autohive';
+		return 'Working on side projects';
 	});
 
 	const span = (r: { start: string; end?: string }) => `${formatDate(r.start)} – ${r.end ? formatDate(r.end) : 'Now'}`;
@@ -104,8 +102,8 @@
 				{#key hint}<small>{hint}</small>{/key}
 			</div>
 		</div>
-		<h1>{profile.name.split(' ')[0]}<br />{profile.name.split(' ')[1]}<span>.</span></h1>
-		<p class="lede">{profile.intro}</p>
+		<h1 aria-label={profile.name}><span aria-hidden="true">{profile.name.split(' ')[0]}</span><br /><span aria-hidden="true">{profile.name.split(' ')[1]}<i class="dot"></i></span></h1>
+		<p class="lede">{#each profile.intro.split('Autohive') as part, i}{#if i}<a href="https://autohive.com">Autohive</a>{/if}{part}{/each}</p>
 		<div class="cta">
 			<a class="button primary" href="#projects">View projects <Icon name="arrow" /></a>
 			<a class="button ghost" href={profile.links.resume}>Résumé <Icon name="external" /></a>
@@ -180,7 +178,7 @@
 					<h3>{ed.degree}</h3>
 					<p class="detail">{ed.detail}</p>
 					{#if ed.photoLink}
-						<a class="cta" href={ed.photoLink} target="_blank" rel="noopener">See the full poster <Icon name="external" size={15} /></a>
+						<a class="poster-link" href={ed.photoLink} target="_blank" rel="noopener">See the full poster <Icon name="external" size={15} /></a>
 					{/if}
 				</div>
 			</article>
@@ -237,9 +235,11 @@
 	.location small::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: beacon 2.6s ease-out infinite; }
 	@keyframes beacon { from { box-shadow: 0 0 0 0 currentColor; } 70%, to { box-shadow: 0 0 0 7px transparent; } }
 	@keyframes turn { to { rotate: 360deg; } }
-	h1 span { color: var(--accent); }
+	.dot { display: inline-block; width: .17em; height: .17em; margin-left: .05em; border-radius: 50%; background: var(--accent); transition: background-color .8s; }
 	h1 { font: 750 clamp(70px, min(8vw, 15vh), 122px)/.92 var(--display); letter-spacing: -.052em; margin: 26px 0 28px -.045em; }
 	.meta { position: absolute; bottom: 30px; left: 0; display: flex; align-items: center; gap: 10px; color: #b7b7c9; max-width: 65%; pointer-events: auto; }
+	.lede a { color: var(--text); text-decoration: underline; text-decoration-color: rgb(var(--accent-rgb) / .55); text-decoration-thickness: 1.5px; text-underline-offset: .22em; }
+	.lede a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 	.lede { max-width: 25em; margin: 0 0 28px; font-size: clamp(17px, 1.32vw, 20px); color: #d0cfdc; line-height: 1.55; text-wrap: pretty; }
 	.hero .primary :global(svg) { transform: rotate(90deg); }
 	#projects { margin-top: 54px; }
@@ -299,10 +299,8 @@
 	.honours { color: color-mix(in oklab, var(--tone) 55%, white); margin: 18px 0 8px; font: 750 clamp(1.6rem, 2.5vw, 2.15rem)/1.05 var(--display); letter-spacing: -0.04em; }
 	.school h3 { font-size: 1.05rem; font-family: var(--body); font-weight: 600; letter-spacing: -0.01em; margin: 0 0 10px; }
 	.detail { margin: 0; color: var(--faint); font-size: 0.94rem; }
-	.cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 9px 15px; border: 1px solid color-mix(in srgb, var(--tone) 45%, var(--line-strong)); border-radius: 999px; color: var(--text); font-size: .88rem; font-weight: 550; text-decoration: none; transition: background 200ms, border-color 200ms; }
-	.cta:hover { background: color-mix(in srgb, var(--tone) 16%, transparent); border-color: var(--tone); }
-	.cta :global(svg) { transition: translate 200ms; }
-	.cta:hover :global(svg) { translate: 2px -2px; }
+	.poster-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 9px 15px; border: 1px solid color-mix(in srgb, var(--tone) 45%, var(--line-strong)); border-radius: 999px; color: var(--text); font-size: .88rem; font-weight: 550; text-decoration: none; transition: background 200ms, border-color 200ms; }
+	.poster-link:hover { background: color-mix(in srgb, var(--tone) 16%, transparent); border-color: var(--tone); }
 
 	.posts + .expand { margin-top: 18px; }
 	.expand :global(svg) { rotate: 90deg; transition: rotate 300ms; }

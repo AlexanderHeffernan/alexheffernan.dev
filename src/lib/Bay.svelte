@@ -1,7 +1,18 @@
 <script lang="ts">
 	import Kelburn from './Kelburn.svelte';
 	import Pohutukawa from './Pohutukawa.svelte';
+	import { onMount } from 'svelte';
 	let { windowView = false } = $props();
+	// A gull beats its wings steadily, with a quicker downstroke than upstroke. The wings morph
+	// between shapes that share one path structure, centred on the body.
+	const wings = {
+		glide: 'M-18 -3Q-7 -6 0 3Q4 -8 18 -9Q6 -5 1 8Q-6 0 -18 -3',
+		up: 'M-15 -15Q-8 -9 0 3Q4 -10 15 -16Q6 -5 1 8Q-6 -5 -15 -15',
+		down: 'M-16 8Q-8 1 0 3Q4 1 16 9Q6 3 1 8Q-6 4 -16 8'
+	};
+	const beat = [wings.up, wings.down, wings.up].join(';');
+	let animate = $state(false);
+	onMount(() => { animate = !matchMedia('(prefers-reduced-motion: reduce)').matches; });
 	const bay = $props.id();
 	const id = `${bay}-day`;
 
@@ -35,7 +46,6 @@
 		<radialGradient id="{id}-halo"><stop stop-color="var(--light,#fffca3)"/><stop offset=".35" stop-color="var(--gold,#ffad3e)" stop-opacity=".85"/><stop offset="1" stop-color="var(--gold,#ff8e43)" stop-opacity="0"/></radialGradient>
 		<linearGradient id="{id}-sea" x2="0" y2="1"><stop stop-color="var(--gold,#fc926c)"/><stop offset=".28" stop-color="var(--cloud,#cf6380)"/><stop offset=".64" stop-color="#58356f"/><stop offset="1" stop-color="#26214d"/></linearGradient>
 		<radialGradient id="{id}-wake" cy=".12" r=".86" gradientTransform="translate(.21 0) scale(.58 1)"><stop stop-color="var(--light,#fff7ae)"/><stop offset=".32" stop-color="var(--gold,#ffad57)"/><stop offset="1" stop-color="var(--rose,#ff8665)" stop-opacity="0"/></radialGradient>
-		<path id="{id}-gull" d="M0 0q11 -3 18 6Q22 -5 36 -6Q24 -2 19 11Q12 3 0 0"/>
 		<path id="{id}-bank" d="M516 408l39-8 24-1 27-6 37-1 18-6-10-3-37 1 26-5 25-1 13-9 17-2 13-11 36-10 27-17 21-3 15-11 24-2 9-8 23-3 22-13 32-1 21 7 62-13v195l-175-4-73-23-64-3-25-12 54-2-26-8-48-4 41-5z"/>
 	</defs>
 	<path fill="url(#{id}-sky)" d="M0 -110H1000V368H0z"/>
@@ -77,13 +87,21 @@
 		{/if}
 	</g>
 	<path fill="var(--gold,#ffb75e)" d="M170 264l311 11-192 2zm296 29 372-24-157 21zM310 202l127 7-70 1zM513 247l118-6-41 5z"/>
-	<g fill="#291943"><use href="#{id}-gull" transform="translate(580 225) rotate(-9) scale(.8)"/><use href="#{id}-gull" transform="translate(627 239) scale(.52)"/><use href="#{id}-gull" transform="translate(610 204) scale(.42)"/></g>
+	<!-- Gulls cross the bay on the breeze, beating steadily. -->
+	<g fill="#291943">
+		{#each [[580, 225, -9, .8, 0, 1.12], [627, 239, 0, .52, -.43, .98], [610, 204, 0, .42, -.71, .9], [300, 180, 6, .36, -.23, 1.05]] as [x, y, r, k, d, t]}
+			<g class="flight" style="animation-delay:{d * 21 - 14}s"><g transform="translate({x} {y}) rotate({r}) scale({k})"><g>
+				{#if animate}<animateTransform attributeName="transform" type="translate" dur="{t}s" begin="{d}s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.42;1" keySplines=".4 0 .6 1;.4 0 .6 1" values="0 1.2;0 -1.6;0 1.2"/>{/if}
+				<path d={wings.glide}>{#if animate}<animate attributeName="d" dur="{t}s" begin="{d}s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.42;1" keySplines=".5 0 .7 1;.3 0 .5 1" values={beat}/>{/if}</path>
+			</g></g></g>
+		{/each}
+	</g>
 </svg>
 <svg data-depth="0.32" viewBox="0 0 1000 800" aria-hidden="true">
 	<!-- The Remutakas, Eastbourne and Matiu / Somes Island. -->
-	<path fill="var(--far,#c45b79)" d="M0 255l210 16 29-10 18 9 5-3 39 14 22-2 24 10 13-3 16 4 17-9 8 4 7-2 42 19 18-5 19 6 42-12 11 4 19-7 11 1 27-12 17 6 8-3 24 7 38-14 14 3 21-10 20 7 50-16 231 17v105H0z"/>
-	<path fill="var(--ridge,#873e74)" d="M0 276l194 30 65-21 23 5 18-4 44 18 24-4 16 7 18-2 16 9 29 6 12 8 36-4 21-8 43-7 14-9 19 3 24-8 19 3 29-13 16 8 19-3 51 16 250-71v141H0z"/>
-	<path fill="#4d3067" d="M0 286l185 37 41-12 29-1 17-7 19 10 18-2 25 10 46 5 17 11 49 7 13 10 54-6 44-13 32-4 21-12 22 2 32-16 31 9 36-6 27-9 27 6 215-39v108H0z"/>
+	<path fill="var(--far,#c45b79)" d="M0 252C10.0 250.5 40.0 243.8 60 243C80.0 242.2 98.3 248.2 120 247C141.7 245.8 168.3 236.5 190 236C211.7 235.5 231.7 242.0 250 244C268.3 246.0 283.3 245.0 300 248C316.7 251.0 333.3 257.3 350 262C366.7 266.7 383.3 272.0 400 276C416.7 280.0 433.3 283.8 450 286C466.7 288.2 483.3 289.7 500 289C516.7 288.3 533.3 285.8 550 282C566.7 278.2 583.3 271.3 600 266C616.7 260.7 633.3 254.2 650 250C666.7 245.8 683.3 244.0 700 241C716.7 238.0 733.3 232.5 750 232C766.7 231.5 781.7 235.5 800 238C818.3 240.5 841.7 246.2 860 247C878.3 247.8 893.3 242.2 910 243C926.7 243.8 945.0 251.2 960 252C975.0 252.8 993.3 248.7 1000 248v105H0z"/>
+	<path fill="var(--ridge,#873e74)" d="M0 271C11.7 270.2 46.7 265.0 70 266C93.3 267.0 118.3 276.0 140 277C161.7 278.0 180.0 270.7 200 272C220.0 273.3 240.0 282.3 260 285C280.0 287.7 298.3 285.8 320 288C341.7 290.2 368.3 295.5 390 298C411.7 300.5 428.3 301.7 450 303C471.7 304.3 496.7 306.3 520 306C543.3 305.7 568.3 302.0 590 301C611.7 300.0 628.3 302.0 650 300C671.7 298.0 696.7 291.8 720 289C743.3 286.2 768.3 285.2 790 283C811.7 280.8 830.0 278.2 850 276C870.0 273.8 891.7 271.7 910 270C928.3 268.3 945.0 267.0 960 266C975.0 265.0 993.3 264.3 1000 264v141H0z"/>
+	<path fill="#4d3067" d="M0 292C16.7 293.3 68.3 297.2 100 300C131.7 302.8 163.3 306.8 190 309C216.7 311.2 236.7 311.5 260 313C283.3 314.5 303.3 316.3 330 318C356.7 319.7 391.7 321.5 420 323C448.3 324.5 473.3 327.2 500 327C526.7 326.8 556.7 322.3 580 322C603.3 321.7 616.7 325.7 640 325C663.3 324.3 693.3 320.7 720 318C746.7 315.3 773.3 311.7 800 309C826.7 306.3 855.0 304.0 880 302C905.0 300.0 930.0 298.3 950 297C970.0 295.7 991.7 294.5 1000 294v108H0z"/>
 	<path fill="url(#{id}-mist)" d="M0 303h1000v53H0z"/>
 	<path fill="url(#{id}-sea)" d="M0 355h1000v162H0z"/>
 	<path fill="url(#{id}-wake)" d="M367 355h238v120H367z"/>
@@ -150,18 +168,26 @@
 	@keyframes breathe { 0%,100% { transform: scale(1); } 12% { transform: scale(1.045); } 40% { transform: scale(.99); } }
 	@keyframes bloom { 0%,100% { opacity: .8; } 14% { opacity: 1; } }
 	@media (prefers-reduced-motion: reduce) { .pulse, :global(.discover) .orb, :global(.discover) .moon, :global(.discover) .glow { animation: none; } }
-	/* After a click the sun and moon share one arc, pivoting below the horizon: the old one carries on
-	   to the right and sets behind the hills while the new one comes up from the left. */
-	.body, .leaving { transform-box: view-box; transform-origin: 486px 1000px; }
-	.glow { transform-box: view-box; }
+	/* After a click the old sun or moon sinks below the hills and the new one drops in from the top,
+	   so the two move the same way, like one cycle, in step with the colour wave. */
+	.body, .leaving, .glow { transform-box: view-box; }
 	.leaving { opacity: 0; }
-	:global(html.night :is(.scene, .studio):not(.discover)) .night .body, :global(html:not(.night) :is(.scene, .studio):not(.discover)) .day .body { animation: rise 3.2s cubic-bezier(.3,.1,.2,1) both; }
-	:global(html.night :is(.scene, .studio):not(.discover)) :is(.day .body, .night .leaving), :global(html:not(.night) :is(.scene, .studio):not(.discover)) :is(.night .body, .day .leaving) { animation: set 3.2s cubic-bezier(.45,.05,.4,1) both; }
-	:global(html.night :is(.scene, .studio):not(.discover)) .night .glow, :global(html:not(.night) :is(.scene, .studio):not(.discover)) .day .glow { animation: dawn 3.4s cubic-bezier(.4,.1,.2,1) both; }
-	@keyframes rise { from { transform: rotate(-40deg); } }
-	@keyframes set { from { opacity: 1; transform: none; } 92% { opacity: 1; } to { opacity: 0; transform: rotate(40deg); } }
-	@keyframes dawn { 0%, 25% { opacity: 0; } }
+	:global(html.night :is(.scene, .studio):not(.discover)) .night .body, :global(html:not(.night) :is(.scene, .studio):not(.discover)) .day .body { animation: rise 1.3s cubic-bezier(.3,.6,.25,1) both; }
+	:global(html.night :is(.scene, .studio):not(.discover)) :is(.day .body, .night .leaving), :global(html:not(.night) :is(.scene, .studio):not(.discover)) :is(.night .body, .day .leaving) { animation: set .85s cubic-bezier(.5,0,.75,.4) both; }
+	:global(html.night :is(.scene, .studio):not(.discover)) .night .glow, :global(html:not(.night) :is(.scene, .studio):not(.discover)) .day .glow { animation: dawn 1.3s cubic-bezier(.3,.6,.25,1) both; }
+	@keyframes rise { 0% { transform: translateY(var(--y0, -400px)); } 12% { transform: translateY(var(--y1, -400px)); } }
+	@keyframes set { from { opacity: var(--o0, 1); transform: translateY(var(--y0, 0px)); } 85% { opacity: 1; } to { opacity: 0; transform: translateY(190px); } }
+	@keyframes dawn { 0% { opacity: var(--o0, 0); transform: translateY(var(--y0, -240px)); } 12% { opacity: var(--o1, 0); transform: translateY(var(--y1, -240px)); } }
+	/* On a quick second click, the outgoing glow eases back from where it was and a setting body keeps sinking,
+	   instead of snapping while that sky is still on screen. */
+	:global(html.night :is(.scene, .studio):not(.discover)) .day .glow, :global(html:not(.night) :is(.scene, .studio):not(.discover)) .night .glow { animation: settle .6s ease-out both; }
+	:global(html.night :is(.scene, .studio):not(.discover)) .day .leaving, :global(html:not(.night) :is(.scene, .studio):not(.discover)) .night .leaving { animation: sink .6s ease-in both; }
+	@keyframes settle { from { opacity: var(--o0, 1); transform: translateY(var(--y0, 0px)); } }
+	@keyframes sink { from { opacity: var(--o0, 0); transform: translateY(var(--y0, 190px)); } to { opacity: 0; transform: translateY(190px); } }
 	@media (prefers-reduced-motion: reduce) { .body, .glow, .leaving { animation: none !important; } }
+	.flight { animation: glide 46s linear infinite; }
+	@keyframes glide { 0% { opacity: 0; transform: translate(-260px, 22px); } 8%, 88% { opacity: 1; } 50% { transform: translate(-20px, -14px); } 100% { opacity: 0; transform: translate(240px, 8px); } }
+	@media (prefers-reduced-motion: reduce) { .flight { animation: none; } }
 	.current { animation: drift 5s ease-in-out alternate infinite; }
 	@keyframes drift { to { transform: translate(13px,1px); } }
 	.ripple { animation: shimmer 2.7s ease-in-out infinite alternate; }
