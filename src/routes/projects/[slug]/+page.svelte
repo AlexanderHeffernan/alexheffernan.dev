@@ -3,7 +3,7 @@
 	import CopyLink from '#lib/CopyLink.svelte';
 	import Icon from '#lib/Icon.svelte';
 	import Player from '#lib/Player.svelte';
-	import { formatDate } from '#lib/reveal.ts';
+	import { formatDate, spy } from '#lib/reveal.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -14,6 +14,7 @@
 
 	let track = $state<HTMLElement>();
 	let current = $state(0);
+	let reading = $state('');
 	$effect(() => { void p.slug; current = 0; track?.scrollTo({ left: 0 }); });
 
 	function go(i: number) {
@@ -76,7 +77,7 @@
 	<header class="head">
 		<a class="back" href="/#projects" aria-label="Back to projects"><Icon name="back" size={18} /></a>
 		<div class="id">
-			{#if p.icon}<img class="app-icon" class:pixel={p.icon.endsWith('.png')} src={p.icon} alt="" width="56" height="56" />{/if}
+			{#if p.icon}<img class="app-icon" class:pixel={p.icon.endsWith('.png')} data-icon={p.slug} src={p.icon} alt="" width="56" height="56" />{/if}
 			<div>
 				<h1>{p.title}</h1>
 				<div class="meta"><span>{p.kind}</span><span>{formatDate(p.date)}</span></div>
@@ -141,8 +142,14 @@
 
 	<div class="wrap">
 		<div class="layout">
-			<div class="prose" id="story">{@html p.html}</div>
+			{#key p.slug}<div class="prose" id="story" use:spy={{ targets: 'h2[id]', set: (id) => (reading = id) }}>{@html p.html}</div>{/key}
 			<aside>
+				{#if data.contents.length > 1}
+					<nav class="contents" aria-labelledby="contents">
+						<h2 id="contents">On this page</h2>
+						{#each data.contents as c}<a href="#{c.id}" aria-current={reading === c.id ? 'location' : undefined}>{@html c.title}</a>{/each}
+					</nav>
+				{/if}
 				<h2>Built with</h2>
 				<ul class="chips">{#each p.stack as s}<li class="chip">{s}</li>{/each}</ul>
 			</aside>
@@ -152,7 +159,7 @@
 			{#if data.next.poster}<img class="next-art" src={data.next.poster} alt="" loading="lazy" />{/if}
 			<div class="next-copy">
 				<span>Next project</span>
-				<strong>{#if data.next.icon}<img src={data.next.icon} alt="" width="40" height="40" />{/if}{data.next.title}</strong>
+				<strong>{#if data.next.icon}<img data-icon={data.next.slug} src={data.next.icon} alt="" width="40" height="40" />{/if}{data.next.title}</strong>
 				<p>{data.next.tagline}</p>
 			</div>
 			<Icon name="arrow" size={22} />
@@ -220,6 +227,10 @@
 	.layout { display: grid; grid-template-columns: minmax(0, 720px) 220px; justify-content: space-between; gap: 56px; margin-top: clamp(36px, 4vw, 56px); }
 	aside h2 { font: 600 0.76rem var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); margin-bottom: 14px; }
 	aside { position: sticky; top: 100px; align-self: start; }
+	.contents { display: grid; margin-bottom: 34px; }
+	.contents a { padding: 6px 0 6px 14px; border-left: 2px solid var(--line-strong); color: var(--muted); font-size: .9rem; line-height: 1.4; text-decoration: none; transition: color 200ms, border-color 200ms; }
+	.contents a:hover { color: var(--text); }
+	.contents a[aria-current] { color: var(--text); border-color: var(--tone); }
 
 	.next { position: relative; display: grid; grid-template-columns: 220px 1fr auto; align-items: center; gap: 28px; margin-top: 80px; padding: 14px 30px 14px 14px; text-decoration: none; overflow: hidden; transition: border-color 300ms, translate 300ms; }
 	.next:hover { border-color: color-mix(in srgb, var(--next) 55%, var(--line)); translate: 0 -3px; }
@@ -242,6 +253,7 @@
 		.viewer, .media:not(:has(.thumbs)) .viewer { width: 100%; }
 		.layout { grid-template-columns: 1fr; gap: 32px; }
 		aside { position: static; }
+		.contents { display: none; }
 		.next { grid-template-columns: 1fr; padding: 14px 14px 24px; }
 		.next > :global(svg) { display: none; }
 	}

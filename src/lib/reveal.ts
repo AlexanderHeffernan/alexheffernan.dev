@@ -58,6 +58,41 @@ export function reveal(root: HTMLElement) {
 	return { destroy: () => (io.disconnect(), mo.disconnect()) };
 }
 
+// Pauses the animations in artwork while it is off screen, so only what people can see costs anything.
+export function rest(node: HTMLElement) {
+	const io = new IntersectionObserver(([e]) => {
+		node.classList.toggle('resting', !e.isIntersecting);
+		for (const svg of node.querySelectorAll('svg')) e.isIntersecting ? svg.unpauseAnimations() : svg.pauseAnimations();
+	}, { rootMargin: '80px 0px' });
+	io.observe(node);
+	return { destroy: () => io.disconnect() };
+}
+
+// Reports the id of the last target above the reading line, or '' before the first one.
+export function spy(root: HTMLElement, { targets, set }: { targets: string; set: (id: string) => void }) {
+	const update = () => {
+		let id = '';
+		for (const el of root.querySelectorAll(targets)) if (el.getBoundingClientRect().top <= innerHeight * 0.4) id = el.id;
+		set(id);
+	};
+	update();
+	addEventListener('scroll', update, { passive: true });
+	return { destroy: () => removeEventListener('scroll', update) };
+}
+
+// The page transition already fades a new page in, so what lands on screen skips its own fade.
+export function showNow() {
+	const onScreen = (el: Element) => { const { top, bottom } = el.getBoundingClientRect(); return bottom > 0 && top < innerHeight; };
+	for (const el of document.querySelectorAll<HTMLElement>('[data-reveal]:not(.in)')) {
+		if (!onScreen(el)) continue;
+		el.style.transition = 'none';
+		el.classList.add('in');
+		void el.offsetWidth;
+		el.style.removeProperty('transition');
+	}
+	for (const img of document.images) if (img.complete && onScreen(img)) img.dataset.ready = img.dataset.opening = '';
+}
+
 export const relative = (iso: string, now = Date.now()) => {
 	const mins = Math.max(0, Math.round((now - new Date(iso).getTime()) / 60_000));
 	if (mins < 2) return 'just now';

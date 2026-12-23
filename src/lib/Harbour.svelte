@@ -3,12 +3,13 @@
 	import Pohutukawa from './Pohutukawa.svelte';
 	import { getTheme } from './theme.ts';
 	import { parallax } from './parallax.ts';
+	import { rest } from './reveal.ts';
 	import { getContext } from 'svelte';
 	const webgl = getContext<typeof import('../routes/3d/render.ts').renderScene | undefined>('webgl');
 	const theme = getTheme();
 </script>
 
-<div class="scene" use:parallax={webgl ? undefined : 'harbour'} class:discover={theme.automatic}>
+<div class="scene" use:rest use:parallax={webgl ? undefined : 'harbour'} class:discover={theme.automatic}>
 	<div class="landscape" aria-hidden="true">
 		{#if webgl}
 		<canvas aria-hidden="true" use:webgl={'harbour'}></canvas>

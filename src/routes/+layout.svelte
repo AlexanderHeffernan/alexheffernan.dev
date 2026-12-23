@@ -6,7 +6,8 @@
 	import Mark from '#lib/Mark.svelte';
 	import FirstLight from '#lib/FirstLight.svelte';
 	import { setTheme } from '#lib/theme.ts';
-	import { reveal, relative, formatDate, prepareImages } from '#lib/reveal.ts';
+	import { reveal, showNow, spy, relative, formatDate, prepareImages } from '#lib/reveal.ts';
+	import { onNavigate } from '$app/navigation';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import type { LayoutProps } from './$types';
@@ -19,6 +20,7 @@
 	let floating = $state(false);
 	let open = $state(false);
 	let past = $state(false);
+	let section = $state('');
 	let toggle: HTMLButtonElement;
 	let clock = $state<Record<string, string>>({});
 	let override = $state<boolean>();
@@ -96,6 +98,38 @@
 		return () => { clearInterval(timer); cleanup(); document.removeEventListener('click', outbound, true); document.removeEventListener('auxclick', outbound, true); };
 	});
 
+	// Pages cross-fade, and a project's icon travels between its card and its page.
+	onNavigate((navigation) => {
+		const { from, to } = navigation;
+		if (!to || from?.url.pathname === to.url.pathname) return;
+		// Smooth scrolling is for links within a page. Arriving on one should land in place.
+		const root = document.documentElement;
+		root.style.scrollBehavior = 'auto';
+		const settle = () => setTimeout(() => root.style.removeProperty('scroll-behavior'), 100);
+		if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			void navigation.complete.then(settle, settle);
+			return;
+		}
+		const slug = to.params?.slug ?? from?.params?.slug;
+		let icon: HTMLElement | null = null;
+		const lift = () => {
+			icon?.style.removeProperty('view-transition-name');
+			icon = document.querySelector<HTMLElement>(`[data-icon="${slug}"]`);
+			if (!icon) return;
+			icon.style.setProperty('view-transition-name', 'project-icon');
+		};
+		return new Promise<void>((resolve) => {
+			lift();
+			const transition = document.startViewTransition(async () => {
+				resolve();
+				await navigation.complete.catch(() => {});
+				showNow();
+				lift();
+			});
+			void transition.finished.finally(() => { icon?.style.removeProperty('view-transition-name'); settle(); });
+		});
+	});
+
 	const home = $derived(page.url.pathname === '/3d' ? '/3d' : '/');
 	const nav = [
 		{ href: '/#projects', match: '/projects/', label: 'Projects' },
@@ -126,7 +160,7 @@
 		<button class="menu" bind:this={toggle} aria-expanded={open} aria-controls="sections" onclick={() => open = !open}>{open ? 'Close' : 'Menu'} <span></span></button>
 		<div id="sections" class="links">
 			{#each nav as item}
-				<a href={page.url.pathname === home ? home + item.href.slice(1) : item.href} onclick={() => open = false} aria-current={item.match && page.url.pathname.startsWith(item.match) ? 'page' : undefined}>{item.label}</a>
+				<a href={page.url.pathname === home ? home + item.href.slice(1) : item.href} onclick={() => open = false} aria-current={item.match && page.url.pathname.startsWith(item.match) ? 'page' : section && item.href.endsWith(`#${section}`) ? 'location' : undefined}>{item.label}</a>
 			{/each}
 		</div>
 		<div class="socials">
@@ -138,7 +172,7 @@
 	</nav>
 </div>
 
-<main id="main" use:reveal>
+<main id="main" use:reveal use:spy={{ targets: ':scope > section[id]', set: (id) => (section = id) }}>
 	{@render children()}
 </main>
 

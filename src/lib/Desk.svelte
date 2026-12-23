@@ -5,6 +5,7 @@
 	const webgl = getContext<typeof import('../routes/3d/render.ts').renderScene | undefined>('webgl');
 	import { getTheme } from './theme.ts';
 	import { parallax } from './parallax.ts';
+	import { rest } from './reveal.ts';
 	const theme = getTheme();
 	import type { Profile } from '#lib/server/content.ts';
 	let { profile }: { profile: Profile } = $props();
@@ -38,7 +39,7 @@
 		</div>
 	</div>
 	{#if showCanvas || Workstation}
-		<button class="studio" class:discover={theme.automatic} use:parallax={webgl ? undefined : 'desk'} aria-label="Night mode at my desk" aria-pressed={theme.night} onclick={theme.toggle}>
+		<button class="studio" use:rest class:discover={theme.automatic} use:parallax={webgl ? undefined : 'desk'} aria-label="Night mode at my desk" aria-pressed={theme.night} onclick={theme.toggle}>
 			{#if webgl}
 			<canvas aria-hidden="true" use:webgl={'desk'}></canvas>
 			{:else if Workstation}

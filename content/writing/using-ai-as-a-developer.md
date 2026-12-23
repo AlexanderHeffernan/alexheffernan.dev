@@ -12,7 +12,7 @@ tags:
   - Developer Tools
   - Internship
 cover: /writing/using-ai-as-a-developer/cover.webp
-coverAlt: ""
+coverAlt: The Autohive bee mascot closing a laptop in an office at sunset
 ---
 
 Today marks my last day as an intern at Autohive before I head back to university for my final year of a Bachelor of Engineering in Software Engineering (with an AI specialisation) at Victoria University of Wellington.

@@ -133,7 +133,7 @@
 		{#each profile.experience as job}
 			<li class="job card" data-reveal style="--tone: {job.accent ?? 'var(--accent)'}">
 				{#if job.cover}
-					<a class="job-cover" href={job.url} rel="noopener" tabindex="-1">
+					<a class="job-cover" href={job.url} rel="noopener" tabindex="-1" aria-label={job.company}>
 						<img src={job.cover} alt={job.coverAlt ?? ''} width="1200" height="1500" loading="lazy" decoding="async" />
 					</a>
 				{/if}
@@ -315,7 +315,7 @@
 	.tags button { flex: none; }
 	.tags button { height: 32px; padding: 0 13px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--muted); font: 0.78rem var(--mono); transition: color 200ms, background 200ms, border-color 200ms; }
 	.tags button:hover { color: var(--text); border-color: var(--faint); }
-	.tags button.on { color: var(--bg); background: var(--accent); border-color: var(--accent); }
+	.tags button.on { color: #1a0a04; background: var(--accent); border-color: var(--accent); }
 	.empty { padding: 26px 0; border-top: 1px solid var(--line-strong); color: var(--faint); }
 
 	@media (max-width: 980px) {
@@ -354,6 +354,5 @@
 	@media (max-width: 640px) {
 		.grid { grid-template-columns: minmax(0, 1fr); }
 		.grid > li, .grid > li:last-child:nth-child(odd) { grid-column: auto; }
-		.where { flex-wrap: wrap; }
 	}
 </style>

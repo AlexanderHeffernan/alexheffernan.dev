@@ -29,8 +29,8 @@ date: 2026-10                                      # YYYY-MM it started; list is
 status: live                                       # live | beta | alpha | in-progress | archived
 kind: macOS & Windows app · Open source            # "Open source", "app", "CLI", "game" drive the filters
 featured: 3                                        # optional; the home grid shows every featured project in this order. Renumber the others.
-accent: '#3ddc84'                                  # brand colour; tints the card and the generated cover
-cover: /projects/stoke.webp                        # optional 1440x900 screenshot; without one, src/lib/Cover.svelte draws artwork from accent + kind
+accent: '#3ddc84'                                  # brand colour; tints the card, page and social card
+cover: /projects/stoke.webp                        # 1440x900 screenshot; shown on the previous project's "Next project" card
 icon: /logos/stoke.webp                           # the card shows the icon on a tile styled for the project in ProjectCard.svelte
 motion: /projects/motion/stoke.mp4                 # optional 768x480 muted loop (~10–15s) with a .webp poster beside it; plays on hover, or in view on phones
 github: AlexanderHeffernan/Stoke                   # matches live GitHub activity
@@ -42,6 +42,9 @@ metrics:                                           # optional, 2 or 4 items, sho
 
 Body: who it's for, the problem, what was hard, what's interesting. Short is fine for small projects.
 To capture a cover: `agent-browser set viewport 1440 900 1`, open the live site, screenshot, convert to WebP.
+
+Social cards show a picture if `src/lib/server/og/<slug>.jpg` exists (560x518 for a project, 560x315 for a post). Pick a crop that reads at small size:
+`magick cover.webp -resize '560x518^' -gravity center -extent 560x518 -quality 86 src/lib/server/og/<slug>.jpg`
 
 There is no projects index: the home page shows the featured projects and GitHub holds the rest. Write a project file when one deserves a story.
 
@@ -76,7 +79,7 @@ Source: his X/LinkedIn history in LastPeek (`lastpeek` MCP: `list_drafts`) and h
 ## Common requests
 
 - **"I shipped X"** → update the project's file (status, body, `links`, cover).
-- **"New project X"** → project file and cover screenshot (or just an `accent`). Ask before making it featured.
+- **"New project X"** → project file and cover screenshot and social card picture. Ask before making it featured.
 - **"Write a post about …"** → draft in `content/writing/` with `draft: true`, show Alex the rendered page, remove `draft` when he approves. Offer to draft the X/LinkedIn post in LastPeek.
 - **"New job / role"** → `profile.yaml` experience (newest first; roles newest first), `intro`, `role`, and the JSON-LD `jobTitle`/`worksFor` in `src/routes/+page.svelte`.
 

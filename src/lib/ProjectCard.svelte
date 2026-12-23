@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Project } from '#lib/server/content.ts';
 	import Icon from './Icon.svelte';
+	import { rest } from './reveal.ts';
 
 	let { p }: { p: Omit<Project, 'html'> } = $props();
 	let video = $state<HTMLVideoElement>();
@@ -60,7 +61,7 @@
 
 <!-- The whole card opens the write-up through "Read more"; "Check it out" sits above it and goes to the product. -->
 <article class="project card" style="--tone: {p.accent ?? 'var(--accent)'}"
-	onpointermove={glow} onpointerenter={(e) => e.pointerType === 'mouse' && play()} onpointerleave={stop} onfocus={play} onblur={stop} use:watch>
+	onpointermove={glow} onpointerenter={(e) => e.pointerType === 'mouse' && play()} onpointerleave={stop} onfocus={play} onblur={stop} use:watch use:rest>
 	<div class="shot {p.slug}" class:playing>
 		<div class="art" aria-hidden="true">
 			{#if p.slug === 'stoke'}
@@ -110,7 +111,7 @@
 					<div class="lines">{#each [...requests, ...requests] as [method, path, code, ms]}<p><b>{method}</b><span>{path}</span><i>{code}</i><em>{ms} ms</em></p>{/each}</div>
 				</div>
 			{/if}
-			{#if p.icon}<img class="icon" class:pixel src={p.icon} alt="" width="128" height="128" loading="lazy" />{/if}
+			{#if p.icon}<img class="icon" class:pixel data-icon={p.slug} src={p.icon} alt="" width="128" height="128" loading="lazy" />{/if}
 		</div>
 		{#if p.motion}
 			<video bind:this={video} src={p.motion} poster={p.motion.replace(/\.mp4$/, '.webp')} muted loop playsinline preload="none" aria-label="{p.title} in action" tabindex="-1"></video>
@@ -145,7 +146,7 @@
 		box-shadow: 0 24px 60px -28px color-mix(in srgb, var(--tone) 60%, transparent);
 	}
 	.project { container-type: inline-size; }
-	.shot { position: relative; z-index: 4; aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid var(--line); background: var(--tone); isolation: isolate; }
+	.shot { position: relative; z-index: 4; aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid var(--line); background: var(--tone) padding-box; isolation: isolate; }
 	.art, video { position: absolute; inset: 0; width: 100%; height: 100%; }
 	.art { display: grid; place-items: center; overflow: hidden; transition: opacity 450ms, transform 700ms cubic-bezier(.2,.7,.2,1), filter 450ms; }
 	video { object-fit: cover; opacity: 0; transform: scale(1.04); transition: opacity 180ms, transform 600ms cubic-bezier(.2,.7,.2,1); }
@@ -176,7 +177,7 @@
 	.mini { position: relative; display: grid; place-items: center; height: 66%; aspect-ratio: 1; border-radius: 50%; background: conic-gradient(var(--c) calc(var(--a) * 1%), #ffffff26 0); animation: drain var(--d) ease-in-out infinite alternate; }
 	.mini::before { content: ''; position: absolute; inset: 2px; border-radius: 50%; background: #120d33; }
 	.mini img { position: relative; width: 58%; border-radius: 50%; }
-	.dropdown { position: absolute; left: 47%; right: 5%; top: 18%; display: grid; gap: 9%; padding: 5.5% 6%; border: 1px solid #ffffff24; border-radius: 12px; background: #120d33d9; backdrop-filter: blur(10px); box-shadow: 0 24px 40px -18px #000c; font: 600 clamp(8px, 2.5cqw, 11px)/1 var(--body); color: #e9e7ff; }
+	.dropdown { position: absolute; left: 47%; right: 5%; top: 18%; display: grid; gap: 3cqw; padding: 5.5% 6%; border: 1px solid #ffffff24; border-radius: 12px; background: #120d33d9; backdrop-filter: blur(10px); box-shadow: 0 24px 40px -18px #000c; font: 600 clamp(8px, 2.5cqw, 11px)/1 var(--body); color: #e9e7ff; }
 	.row p { display: flex; align-items: center; gap: 6px; margin: 0 0 7px; }
 	.row img { width: 1.4em; border-radius: 50%; }
 	.meter { display: block; height: 5px; border-radius: 9px; background: #ffffff14; overflow: hidden; }
@@ -245,5 +246,4 @@
 	.kind { font: 0.74rem var(--mono); color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 	h3 { font-size: 1.4rem; margin: 12px 0 6px; }
 	.body > p { margin: 0; color: var(--muted); font-size: 0.95rem; }
-	.row p { color: var(--muted); font-size: 0.95rem; }
 </style>
