@@ -1,8 +1,7 @@
 <script lang="ts">
 	import Icon from '#lib/Icon.svelte';
 	import Bay from './Bay.svelte';
-	import { getContext, onMount } from 'svelte';
-	const webgl = getContext<typeof import('../routes/3d/render.ts').renderScene | undefined>('webgl');
+	import { onMount } from 'svelte';
 	import { getTheme } from './theme.ts';
 	import { parallax } from './parallax.ts';
 	import { rest } from './reveal.ts';
@@ -15,16 +14,11 @@
 		const observer = new IntersectionObserver(([entry]) => {
 			if (!entry.isIntersecting) return;
 			observer.disconnect();
-			if (webgl) {
-				showCanvas = true;
-				return;
-			}
 			import('./Workstation.svelte').then(module => Workstation = module.default);
 		}, { rootMargin: '1500px 0px' });
 		observer.observe(contact);
 		return () => observer.disconnect();
 	});
-	let showCanvas = $state(false);
 </script>
 
 <section class="section" id="contact" bind:this={contact}>
@@ -38,14 +32,10 @@
 			<a href={profile.links.linkedin} aria-label="LinkedIn" title="LinkedIn" rel="me noopener"><Icon name="linkedin" /></a>
 		</div>
 	</div>
-	{#if showCanvas || Workstation}
-		<button class="studio" use:rest class:discover={theme.automatic} use:parallax={webgl ? undefined : 'desk'} aria-label="Night mode at my desk" aria-pressed={theme.night} onclick={theme.toggle}>
-			{#if webgl}
-			<canvas aria-hidden="true" use:webgl={'desk'}></canvas>
-			{:else if Workstation}
+	{#if Workstation}
+		<button class="studio" use:rest class:discover={theme.automatic} use:parallax={'desk'} aria-label="Night mode at my desk" aria-pressed={theme.night} onclick={theme.toggle}>
 			<Bay windowView />
 			<Workstation />
-			{/if}
 		</button>
 	{:else}
 		<div class="studio" aria-hidden="true"></div>
@@ -66,8 +56,8 @@
 	span, .social a:hover { color: var(--accent); }
 	p { color: #d0cfdc; max-width: min(29vw, 25em); margin: 30px 0 28px; font-size: 1.1rem; line-height: 1.55; text-wrap: balance; }
 	.social { display: flex; gap: 10px; margin-top: 22px; }
-	.social a { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line-strong); background: #ffffff08; text-decoration: none; transition: color 200ms, border-color 200ms, background 200ms, transform 300ms cubic-bezier(.3,.7,.4,1.4); }
-	.social a:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); transform: translateY(-2px); }
+	.social a { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line-strong); background: #ffffff08; text-decoration: none; transition: color 200ms, border-color 200ms, background 200ms; }
+	.social a:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
 	.studio {
 		position: relative; justify-self: end; width: min(65%, max(98svh, 760px), 990px);
 		margin-right: max(0px, (100vw - 1500px) / 2);

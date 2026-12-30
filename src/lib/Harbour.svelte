@@ -4,28 +4,20 @@
 	import { getTheme } from './theme.ts';
 	import { parallax } from './parallax.ts';
 	import { rest } from './reveal.ts';
-	import { getContext } from 'svelte';
-	const webgl = getContext<typeof import('../routes/3d/render.ts').renderScene | undefined>('webgl');
 	const theme = getTheme();
 </script>
 
-<div class="scene" use:rest use:parallax={webgl ? undefined : 'harbour'} class:discover={theme.automatic}>
+<div class="scene" use:rest use:parallax={'harbour'} class:discover={theme.automatic}>
 	<div class="landscape" aria-hidden="true">
-		{#if webgl}
-		<canvas aria-hidden="true" use:webgl={'harbour'}></canvas>
-		{:else}
 		<Bay />
 		{#each Array(17) as _, i}
 			<i style="left:{(i * 37) % 60 + 5}%;top:{(i * 17) % 14 + 5}%;animation-delay:-{i * .71}s"></i>
 		{/each}
 		<span class="meteor"></span>
-		{/if}
 	</div>
-	{#if !webgl}
 	<div class="canopy" aria-hidden="true">
 		<svg data-depth="1.85" data-anchor viewBox="0 0 1000 800"><Pohutukawa /></svg>
 	</div>
-	{/if}
 	<button class="sky" aria-label="Night mode" aria-pressed={theme.night} onclick={theme.toggle}></button>
 </div>
 

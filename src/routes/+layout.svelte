@@ -130,7 +130,6 @@
 		});
 	});
 
-	const home = $derived(page.url.pathname === '/3d' ? '/3d' : '/');
 	const nav = [
 		{ href: '/#projects', match: '/projects/', label: 'Projects' },
 		{ href: '/#experience', label: 'Experience' },
@@ -149,25 +148,25 @@
 	<link rel="alternate" type="application/rss+xml" title="Alex Heffernan: Writing" href="/rss.xml" />
 </svelte:head>
 
-{#if page.url.pathname === home}<FirstLight />{/if}
+{#if page.url.pathname === '/'}<FirstLight />{/if}
 <a class="skip" href="#main">Skip to content</a>
 
 <div class="nav-shell" class:floating class:open>
 	<nav class="nav" aria-label="Main" onfocusout={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) open = false; }}>
-		<a class="brand" href="{home}#top" aria-label="Alex Heffernan, home" onclick={() => open = false}>
+		<a class="brand" href="/#top" aria-label="Alex Heffernan, home" onclick={() => open = false}>
 			<Mark />
 		</a>
 		<button class="menu" bind:this={toggle} aria-expanded={open} aria-controls="sections" onclick={() => open = !open}>{open ? 'Close' : 'Menu'} <span></span></button>
 		<div id="sections" class="links">
 			{#each nav as item}
-				<a href={page.url.pathname === home ? home + item.href.slice(1) : item.href} onclick={() => open = false} aria-current={item.match && page.url.pathname.startsWith(item.match) ? 'page' : section && item.href.endsWith(`#${section}`) ? 'location' : undefined}>{item.label}</a>
+				<a href={item.href} onclick={() => open = false} aria-current={item.match && page.url.pathname.startsWith(item.match) ? 'page' : section && item.href.endsWith(`#${section}`) ? 'location' : undefined}>{item.label}</a>
 			{/each}
 		</div>
 		<div class="socials">
 			<a class="icon" href={profile.links.github} aria-label="GitHub" rel="me noopener"><Icon name="github" /></a>
 			<a class="icon" href={profile.links.x} aria-label="X" rel="me noopener"><Icon name="x" /></a>
 			<a class="icon hide-sm" href={profile.links.linkedin} aria-label="LinkedIn" rel="me noopener"><Icon name="linkedin" /></a>
-			<a class="button ghost small" href="{home}#contact" onclick={() => open = false}>Contact <Icon name="external"/></a>
+			<a class="button ghost small" href="/#contact" onclick={() => open = false}>Contact <Icon name="external"/></a>
 		</div>
 	</nav>
 </div>
