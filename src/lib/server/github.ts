@@ -8,7 +8,7 @@ const TIME_ZONE = 'Pacific/Auckland';
 export type Day = { date: string; count: number; level: 0 | 1 | 2 | 3 | 4 };
 export type Contributions = { total: number; streak: number; lastWeek: number; today: number };
 
-export type Push = { repo: string; message: string; url: string; at: string };
+export type Push = { repo: string; fullName: string; message: string; url: string; at: string };
 export type Repo = {
 	name: string;
 	fullName: string;
@@ -148,7 +148,7 @@ export function getRecentPushes() {
 					} catch {
 						// Keep the generic message; the link still works.
 					}
-					return { repo: e.repo.name.split('/')[1], message, url, at: e.created_at };
+					return { repo: e.repo.name.split('/')[1], fullName: e.repo.name, message, url, at: e.created_at };
 				})
 			);
 			// Merge commits say nothing about the work, so skip them.

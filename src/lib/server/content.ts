@@ -3,7 +3,7 @@
 import { parse } from 'yaml';
 import { Marked } from 'marked';
 
-export type Link = { site?: string; repo?: string; writing?: string };
+export type Link = { site?: string; siteLabel?: string; repo?: string; writing?: string };
 
 export type Project = {
 	slug: string;
@@ -73,6 +73,8 @@ export type Profile = {
 
 const marked = new Marked({ gfm: true });
 marked.use({
+	// Wide code blocks scroll sideways, so keyboards need to reach them.
+	hooks: { postprocess: (html) => html.replaceAll('<pre>', '<pre tabindex="0">') },
 	renderer: {
 		// Headings get ids so posts can be deep-linked.
 		heading({ tokens, depth }) {

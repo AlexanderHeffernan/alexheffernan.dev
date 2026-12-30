@@ -9,7 +9,9 @@
 	let paused = $state(true);
 	let muted = $state(true);
 	let preview = $state(true);
-	let time = $state(0);
+	// Unset until the film moves: writing 0 to currentTime would swap the poster for the first frame.
+	let position = $state<number>();
+	const time = $derived(position ?? 0);
 	let duration = $state(0);
 	let buffered = $state(0);
 	let idle = $state(false);
@@ -60,7 +62,7 @@
 		if (!video || !duration) return;
 		const r = bar.getBoundingClientRect();
 		video.currentTime = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * duration;
-		time = video.currentTime;
+		position = video.currentTime;
 	}
 	function scrub(node: HTMLElement) {
 		const down = (e: PointerEvent) => {
@@ -90,7 +92,7 @@
 <div class="player" class:idle class:paused class:preview class:full bind:this={root} onpointermove={wake} onkeydown={keys}>
 	<!-- svelte-ignore a11y_click_events_have_key_events, a11y_media_has_caption -->
 	<video bind:this={video} {src} {poster} playsinline bind:muted loop={preview} preload="metadata" aria-label={alt}
-		bind:paused bind:currentTime={time} bind:duration
+		bind:paused bind:currentTime={position} bind:duration
 		onprogress={() => { if (video?.buffered.length) buffered = video.buffered.end(video.buffered.length - 1); }}
 		onended={() => { wake(); }}
 		onloadstart={() => (loading = true)} onwaiting={() => (loading = true)}
@@ -138,8 +140,8 @@
 	svg { width: 20px; height: 20px; fill: currentColor; }
 	svg .line { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-	.sound { position: absolute; left: 18px; bottom: 18px; display: inline-flex; align-items: center; gap: 12px; padding: 7px 18px 7px 7px; border-radius: 99px; white-space: nowrap; font: 600 .92rem var(--body, inherit); color: #fff; background: #0a0b14a6; backdrop-filter: blur(14px) saturate(1.4); border: 1px solid #ffffff30; box-shadow: 0 14px 40px -12px #000c; transition: background 250ms, scale 250ms cubic-bezier(.2,.7,.2,1), border-color 250ms; }
-	.sound:hover { background: color-mix(in srgb, var(--tone, var(--accent)) 55%, #0a0b14); border-color: #ffffff55; scale: 1.04; }
+	.sound { position: absolute; left: 18px; bottom: 18px; display: inline-flex; align-items: center; gap: 12px; padding: 7px 18px 7px 7px; border-radius: 99px; white-space: nowrap; font: 600 .92rem var(--body, inherit); color: #fff; background: #0a0b14a6; backdrop-filter: blur(14px) saturate(1.4); border: 1px solid #ffffff30; box-shadow: 0 14px 40px -12px #000c; transition: background 250ms, border-color 250ms; }
+	.sound:hover { background: color-mix(in srgb, var(--tone, var(--accent)) 55%, #0a0b14); border-color: #ffffff55; }
 	.disc { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--tone, var(--accent)); }
 	.disc { position: relative; }
 	.disc svg { width: 14px; height: 14px; translate: 1px 0; }

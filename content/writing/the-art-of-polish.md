@@ -12,7 +12,7 @@ tags:
   - User Experience
   - Product Quality
 cover: /writing/the-art-of-polish/cover.webp
-coverAlt: ""
+coverAlt: The Autohive bee mascot at a desk, working on a glowing chat window
 ---
 
 There's a difference between "it works" and "it actually feels good to use."
@@ -161,4 +161,4 @@ As an intern, being trusted with this kind of work and given the space to follow
 
 ---
 
-If you haven't checked out Autohive lately, [give it a try](https://autohive.ai). You might not notice exactly what changed, but hopefully you'll feel it.
+If you haven't checked out Autohive lately, [give it a try](https://autohive.com). You might not notice exactly what changed, but hopefully you'll feel it.

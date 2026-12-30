@@ -5,6 +5,7 @@ description: A practical breakdown of how I use Amp, Copilot, and Codex to
   access top-tier AI models every day without spending a dollar — and the menu
   bar app I built to make it all work.
 date: 2026-03-05
+updated: 2026-12-31
 tags:
   - AI
   - Software Development
@@ -12,6 +13,10 @@ tags:
 cover: /writing/using-ai-every-day-without-spending-a-dollar/cover.webp
 coverAlt: A large $0 beside three quota rings for Amp, Codex and Copilot around the Rashun icon
 ---
+
+> **Update, December 2026:** I wrote this back in March, when I was a student getting by on free plans, and those plans may have changed since. These days I happily pay for AI. I've been on the US$100 plans for many months now, switching between ChatGPT and Claude, and the team at Amp kindly gave me a subscription too.
+>
+> [Rashun](/projects/rashun) is still useful day to day. Bigger plans have limits as well, so I check it to see which tool has the most left, and whether I've got room to take on something big before a reset.
 
 I use AI coding tools every single day. Opus 4.6, GPT Codex 5.3, Claude Sonnet 4.6 — the same models that developers on $20–$200/month plans are using. And I'm not paying for any of it.
 

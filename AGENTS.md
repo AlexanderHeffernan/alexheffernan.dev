@@ -34,13 +34,13 @@ cover: /projects/stoke.webp                        # 1440x900 screenshot; shown 
 icon: /logos/stoke.webp                           # the card shows the icon on a tile styled for the project in ProjectCard.svelte
 motion: /projects/motion/stoke.mp4                 # optional 768x480 muted loop (~10–15s) with a .webp poster beside it; plays on hover, or in view on phones
 github: AlexanderHeffernan/Stoke                   # matches live GitHub activity
-links: { site: https://..., repo: https://..., writing: /writing/... }
+links: { site: https://..., repo: https://..., writing: /writing/... }  # add siteLabel if "Check it out" would mislead
 stack: [Tauri, Rust, TypeScript]
 metrics:                                           # optional, 2 or 4 items, shown on the project page only
   - { value: 124k, label: requests in 30 days }
 ```
 
-Body: who it's for, the problem, what was hard, what's interesting. Short is fine for small projects.
+Body: what it is and who it's for, the problem, what was hard, what's interesting. Short is fine for small projects.
 To capture a cover: `agent-browser set viewport 1440 900 1`, open the live site, screenshot, convert to WebP.
 
 Social cards show a picture if `src/lib/server/og/<slug>.jpg` exists (560x518 for a project, 560x315 for a post). Pick a crop that reads at small size:
@@ -69,6 +69,11 @@ Source: his X/LinkedIn history in LastPeek (`lastpeek` MCP: `list_drafts`) and h
 
 - Plain, specific, first person. Kiwi-casual, not corporate. Short sentences.
 - Say what happened and why it mattered to a real person. Concrete numbers he's okayed.
+- Assume every reader is meeting the project for the first time. Say what it is, who it's for and why he made it before anything else. Leave out details that only make sense to someone who already uses it, and explain any idea the page depends on (like home staging).
+- Readers are technical. They don't know the project, but they know the field, so use the normal term (eval system, API, MCP, CLI, load test) instead of describing it in lay words.
+- Every sentence has to tell the reader something about the project. Explain an idea only when the page depends on it; don't describe what a Raspberry Pi is. Leave out padding such as rejected names, abandoned versions and first attempts.
+- Use his Amp threads and posts to understand a project, then write from that understanding. Don't retell what's in them: a detail from a thread only goes in if a first-time reader would care.
+- Technical depth is welcome when it starts from a problem the reader can picture. Skip lists of internals, tool names and counts.
 - Small edits to his own words, not rewrites. If he gave rough notes, tighten them, don't replace them.
 - **Never**: hype words (game-changer, revolutionary, unleash, supercharge), "procurement", "putting tokens to use", "it's not X, it's Y" constructions, em dashes in headlines, emoji in UI, hashtags, sales pitches for Autohive or Amp.
 - Don't name teammates, customers, internal codenames, PR numbers or internal metrics unless Alex says so. Autohive's internal usage data is private.
@@ -89,7 +94,7 @@ Before a redesign: build and run the current site, then snapshot it into `static
 
 ## Live data
 
-Keep GitHub data public only. If GitHub fails, the ticker links to Alex’s profile.
+Keep GitHub data public only. Ticker lines say what they count ("62-day contribution streak", not "62-day streak"). If GitHub fails, the ticker links to Alex’s profile.
 
 ## SEO
 
@@ -108,6 +113,7 @@ Then look at the changed page in a browser (dev server: `amp orb services ensure
 
 - Import from `#lib/...` (SvelteKit 3), with `.ts` extensions for TypeScript modules.
 - Design tokens live in `src/app.css` (`--accent`, `--display`, etc.). Reuse `.card`, `.chip`, `.button`, `.eyebrow`, `.status`, `[data-reveal]`.
+- Buttons and links change colour on hover. They don't glow, and their icons don't move or grow.
 - Respect `prefers-reduced-motion`. No new dependencies without a reason.
 - Keep pages fast: prerender anything that only changes on deploy, load live data in the browser.
 - Keep Alex’s portrait clear and undistorted. Check both sunset and night in `src/lib/Harbour.svelte` when changing the hero.

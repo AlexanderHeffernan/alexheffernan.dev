@@ -3,7 +3,7 @@ export type Activity = {
 	today: number | null;
 	week: number | null;
 	streak: number | null;
-	lastCommit: { message: string; repo: string; url: string; at: string } | null;
+	lastCommit: { message: string; repo: string; repoUrl: string; url: string; at: string } | null;
 	languages: { name: string; percent: number; color: string | null }[];
 };
 

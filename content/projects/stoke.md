@@ -2,9 +2,7 @@
 title: Stoke
 tagline: Your GitHub streak, in your menu bar or system tray.
 description: >-
-  A small macOS menu-bar and Windows tray app for keeping your contribution
-  streak alive, chasing personal bests and seeing what the people you follow
-  are building. One web UI, a Tauri shell, no backend.
+  A small Mac and Windows app that shows your GitHub activity for the day, keeps your streak going, and lets you see how your friends are doing.
 date: 2026-10
 status: live
 kind: macOS & Windows app · Open source
@@ -17,7 +15,7 @@ motion: /projects/motion/stoke.mp4
 links:
   site: https://stoke.alexheffernan.dev
   repo: https://github.com/AlexanderHeffernan/Stoke
-stack: [Tauri, Rust, TypeScript, GitHub GraphQL]
+stack: [Tauri, Rust, JavaScript, GitHub GraphQL]
 media:
   - src: /projects/stoke/film.mp4
     poster: /projects/stoke/film.webp
@@ -37,10 +35,28 @@ media:
     alt: The celebration when a push lands
 ---
 
-Stoke started as a little Mac menu bar app for keeping an eye on my own GitHub contributions. Adding a few friends so I had someone to chase made it a lot more fun, and it grew from there.
+GitHub counts the contributions you make each day. Make one every day and you build up a streak, which is surprisingly motivating until you forget to check it.
 
-Now it runs on macOS and Windows, with six menu bar styles, a dashboard you can rearrange, a leaderboard for people you follow, and celebrations that only go off once GitHub confirms new activity.
+Stoke keeps that number in front of you, in your Mac's menu bar or the Windows system tray. I built it to keep myself going, and to share with my friends.
 
-One codebase builds both apps. The dashboard is a web UI, and a small Tauri shell in Rust handles the tray, notifications, launch at login and signed updates. No subscriptions, analytics or servers.
+## What it does
 
-The website's hero runs the real app on sample data, so you can click around before installing it.
+One click shows today's count, your streak and your personal best, next to the people you follow. When new work lands on GitHub, fireworks come together to form the number you just added.
+
+You choose what goes in it, because different things motivate different people. You can race your own past years, or add a leaderboard for everyone on your team.
+
+## Why friends matter
+
+A streak on your own is easy to let slide. Seeing that a friend has already done more than you today is much harder to ignore. You can pin your favourite people to the top, and see how their day, week and year are going.
+
+## What was hard
+
+The menu bar only gives you a tiny space, and it has to look good and make sense at a glance. There are six styles to pick from, so you can find one you like having there all day.
+
+Celebrations have to feel instant, and they have to be right. If you turn it on, Stoke notices when you push, then waits for GitHub to count it before it sets anything off.
+
+## One app for Mac and Windows
+
+Stoke started out only for Mac. I didn't want to look after two separate apps, so I rebuilt it with Tauri as one codebase that runs on both.
+
+It's free and open source, with no tracking and nothing new to sign up for. You can try it on the website before installing it.

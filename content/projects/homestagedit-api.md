@@ -1,10 +1,8 @@
 ---
 title: HomeStagedIT API
-tagline: The production .NET API I built for my honours project.
+tagline: The API behind HomeStagedIT's mobile app, built for my honours project.
 description: >-
-  Built for my honours project with HomeStagedIT, this .NET 10 API runs in
-  production behind their mobile app, alongside a legacy website and the same
-  database. 963 tests at 92% coverage, and about 124k live requests a month.
+  The API that connects HomeStagedIT's mobile app to the data its customers already had. I built it for my honours project, and it now handles about 124k requests a month.
 date: 2026-03
 status: live
 kind: Honours project · Production API
@@ -14,65 +12,58 @@ accent: '#f5a623'
 cover: /projects/homestagedit.webp
 links:
   site: https://homestagedit.com
+  siteLabel: Visit HomeStagedIT
 stack: [C#, .NET 10, Minimal APIs, EF Core, SQL Server, Azure, JWT, OpenAPI]
 metrics:
   - value: 124k
     label: live requests in 30 days
   - value: '167'
     label: API operations
-  - value: '963'
-    label: automated tests
-  - value: 92%
-    label: line coverage
 media:
   - src: /projects/homestagedit-api/film.mp4
     poster: /projects/homestagedit-api/film.webp
     audio: true
-    alt: A short film of how the API sits beside the old website, from the shared data and one-transaction jobs to live use and the website moving over
+    alt: A short film of how the API sits beside the existing web platform, from the shared data to live use and the web platform moving over
   - src: /education/honours-poster-full.webp
     alt: My honours poster, An API for the Incremental Modernisation of HomeStagedIT
 ---
 
 ## The problem
 
-HomeStagedIT helps home staging companies manage jobs, inventory, contacts and schedules. All of it ran through an ASP.NET Web Forms website, with business rules and database queries spread through the page code. Customers wanted a mobile app. There was nothing for a phone to talk to.
+HomeStagedIT makes software for home staging companies, the people who furnish houses before they're sold. It started as a web platform they use in their browser, and customers needed a mobile app as well.
 
-My [honours project](/education/honours-poster-full.webp) at Victoria University of Wellington was the backend for that app. Cara Lill built the [app](/projects/homestagedit-mobile) as her honours project, and I built the API it calls.
+The trouble was that everything lived inside that web platform. An app had no way to get to the jobs, furniture or calendars. It needed an API that both could use.
 
-The full [honours report](/projects/homestagedit-api/honours-report.pdf) goes into the design and evaluation in more detail. I've blacked out a few details about the live system's security.
+That became my [honours project](/education/honours-poster-full.webp) at Victoria University of Wellington. Cara Lill built the [app](/projects/homestagedit-mobile) for hers, and I built the API behind it.
 
-## Working beside a live system
+## Working beside a live platform
 
-The catch was that the website had to keep running on the same SQL Server database and image storage. So no renaming columns and no reshaping old tables. Spent the first weeks auditing how the website used the database and digging the business rules out of its pages.
+Companies were using the web platform every day, so I couldn't stop it or rearrange its data. The API had to use the same database, and a change made in the app had to show up on the web platform, and the other way round.
 
-The API maps clean C# names onto the old columns and keeps anything new, like refresh tokens, permissions and telemetry, in its own tables. Images keep the website's per-customer layout, so a photo uploaded from either side works on both.
+Most of the rules about how the business works were buried in the web platform's code, so I had to dig them out and understand them before I could build on top of them.
 
-## Design
+## Getting the design right
 
-Started with an OpenAPI contract: 167 operations across 11 domains. Cara and I both worked from it, so the app and the API could be built at the same time.
+Cara and I agreed on what the API would do before either of us built much, and wrote it up as a shared OpenAPI spec. That let us work at the same time without waiting on each other.
 
-The API uses ASP.NET Core Minimal APIs, EF Core and feature folders. Each request gets its customer from a validated token, never from a parameter, and query filters keep it inside that customer's records. I wrote 25 decision records along the way, and they ended up being the best documentation for both my markers and the agents I worked with.
+Two things mattered most. One company should never see another's data, so every request is limited to the company that's signed in. And finishing a job changes a lot at once, like the furniture, the calendar and the emails. It all happens in one database transaction, so nobody ends up with a half-finished job.
 
-Some operations touch a lot at once. Finalising a job closes it, releases its inventory, removes calendar events, updates email schedules and records history. All of that commits in one transaction, so a failure rolls the lot back instead of leaving a half-finished job.
+## Checking it works
 
-## Testing
+When I handed it in, it had 963 automated tests covering 92% of the code. I also load tested it locally with about 657,000 requests, and none of them failed.
 
-At submission there were 963 tests, all passing, with 92% line coverage. They run on in-memory SQLite and fake storage, so they're quick but don't prove SQL Server behaviour.
-
-For load I wrote seven k6 profiles against a local copy of the stack. They sent 657,064 requests with none failing, and p95 latency stayed between 38 and 66 ms. That was one laptop and synthetic reads, so it says little about Azure.
-
-Security got an OWASP API Top 10 self-review plus DevSkim, Gitleaks and ZAP scans. The review also listed work still to do, like login throttling and hashing stored refresh tokens.
+The full [honours report](/projects/homestagedit-api/honours-report.pdf) covers the design and testing in detail.
 
 ## Going live
 
-The API runs on Azure App Service, with staging and production each paired to their own app build. I also added an API dashboard to the website's admin area. In the 30 days to 13 December 2026 it logged 123,631 live requests across 128 endpoints, averaging 239 ms.
+Staging companies now use the API every day through the app. I built a dashboard so we can see how it's going, and in the 30 days to 13 December 2026 it handled 123,631 requests.
 
-The dashboard has already earned its keep. It caught package-list requests creeping toward the 30 second SQL timeout, which turned out to be tenant-code mappings that didn't match the old SQL types. Later I gave my Amp agents read-only access to it through a plugin, so now I can ask about production errors and latency the way I'd ask a teammate.
+The dashboard shows which parts are slow or failing, often before anyone has to tell us. My coding agents can read it too, so I can ask one what's going wrong and it checks the real numbers before it answers.
 
-## The website starts moving over
+That's the part I'm proudest of. I can open it up and see something I built for uni helping real people get their work done.
 
-Moving website features onto the API was in the original plan. The partners deferred it to focus on mobile, so I wrote a proposal for moving pieces across when the benefit justifies the cost. The API was built so any part of the website can switch over whenever it's ready.
+## What's next
 
-Since November that's started. The website now signs in to the API with its existing session, and its dashboard, notifications and tips admin run through the API. In the 30 days to 13 December it made 9,879 calls to the API. Jobs, inventory and the other core workflows still live in the old pages, and they can move one at a time.
+The web platform is starting to move onto the API as well. Its dashboard and notifications already have, and the rest can follow one piece at a time, only where it's worth it, without a big risky rewrite.
 
-I still look after all of it. I've also added address lookup, weather, inventory category controls and push notifications across the API, the app and the website. The code belongs to HomeStagedIT, so it's private.
+I still look after the API. The code belongs to HomeStagedIT, so it's private.

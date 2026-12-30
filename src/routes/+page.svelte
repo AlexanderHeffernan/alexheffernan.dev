@@ -238,6 +238,7 @@
 	.dot { display: inline-block; width: .17em; height: .17em; margin-left: .05em; border-radius: 50%; background: var(--accent); transition: background-color .8s; }
 	h1 { font: 750 clamp(70px, min(8vw, 15vh), 122px)/.92 var(--display); letter-spacing: -.052em; margin: 26px 0 28px -.045em; }
 	.meta { position: absolute; bottom: 30px; left: 0; display: flex; align-items: center; gap: 10px; color: #b7b7c9; max-width: 65%; pointer-events: auto; }
+	.meta > :global(svg) { flex: none; }
 	.lede a { color: var(--text); text-decoration: underline; text-decoration-color: rgb(var(--accent-rgb) / .55); text-decoration-thickness: 1.5px; text-underline-offset: .22em; }
 	.lede a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 	.lede { max-width: 25em; margin: 0 0 28px; font-size: clamp(17px, 1.32vw, 20px); color: #d0cfdc; line-height: 1.55; text-wrap: pretty; }

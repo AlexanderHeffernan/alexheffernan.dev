@@ -20,7 +20,7 @@
 	];
 
 	// The HomeStagedIT API: its two clients on the left, what it talks to on the right.
-	const clients = [{ y: 92, label: 'Mobile app' }, { y: 158, label: 'Legacy website' }];
+	const clients = [{ y: 92, label: 'Mobile app' }, { y: 158, label: 'Web platform' }];
 	const stores = [{ y: 70, label: 'SQL Server' }, { y: 125, label: 'Blob storage' }, { y: 180, label: 'Telemetry' }];
 	const requests = [
 		['GET', '/jobs?status=staged', 200, 38], ['POST', '/inventory/items', 201, 112], ['GET', '/jobs/2841/items', 200, 64],
@@ -124,7 +124,7 @@
 		<h3>{p.title}</h3>
 		<p>{p.tagline}</p>
 		<div class="actions">
-			{#if live}<a class="go" href={live}>Check it out <Icon name="external" size={15} /></a>{/if}
+			{#if live}<a class="go" href={live}>{p.links.siteLabel ?? 'Check it out'} <Icon name="external" size={15} /></a>{/if}
 			<a class="more" href="/projects/{p.slug}" aria-label="Read more about {p.title}">Read more <Icon name="arrow" size={15} /></a>
 		</div>
 	</div>
@@ -232,17 +232,14 @@
 	.body { display: flex; flex-direction: column; flex: 1; padding: 18px 20px 20px; }
 	.meta { display: flex; justify-content: space-between; gap: 12px; }
 	.actions { display: flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 18px; }
-	.actions a { position: relative; display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 14px; border-radius: 9px; font-size: .86rem; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background-color 240ms ease, border-color 240ms ease, color 240ms ease, box-shadow 280ms ease; }
-	.actions :global(svg) { transition: translate 320ms cubic-bezier(.2,.8,.2,1); }
-	.go { z-index: 6; background: color-mix(in srgb, var(--tone) 88%, white); color: #0b0c14; }
-	.go:hover { box-shadow: 0 8px 26px -6px color-mix(in srgb, var(--tone) 70%, transparent); }
-	.go:hover :global(svg) { translate: 2px -2px; }
+	.actions a { position: relative; display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 14px; border-radius: 9px; font-size: .86rem; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background-color 240ms ease, border-color 240ms ease, color 240ms ease, box-shadow 200ms ease; }
+	.go { z-index: 6; box-shadow: inset 0 0 0 40px rgb(255 255 255 / 0); background: color-mix(in srgb, var(--tone) 88%, white); color: #0b0c14; }
+	.go:hover { box-shadow: inset 0 0 0 40px rgb(255 255 255 / 0.16); }
 	.more { z-index: 5; color: var(--muted); border: 1px solid var(--line-strong); }
 	/* Read more stretches over the whole card, so a click anywhere but "Check it out" opens the write-up. */
 	.more::after { content: ''; position: absolute; inset: -999px; }
 	.project { isolation: isolate; }
 	.project:hover .more { color: var(--text); border-color: color-mix(in srgb, var(--tone) 55%, var(--line-strong)); }
-	.project:hover .more :global(svg) { translate: 3px 0; }
 	.kind { font: 0.74rem var(--mono); color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 	h3 { font-size: 1.4rem; margin: 12px 0 6px; }
 	.body > p { margin: 0; color: var(--muted); font-size: 0.95rem; }

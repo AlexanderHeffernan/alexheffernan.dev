@@ -4,7 +4,8 @@
 	import { onMount } from 'svelte';
 	import { getActivity, type Activity } from '#lib/activity.ts';
 
-	type Line = { text: string; quote?: string; href?: string; bar?: Activity['languages'] };
+	type Part = { text: string; href?: string };
+	type Line = { parts: Part[]; bar?: Activity['languages'] };
 
 	let lines = $state<Line[]>([]);
 	let index = $state(0);
@@ -14,24 +15,32 @@
 	function build(a: Activity | null): Line[] {
 		const out: Line[] = [];
 		if (a?.lastCommit) {
-			out.push({ text: `${a.lastCommit.repo} / `, quote: a.lastCommit.message, href: a.lastCommit.url });
+			const { repo, repoUrl, message, url } = a.lastCommit;
+			out.push({ parts: [{ text: 'Latest commit: ' }, { text: repo, href: repoUrl }, { text: ' / ' }, { text: message, href: url }] });
 		}
 		if (a?.languages.length) {
-			out.push({ text: `This week / ${a.languages.map((l) => `${l.name} ${l.percent}%`).join(' · ')}`, bar: a.languages });
+			out.push({ parts: [{ text: `This week's code: ${a.languages.map((l) => `${l.name} ${l.percent}%`).join(' · ')}` }], bar: a.languages });
 		}
 		if (a?.streak && a.streak > 1) {
-			out.push({ text: `${a.streak}-day streak${a.today ? ` · ${a.today} today` : ' · nothing yet today'}` });
+			out.push({ parts: [{ text: `${a.streak}-day contribution streak` }] });
 		}
-		if (a?.week) out.push({ text: `${a.week} contribution${a.week === 1 ? '' : 's'} this week` });
-		if (!out.length) out.push({ text: '', quote: '@AlexanderHeffernan', href: 'https://github.com/AlexanderHeffernan' });
+		if (a?.week) out.push({ parts: [{ text: `${a.week} contribution${a.week === 1 ? '' : 's'} this week` }] });
+		if (!out.length) out.push({ parts: [{ text: '@AlexanderHeffernan', href: 'https://github.com/AlexanderHeffernan' }] });
 		return out;
 	}
 
 	const line = $derived(lines[index]);
-	const full = $derived(line ? line.text + (line.quote ?? '') : '');
-	// Split what's typed so far into the plain part and the linked commit message.
-	const shownText = $derived(line ? line.text.slice(0, typed) : '');
-	const shownQuote = $derived(line?.quote ? line.quote.slice(0, Math.max(0, typed - line.text.length)) : '');
+	const length = $derived(line ? line.parts.reduce((n, p) => n + p.text.length, 0) : 0);
+	// What's typed so far, part by part, so links work while the line is still typing.
+	const shown = $derived.by(() => {
+		let left = typed;
+		return (line?.parts ?? []).map((p) => {
+			const text = p.text.slice(0, Math.max(0, left));
+			left -= p.text.length;
+			return { ...p, text };
+		}).filter((p) => p.text);
+	});
+	let node = $state<HTMLElement>();
 
 	onMount(() => {
 		// With reduced motion, lines appear whole and don't rotate.
@@ -40,17 +49,20 @@
 		let disposed = false;
 		const step = () => {
 			if (!line) return;
-			if (typed < full.length) {
+			if (typed < length) {
 				typed++;
 				typing = true;
 				timer = setTimeout(step, 28);
 			} else if (lines.length > 1) {
 				typing = false;
-				timer = setTimeout(() => {
+				const next = () => {
+					// Hold the line while someone is reaching for a link in it.
+					if (node?.matches(':hover, :focus-within')) return void (timer = setTimeout(next, 600));
 					index = (index + 1) % lines.length;
 					typed = 0;
 					step();
-				}, 3200);
+				};
+				timer = setTimeout(next, 3200);
 			}
 		};
 		lines = build(null);
@@ -71,10 +83,10 @@
 	});
 </script>
 
-<p class="ticker" aria-live="off">
+<p class="ticker" aria-live="off" bind:this={node}>
 	{#if line}
 		<span class="text">
-			{shownText}{#if line.href && shownQuote}<a href={line.href} rel="noopener">{shownQuote}</a>{/if}
+			{#each shown as part}{#if part.href}<a href={part.href} rel="noopener">{part.text}</a>{:else}{part.text}{/if}{/each}
 		</span>
 		<span class="cursor" class:typing aria-hidden="true"></span>
 		{#if line.bar && !typing}

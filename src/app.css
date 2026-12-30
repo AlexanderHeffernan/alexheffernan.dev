@@ -77,7 +77,6 @@ body { margin: 0; overflow-x: hidden; min-height: 100vh; }
 @media (max-width: 760px) { :root { --wrap: calc(100% - 40px); } }
 
 a { color: inherit; text-underline-offset: 0.2em; text-decoration-color: rgb(var(--accent-rgb) / 0.5); transition: color 220ms ease, text-decoration-color 220ms ease; }
-.all svg { transition: translate 320ms cubic-bezier(.2,.8,.2,1); }
 a:hover { text-decoration-color: var(--accent); }
 button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; padding: 0; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
@@ -116,16 +115,14 @@ em { font-style: normal; background: var(--ember); -webkit-background-clip: text
 	transition: transform 160ms ease, background-color 280ms ease, box-shadow 320ms ease, border-color 280ms ease, color 280ms ease;
 }
 .button:active { transform: translateY(1px) scale(0.99); }
-.button svg { width: 18px; height: 18px; flex: none; transition: translate 320ms cubic-bezier(.2,.8,.2,1); }
-/* Each button's own icon leans the way it goes: out of the site up and right, down the page downwards. */
-:is(.button, .poster-link, a.all):hover svg { translate: 2px -2px; }
-:is(.button, .poster-link, a.all)[href^="#"]:hover svg { translate: 0 3px; }
+.button svg { width: 18px; height: 18px; flex: none; }
 .button.primary {
-	transition: transform 160ms ease, background-color .78s, box-shadow 320ms ease;
+	transition: transform 160ms ease, background-color .78s, box-shadow 200ms ease;
 	background: var(--accent); color: #1a0a04;
-	box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4);
+	box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4), inset 0 0 0 40px rgb(255 255 255 / 0);
 }
-.button.primary:hover { box-shadow: 0 10px 36px rgb(var(--accent-rgb) / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.35); }
+/* Solid buttons brighten in their own colour. An inset shadow tints only the background; a filter would redraw the label and icon, which makes them jitter. */
+.button.primary:hover { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4), inset 0 0 0 40px rgb(255 255 255 / 0.16); }
 .button.ghost { border: 1px solid var(--line-strong); }
 .button.ghost:hover { background: rgb(255 255 255 / 0.05); border-color: rgb(255 255 255 / 0.22); }
 

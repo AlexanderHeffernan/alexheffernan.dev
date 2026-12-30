@@ -1,10 +1,8 @@
 ---
 title: Rashun
-tagline: Know your AI quota before you burn through it.
+tagline: Know your AI limits before you hit them.
 description: >-
-  A macOS menu bar app and cross-platform CLI that tracks AI coding tool usage
-  across Amp, Claude, Copilot, Codex, Cursor and Gemini, with history, forecasts and
-  notifications. I built the first version solo in five days.
+  AI coding tools cut you off when you hit your limit. Rashun shows how much you have left on each one from your Mac's menu bar, and warns you before you run out.
 date: 2026-02
 status: live
 kind: macOS app + CLI · Open source
@@ -36,30 +34,30 @@ media:
 
 ## The problem
 
-Came out of my summer internship at Autohive used to having the best AI coding tools on tap. Back at uni I couldn't justify paying for them, so I stacked free tiers: Amp Free, Copilot through the education plan, and the Codex free tier. Kept running out. Amp most days, Copilot halfway through the month. I never knew what I had left until one cut me off.
+AI coding tools only give you so much use before they cut you off, and then you wait for it to reset. If you use more than one, each has its own limit and its own reset, and it's hard to know where you stand.
 
-Built Rashun to fix that. The first version took about five days, and v1.0.0 went out on 4 March 2026.
+I ran into this in early 2026. I'd spent the summer of 2025 as an intern at Autohive, where I work now, and had all the AI I could use. Going back to uni, I wanted to keep building that way, but as a student I didn't want to pay for it yet. So I stacked up [the free plans of a few different tools](/writing/using-ai-every-day-without-spending-a-dollar).
+
+It worked well, until one of them stopped halfway through something. So I built Rashun, as in "ration". These days I happily pay for AI, and I still use it.
 
 ## What it does
 
-Rashun sits in the macOS menu bar as a ring per metric showing how much quota is left. There's a history window with charts and a forecast of when each one runs out. It notifies you when you drop under a threshold, burn through a lot quickly, or are on pace to run out before the reset.
+Rashun sits in your Mac's menu bar and shows a small ring for each tool, so one glance tells you what's left. Click it for the details, or open the history to see how quickly you're going through it and when you're likely to run out. It also sends you a notification before you do.
 
-It tracks six tools: Amp, Claude, GitHub Copilot, Codex, Cursor and Gemini CLI. Amp shells out to the amp CLI, Copilot borrows the token from gh, and Claude and Gemini read the sign-in their own CLIs already saved. Adding a source is one Swift file.
+It works with Amp, Claude, GitHub Copilot, Codex, Cursor and Gemini. If you're on Linux or Windows, there's [a CLI](/writing/taking-rashun-cross-platform).
 
-There's also a CLI with JSON output that runs on macOS, Linux and Windows, built on the same core as the app. Devices can sync their history with each other over a local network.
+## How I use it now
+
+AI is a huge part of how I work, so I've put more into it as the year's gone on. By the middle of 2026 I was paying US$20 a month for Codex, OpenAI's coding tool, and for many months now I've been on the US$100 plans, switching between ChatGPT and Claude. The team at Amp also kindly gave me a subscription, which Rashun tracks too.
+
+Bigger plans still have limits, so it's just as useful. It works the other way as well. If there's plenty left before a reset, I know I can take on something big.
 
 ## What was hard
 
-First mistake was assuming one tool meant one number. Then Gemini turned up with five models, each with its own quota. Fixing that touched the menu bar, notifications, the chart and settings.
+Most of these tools don't offer a proper way to ask how much you have left, so I had to work out each one separately.
 
-Auth was the fiddliest part. Claude's usage endpoint isn't documented and is tightly rate limited, so Rashun asks at most once every five minutes and shares a cache between the app and the CLI. Its tokens also expire every few hours, and refreshing them carelessly would sign you out of Claude Code. Rashun now takes the same lock Claude Code uses, checks whether something else already renewed the token, and writes the new one back where Claude Code expects it.
-
-Forecasting started as a straight line through recent usage. In July I added a smart mode that weights the projection by the days and hours you actually use each tool, and turns it into a push or conserve suggestion.
-
-Linux and Windows meant pulling the shared logic out of the Mac app into a core library, then fixing networking, Windows process launching and ARM Linux installs. CI runs the core and CLI tests on all three.
+Predicting when you'll run out is harder than it sounds. Nobody works at the same pace all day, every day, so a simple average is usually wrong. Rashun learns the days and hours you use each tool, and works it out from there.
 
 ## Where it's at
 
-72 releases so far, the latest being v1.1.14 in December. Release files have been downloaded 645 times, and a few people have contributed, including the Claude source. Linux and Windows only get the CLI for now.
-
-I wrote about [using AI every day without spending a dollar](/writing/using-ai-every-day-without-spending-a-dollar) and [taking Rashun cross-platform](/writing/taking-rashun-cross-platform).
+It's free and open source. A friend of mine uses it too, and added support for Claude.

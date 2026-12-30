@@ -1,12 +1,10 @@
 ---
 title: HomeStagedIT Mobile
-tagline: The app staging teams use on site, and the API I built behind it.
+tagline: The app that helps teams furnish homes for sale.
 description: >-
-  The iOS and Android app home staging teams use to run jobs and inventory on
-  site. I built most of the admin area and push notifications, and the .NET API
-  it runs on.
+  The iOS and Android app home staging teams use to plan jobs and keep track of their furniture. I built the API behind it, and now I help look after the app too.
 date: 2026-03
-status: live
+status: beta
 kind: iOS & Android app · HomeStagedIT
 featured: 3
 accent: '#a4ae8f'
@@ -15,12 +13,13 @@ icon: /logos/homestagedit.svg
 motion: /projects/motion/homestagedit-mobile.mp4
 links:
   site: https://homestagedit.com
+  siteLabel: Visit HomeStagedIT
 stack: [React Native, Expo, TypeScript, .NET, SQL Server, Azure]
 media:
   - src: /projects/homestagedit-mobile/film.mp4
     poster: /projects/homestagedit-mobile/film.webp
     audio: true
-    alt: A launch film of the app, from the dashboard and map to planning, picking and adding new stock
+    alt: A short film of the app, from the dashboard and map to planning, picking and adding new stock
   - src: /projects/homestagedit-mobile/jobs-photos.webp
     alt: The jobs list, a job's delivery photos and an item's details
   - src: /projects/homestagedit-mobile/plan-pick.webp
@@ -31,19 +30,34 @@ media:
     alt: Adding new stock, with the category and tags suggested by AI
 ---
 
-HomeStagedIT makes software for home staging companies. Their teams use the mobile app on job sites to plan jobs, pick stock, check what's going into each room and keep the calendar moving.
+When a house goes up for sale, a staging company fills it with furniture so it looks its best. That means a lot of sofas, lamps and artwork moving between a warehouse and other people's homes.
 
-Cara Lill built the app for her honours project while I built the [API](/projects/homestagedit-api) it runs on for mine. I'd spent years in the legacy website, so a lot of my part early on was explaining how the business actually works and keeping the API contract, responses and filters in step with what the app needed for planning, picking, inventory and the calendar.
+HomeStagedIT makes software to keep track of it all. The mobile app is what the team carries with them. They use it to plan each room, pick the furniture for the truck, take photos on site and see what's on that day.
 
-## After the handover
+## How it started
 
-Took the app on in October 2026 and have made 95 commits to it since. Along the way I've added:
+I've worked on HomeStagedIT's web platform since 2024. Staging companies run their whole business on it, but it was made for a desk, and most of the job happens in a warehouse or someone's lounge. They needed an app.
 
-- **An admin area.** Company settings, users and permissions, rooms, job types, categories, packages and email templates. All of that used to need the legacy website.
-- **Notifications.** An inbox, preferences and push on iOS and Android, wired through the API.
-- **Search and contacts.** One search across jobs, stock and contacts, and a contacts workspace.
-- **An agent portal** and agent account admin.
-- **Job photos.** Capture on site with queued uploads, and AI suggestions when adding stock.
-- **Dashboards, delivery and closed-job flows, address autocomplete and issue reports.**
+I pitched it to the owner as two honours projects. Cara Lill built the app for hers, and I built the [API](/projects/homestagedit-api) behind it for mine. I knew the business and the existing platform, so I helped Cara with how things needed to work and shaped the API around what the app needed.
+
+## Working with the owner
+
+HomeStagedIT's owner also runs HomeStaged, a Wellington staging company that uses the software every day. He knows the work and I know the code, so we decide together what's worth building. Having someone who uses it that closely makes a huge difference.
+
+It goes both ways. I introduced him to AI while we were working on HomeStagedIT's marketing site. He isn't a developer, but he now makes changes to it himself, and I review them before they go live.
+
+## Learning from feedback
+
+Other staging companies use it as well, and their feedback shapes what we work on. What people ask for and what they need aren't always the same. When a new planning screen wasn't working for some of them, they asked for the old one back. Looking closer at their feedback, the real problem was one awkward part of it, so we fixed that and kept the rest.
+
+## Where it's at
+
+The app isn't on the app stores yet, but staging companies are already using it for real jobs. I was involved from the start, but only began contributing to the codebase in October 2026, after Cara had finished her honours project. We both work on it now, and so far I've added:
+
+- Settings and user permissions, so companies can run things from their phone
+- Notifications
+- One search across jobs, furniture and contacts
+- Photos that upload in the background while you carry on working
+- AI suggestions that fill in the details when you add new furniture
 
 The code belongs to HomeStagedIT, so it's private. The screens here use made-up data.

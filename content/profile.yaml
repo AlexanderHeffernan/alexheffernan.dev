@@ -48,12 +48,13 @@ experience:
         start: 2025-11
         end: 2026-02
     summary: >-
-      Back for my second summer at Autohive, an AI agent platform. Last time I
-      built agents on it. This time I'm working on the platform itself.
+      Autohive helps businesses build AI agents and put them to work. I'm back
+      for my second summer. Last time I started out building agents, then moved
+      into working on the platform itself, and that's what I'm doing now.
     highlights:
-      - Built computer use for the desktop app. Auto can click, type and fill in forms on your own computer, and asks before it does anything.
-      - Built a new model picker, so you pick what you need, like quick asks or deep thinking, instead of a model name. We keep the picks up to date as new models come out.
-      - Built a tool that runs agent changes against fake integrations. The team uses it to prove execution engine improvements before they ship.
+      - Built computer use for the desktop app, so the assistant can click, type and fill in forms on your own computer. It asks before it does anything.
+      - Built a new model picker. You choose what you need, like quick answers or deep thinking, and we keep the models behind it up to date.
+      - Built an eval system for our agents. It runs them against mock integrations, so the team can prove a change works before it ships.
     stack: [C#, .NET, TypeScript, LLMs, Agents]
 
   - company: HomeStagedIT
@@ -66,14 +67,15 @@ experience:
       - title: Software Engineer (contract)
         start: 2024-03
     summary: >-
-      A platform home staging companies use to run their jobs, stock, contacts
-      and calendars. I started on the existing website in 2024 and have made over
-      600 commits to it. In 2026 I built a new API on the live database as my
-      honours project, and it now runs behind the new mobile app.
+      Home staging companies furnish houses before they're sold, and HomeStagedIT
+      is the software they use to run it all. I started on their web platform
+      in 2024. For my honours project I built the API behind their new mobile
+      app, and now I help look after the app too.
     highlights:
-      - Built the HomeStagedIT API on my own. It sits over the live SQL Server database, with JWT auth, per-company data scoping and over 1,200 automated tests, and runs in production on Azure.
-      - Redesigned the legacy website and built its dashboard widgets, an AI-assisted Add Stock page, mobile job planning and automated client emails.
-      - Helped integrate the new mobile app with the API, then took it on after the handover and built the admin area, push notifications, search and an agent portal.
+      - Designed and built the API behind the mobile app on my own. It shares a live database with the web platform, so the old system can move onto it one piece at a time while customers keep working. It handles about 124k requests a month.
+      - Redesigned the web platform and added a dashboard, automatic client emails and AI that fills in the details of new furniture.
+      - Work closely with the owner, and use feedback from staging companies to decide what to build next.
+      - Helped shape the mobile app from the start, from planning features to how it works with the API. I began contributing to the codebase in October 2026, and have added push notifications, search and an admin area so far.
     stack: [C#, .NET, React Native, SQL Server, Azure]
 
   - company: External Reporting Board (XRB)
@@ -87,12 +89,12 @@ experience:
         start: 2020-12
         end: 2024-03
     summary: >-
-      My first job, at 15, and where I learned to work with people who aren't
-      technical. I looked after their public website and helped with its 2022
-      redesign.
+      The XRB sets New Zealand's accounting and auditing standards. It was my
+      first job, at 15, and where I learned to work with people who aren't
+      technical.
     highlights:
-      - Ran the site day to day in Silverstripe. Staff brought me what they needed, and I worked out how to make it work on the site.
-      - Went between the team and the outside developers during the 2022 redesign, on content, structure and layout.
+      - Looked after their public website day to day. Staff brought me what they needed, and I worked out how to make it happen.
+      - Worked between the team and the outside developers when the site was redesigned in 2022.
     stack: [Silverstripe, HTML, CSS]
 
 # Same idea: `accent` is the school's colour, `logo` its crest, `photo` a portrait-ish image.

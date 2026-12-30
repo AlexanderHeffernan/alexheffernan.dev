@@ -2,9 +2,7 @@
 title: LastPeek
 tagline: Get feedback on X and LinkedIn drafts with one link.
 description: >-
-  An open-source place to draft X and LinkedIn posts exactly as they'll look,
-  send friends one link for feedback, and post when it's right. It has an MCP
-  server, so agents can draft and share posts too.
+  Write a post for X or LinkedIn, send friends one link, and get their feedback before it goes out. They don't need an account.
 date: 2026-10
 status: live
 kind: Web app · Open source
@@ -28,40 +26,39 @@ media:
   - src: /projects/lastpeek/x-draft-feedback.webp
     alt: An X post with a photo, and friends' feedback pinned to the words they're about
   - src: /projects/lastpeek/linkedin-version.webp
-    alt: The LinkedIn version of the same post, with its own comments
+    alt: The same post as it'll look on LinkedIn
   - src: /projects/lastpeek/friend-review-agent.webp
     alt: Reviewing a friend's draft, with feedback left through Claude
   - src: /projects/lastpeek/drafts-queue.webp
     alt: Drafts waiting for review, and recent feedback
   - src: /projects/lastpeek/agents-mcp.webp
-    alt: Connecting agents over MCP in settings
+    alt: Choosing which agents can connect over MCP
 ---
 
-I often send friends a post for a second opinion before it goes out. Usually that meant copying text or taking screenshots, which got messy once photos were involved. Their replies got buried in the group chat too.
+I often send friends a post for a second opinion before it goes out. Usually that meant copying the text or taking screenshots, which got messy once photos were involved. They couldn't see how it would really look, and their replies got buried in the chat.
 
-Built LastPeek to make that easier. Draft a post or thread exactly as it'll look on X, then send friends one link. They highlight words and leave notes with just a name, no account needed. Fix what they catch, then post. It's live now, invite-only with a waitlist.
+So I built LastPeek. You write your post and see it the way it'll look on X or LinkedIn, then send friends one link. They highlight the bit they mean and leave a comment, with just a name and no account. Fix what they catch, then post it.
 
-## What it does
+It's live now, invite-only with a waitlist.
 
-- X posts and threads with photos and video, using X's own character counting
-- A LinkedIn version of the same post, with its own text and comments
-- One review link that always shows the latest version, or private reviews for chosen friends
-- Feedback pinned to the exact words, image or video moment it's about
-- Pro adds posting straight to X, replies, quotes and a private AI review
-- An MCP server, so agents like Claude or Amp can draft posts and read feedback
+## How feedback works
 
-## The hard bits
+A draft looks the way it will once it's posted, with its photos, videos and any posts that follow on from it. Friends open the link, read it like a normal post and click the part they want to talk about. They only need to give a name when they send their comment.
 
-Feedback has to stay attached to what the reviewer actually saw. Every save on a shared draft makes a snapshot that never changes, so older comments still point at the old wording. Autosave checks the edit version too, so two tabs can't quietly overwrite each other.
+When I change the draft, the same link shows the new version, so I never have to send it twice. Once I'm happy with it, I can post to X straight from LastPeek.
 
-Anyone with a review link can read the draft, so photos and videos live outside the public folder and every request rechecks access. Revoking a link or removing a friend cuts off the post and its media straight away.
+## Agents can help too
 
-X API calls cost money. Lookups reserve their cost before they run and count against each account's monthly allowance, with a global cap on top.
+A lot of what I post about, I've just built with an AI agent. It already knows what we made, so starting again in a blank text box felt silly.
 
-Agents connect over OAuth and only get the permissions I tick. Feedback they leave shows up as me, labelled "via Claude" or whichever agent sent it. A connection never gains new access without me approving it.
+LastPeek has an MCP server, so agents like Claude, ChatGPT and Amp can draft a post and read the feedback that comes back. I choose what each one is allowed to do, and none of them can post for me.
 
-## How it's built
+## What was hard
 
-SvelteKit and TypeScript on one Node server, with PostgreSQL and private files on disk. No third-party service is needed to run it. It's open source and runs on a Raspberry Pi 5 behind a Cloudflare Tunnel. Every push to main runs checks and browser tests in Chromium and WebKit, builds ARM64 and AMD64 images, then the Pi swaps over once the new one passes its health check.
+People comment on a post while I'm still changing it. If a friend points out a typo I've already fixed, their comment stops making sense. So LastPeek remembers the version each person was looking at, and you can compare it with the latest one.
 
-Started it on 30 October. Most of its 131 commits came out of Amp threads.
+Drafts also need to stay private, including the photos and videos in them. LastPeek checks you're allowed in every time you open a file, so turning off a link cuts off everything behind it straight away.
+
+## How it runs
+
+The whole thing runs on my Raspberry Pi. Every change is tested in real browsers first, and the Pi only switches over once the new version is up and healthy. The code is open source, so you can run your own.
