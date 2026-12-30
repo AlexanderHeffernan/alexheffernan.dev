@@ -1,6 +1,5 @@
 // Move the artwork, never the scroll position or the button's hit area.
-export function parallax(node: HTMLElement, view: 'harbour' | 'desk' | undefined) {
-	if (!view) return;
+export function parallax(node: HTMLElement, view: 'harbour' | 'desk') {
 	const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 	const layers = Array.from(node.querySelectorAll<SVGElement>('[data-depth]'));
 	let frame = 0, last = 0;

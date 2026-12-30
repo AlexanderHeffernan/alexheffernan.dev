@@ -95,7 +95,6 @@ h3 { font-size: 1.3rem; letter-spacing: -0.02em; line-height: 1.2; }
 em { font-style: normal; background: var(--ember); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 .wrap { width: var(--wrap); margin-inline: auto; }
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .skip { position: fixed; z-index: 50; top: 12px; left: 12px; padding: 10px 14px; background: var(--raised); border-radius: 10px; transform: translateY(-200%); }
 .skip:focus { transform: none; }
 
@@ -136,15 +135,6 @@ em { font-style: normal; background: var(--ember); -webkit-background-clip: text
 	font: 500 0.75rem/1.4 var(--mono); color: var(--muted); background: rgb(255 255 255 / 0.04); border: 1px solid var(--line);
 }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; list-style: none; }
-
-.status { display: inline-flex; align-items: center; gap: 7px; font: 500 0.74rem/1 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; }
-.status::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
-.status.live { color: var(--good); }
-.status.live::before { box-shadow: 0 0 0 0 rgb(74 222 128 / 0.6); animation: ping 2s ease-out infinite; }
-.status.beta, .status.alpha { color: var(--accent-2); }
-.status.in-progress { color: #93c5fd; }
-.status.archived { color: var(--faint); }
-@keyframes ping { 70% { box-shadow: 0 0 0 7px rgb(74 222 128 / 0); } 100% { box-shadow: 0 0 0 0 rgb(74 222 128 / 0); } }
 
 /* Set by the rest action. The project icon is left out: it follows the scroll, not the clock. */
 .resting :not(.icon), .resting ::before, .resting ::after { animation-play-state: paused !important; }

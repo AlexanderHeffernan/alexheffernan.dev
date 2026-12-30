@@ -2,24 +2,14 @@
 // REST rate limit, and give it read access to Alex's private repos so their languages count too. Results are cached in memory
 // and refreshed in the background, so a slow or failing GitHub never blocks a page.
 
-export const GITHUB_USER = 'AlexanderHeffernan';
+const GITHUB_USER = 'AlexanderHeffernan';
 const TIME_ZONE = 'Pacific/Auckland';
 
-export type Day = { date: string; count: number; level: 0 | 1 | 2 | 3 | 4 };
-export type Contributions = { total: number; streak: number; lastWeek: number; today: number };
+type Day = { date: string; count: number; level: 0 | 1 | 2 | 3 | 4 };
+type Contributions = { streak: number; lastWeek: number; today: number };
 
-export type Push = { repo: string; fullName: string; message: string; url: string; at: string };
-export type Repo = {
-	name: string;
-	fullName: string;
-	description: string | null;
-	homepage: string | null;
-	language: string | null;
-	stars: number;
-	pushedAt: string;
-	createdAt: string;
-	url: string;
-};
+type Push = { repo: string; fullName: string; message: string; url: string; at: string };
+type Repo = { fullName: string; pushedAt: string };
 
 type Entry<T> = { value: T | null; at: number; pending?: Promise<void> };
 const cache = new Map<string, Entry<unknown>>();
@@ -61,10 +51,10 @@ async function json<T>(url: string): Promise<T> {
 	return res.json() as Promise<T>;
 }
 
-export const todayInNZ = () => new Date().toLocaleDateString('en-CA', { timeZone: TIME_ZONE });
+const todayInNZ = () => new Date().toLocaleDateString('en-CA', { timeZone: TIME_ZONE });
 
 /** Parses GitHub's public contribution calendar into days, oldest first. */
-export function parseCalendar(html: string): Day[] {
+function parseCalendar(html: string): Day[] {
 	const counts = new Map<string, number>();
 	for (const m of html.matchAll(/<tool-tip[^>]*for="([^"]+)"[^>]*>([^<]*)<\/tool-tip>/g)) {
 		const n = m[2].match(/^(\d+|No) contributions?/);
@@ -80,7 +70,7 @@ export function parseCalendar(html: string): Day[] {
 }
 
 /** Streak is consecutive active days ending today, or yesterday if today has nothing yet. */
-export function summarise(days: Day[], today: string): Contributions {
+function summarise(days: Day[], today: string): Contributions {
 	const upToToday = days.filter((d) => d.date <= today);
 	let i = upToToday.length - 1;
 	if (i >= 0 && upToToday[i].date === today && upToToday[i].count === 0) i--;
@@ -90,7 +80,6 @@ export function summarise(days: Day[], today: string): Contributions {
 		i--;
 	}
 	return {
-		total: upToToday.reduce((s, d) => s + d.count, 0),
 		streak,
 		lastWeek: upToToday.slice(-7).reduce((s, d) => s + d.count, 0),
 		today: upToToday.at(-1)?.date === today ? upToToday.at(-1)!.count : 0
@@ -161,19 +150,12 @@ export function getRecentPushes() {
 type ApiRepo = {
 	name: string;
 	full_name: string;
-	description: string | null;
-	homepage: string | null;
-	language: string | null;
-	stargazers_count: number;
 	pushed_at: string;
-	created_at: string;
-	html_url: string;
 	fork: boolean;
-	archived: boolean;
 };
 
 /** Public, non-fork repos, most recently pushed first. */
-export function getRepos() {
+function getRepos() {
 	return cached(
 		'repos',
 		60 * 60_000,
@@ -183,25 +165,13 @@ export function getRepos() {
 			);
 			return repos
 				.filter((r) => !r.fork && r.name !== GITHUB_USER)
-				.map(
-					(r): Repo => ({
-						name: r.name,
-						fullName: r.full_name,
-						description: r.description,
-						homepage: r.homepage || null,
-						language: r.language,
-						stars: r.stargazers_count,
-						pushedAt: r.pushed_at,
-						createdAt: r.created_at,
-						url: r.html_url
-					})
-				);
+				.map((r): Repo => ({ fullName: r.full_name, pushedAt: r.pushed_at }));
 		},
 		[] as Repo[]
 	);
 }
 
-export type Language = { name: string; percent: number; color: string | null };
+type Language = { name: string; percent: number; color: string | null };
 
 // GitHub's own colours for the languages Alex uses most, for when the REST API leaves them out.
 const COLORS: Record<string, string> = {

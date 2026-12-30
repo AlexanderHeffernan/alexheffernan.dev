@@ -26,7 +26,6 @@ tagline: One line, what it is for the user.      # card + OG image
 description: >-                                    # 1–3 sentences, meta description + llms.txt
   ...
 date: 2026-10                                      # YYYY-MM it started; list is sorted by this
-status: live                                       # live | beta | alpha | in-progress | archived
 kind: macOS & Windows app · Open source            # "Open source", "app", "CLI", "game" drive the filters
 featured: 3                                        # optional; the home grid shows every featured project in this order. Renumber the others.
 accent: '#3ddc84'                                  # brand colour; tints the card, page and social card
@@ -34,7 +33,7 @@ cover: /projects/stoke.webp                        # 1440x900 screenshot; shown 
 icon: /logos/stoke.webp                           # the card shows the icon on a tile styled for the project in ProjectCard.svelte
 motion: /projects/motion/stoke.mp4                 # optional 768x480 muted loop (~10–15s) with a .webp poster beside it; plays on hover, or in view on phones
 github: AlexanderHeffernan/Stoke                   # matches live GitHub activity
-links: { site: https://..., repo: https://..., writing: /writing/... }  # add siteLabel if "Check it out" would mislead
+links: { site: https://..., repo: https://... }  # add siteLabel if "Check it out" would mislead
 stack: [Tauri, Rust, TypeScript]
 metrics:                                           # optional, 2 or 4 items, shown on the project page only
   - { value: 124k, label: requests in 30 days }
@@ -83,7 +82,7 @@ Source: his X/LinkedIn history in LastPeek (`lastpeek` MCP: `list_drafts`) and h
 
 ## Common requests
 
-- **"I shipped X"** → update the project's file (status, body, `links`, cover).
+- **"I shipped X"** → update the project's file (body, `links`, cover).
 - **"New project X"** → project file and cover screenshot and social card picture. Ask before making it featured.
 - **"Write a post about …"** → draft in `content/writing/` with `draft: true`, show Alex the rendered page, remove `draft` when he approves. Offer to draft the X/LinkedIn post in LastPeek.
 - **"New job / role"** → `profile.yaml` experience (newest first; roles newest first), `intro`, `role`, and the JSON-LD `jobTitle`/`worksFor` in `src/routes/+page.svelte`.
@@ -112,7 +111,7 @@ Then look at the changed page in a browser (dev server: `amp orb services ensure
 ## Code conventions
 
 - Import from `#lib/...` (SvelteKit 3), with `.ts` extensions for TypeScript modules.
-- Design tokens live in `src/app.css` (`--accent`, `--display`, etc.). Reuse `.card`, `.chip`, `.button`, `.eyebrow`, `.status`, `[data-reveal]`.
+- Design tokens live in `src/app.css` (`--accent`, `--display`, etc.). Reuse `.card`, `.chip`, `.button`, `.eyebrow`, `[data-reveal]`.
 - Buttons and links change colour on hover. They don't glow, and their icons don't move or grow.
 - Respect `prefers-reduced-motion`. No new dependencies without a reason.
 - Keep pages fast: prerender anything that only changes on deploy, load live data in the browser.

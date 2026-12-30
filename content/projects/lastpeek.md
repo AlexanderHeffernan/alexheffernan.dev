@@ -4,7 +4,6 @@ tagline: Get feedback on X and LinkedIn drafts with one link.
 description: >-
   Write a post for X or LinkedIn, send friends one link, and get their feedback before it goes out. They don't need an account.
 date: 2026-10
-status: live
 kind: Web app · Open source
 featured: 1
 accent: '#e8553f'

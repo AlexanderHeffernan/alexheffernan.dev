@@ -4,7 +4,6 @@ tagline: Know your AI limits before you hit them.
 description: >-
   AI coding tools cut you off when you hit your limit. Rashun shows how much you have left on each one from your Mac's menu bar, and warns you before you run out.
 date: 2026-02
-status: live
 kind: macOS app + CLI · Open source
 featured: 2
 accent: '#8b7bff'
@@ -15,7 +14,6 @@ motion: /projects/motion/rashun.mp4
 links:
   site: https://rashun.alexheffernan.dev
   repo: https://github.com/AlexanderHeffernan/Rashun
-  writing: /writing/taking-rashun-cross-platform
 stack: [Swift, SwiftUI, AppKit, CLI, GitHub Actions]
 media:
   - src: /projects/rashun/film.mp4

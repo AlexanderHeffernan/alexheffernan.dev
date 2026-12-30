@@ -4,7 +4,6 @@ tagline: Hold a failing floodlit outpost against an endless horde.
 description: >-
   A zombie survival game you can play in your browser, on your own or with a friend. Hold your outpost through the night and see how long you last.
 date: 2026-08
-status: live
 kind: Browser game · Open source
 featured: 6
 accent: '#ff4d4d'

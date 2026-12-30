@@ -4,7 +4,6 @@ tagline: The API behind HomeStagedIT's mobile app, built for my honours project.
 description: >-
   The API that connects HomeStagedIT's mobile app to the data its customers already had. I built it for my honours project, and it now handles about 124k requests a month.
 date: 2026-03
-status: live
 kind: Honours project · Production API
 featured: 4
 icon: /logos/homestagedit.svg

@@ -4,7 +4,6 @@ tagline: The app that helps teams furnish homes for sale.
 description: >-
   The iOS and Android app home staging teams use to plan jobs and keep track of their furniture. I built the API behind it, and now I help look after the app too.
 date: 2026-03
-status: beta
 kind: iOS & Android app · HomeStagedIT
 featured: 3
 accent: '#a4ae8f'

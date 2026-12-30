@@ -4,7 +4,6 @@ tagline: Your GitHub streak, in your menu bar or system tray.
 description: >-
   A small Mac and Windows app that shows your GitHub activity for the day, keeps your streak going, and lets you see how your friends are doing.
 date: 2026-10
-status: live
 kind: macOS & Windows app · Open source
 featured: 5
 accent: '#3ddc84'

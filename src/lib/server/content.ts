@@ -3,7 +3,7 @@
 import { parse } from 'yaml';
 import { Marked } from 'marked';
 
-export type Link = { site?: string; siteLabel?: string; repo?: string; writing?: string };
+export type Link = { site?: string; siteLabel?: string; repo?: string };
 
 export type Project = {
 	slug: string;
@@ -11,7 +11,6 @@ export type Project = {
 	tagline: string;
 	description: string;
 	date: string; // YYYY-MM
-	status: 'live' | 'beta' | 'alpha' | 'in-progress' | 'archived';
 	kind: string;
 	featured?: number;
 	accent?: string;
