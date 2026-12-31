@@ -51,8 +51,6 @@ Two things mattered most. One company should never see another's data, so every 
 
 When I handed it in, it had 963 automated tests covering 92% of the code. I also load tested it locally with about 657,000 requests, and none of them failed.
 
-The full [honours report](/projects/homestagedit-api/honours-report.pdf) covers the design and testing in detail.
-
 ## Going live
 
 Staging companies now use the API every day through the app. I built a dashboard so we can see how it's going, and in the 30 days to 13 December 2026 it handled 123,631 requests.
