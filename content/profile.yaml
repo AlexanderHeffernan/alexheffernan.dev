@@ -52,9 +52,9 @@ experience:
       for my second summer. Last time I started out building agents, then moved
       into working on the platform itself, and that's what I'm doing now.
     highlights:
-      - Built computer use for the desktop app, so the assistant can click, type and fill in forms on your own computer. It asks before it does anything.
-      - Built a new model picker. You choose what you need, like quick answers or deep thinking, and we keep the models behind it up to date.
-      - Built an eval system for our agents. It runs them against mock integrations, so the team can prove a change works before it ships.
+      - Built computer use for the desktop app, so Autohive's AI assistant can click, type and fill in forms on your own computer.
+      - Built a new model picker that lets people choose by the kind of work they're doing, from quick questions to deep thinking. When the team updates a recommendation, every agent using it moves to the newer model.
+      - Built an eval system that runs our agents through the real execution engine and checks their replies, tool calls and cost. The team can compare prompts, models or code versions side by side and catch regressions early.
     stack: [C#, .NET, TypeScript, LLMs, Agents]
 
   - company: HomeStagedIT
@@ -72,8 +72,8 @@ experience:
       in 2024. For my honours project I built the API behind their new mobile
       app, and now I help look after the app too.
     highlights:
-      - Designed and built the API behind the mobile app on my own. It shares a live database with the web platform, so the old system can move onto it one piece at a time while customers keep working. It handles about 124k requests a month.
-      - Redesigned the web platform and added a dashboard, automatic client emails and AI that fills in the details of new furniture.
+      - Designed and built the API that runs the entire mobile app, on my own. It handles about 124k requests a month, and it's starting to power parts of the web platform too. Both share one live database, so that move can happen a piece at a time while customers keep working.
+      - Worked across the web platform for nearly three years. I led its redesign on desktop and mobile, rebuilt the business dashboard, and added automated client emails and AI stock entry that fills in an item's details from a photo.
       - Work closely with the owner, and use feedback from staging companies to decide what to build next.
       - Helped shape the mobile app from the start, from planning features to how it works with the API. I began contributing to the codebase in October 2026, and have added push notifications, search and an admin area so far.
     stack: [C#, .NET, React Native, SQL Server, Azure]
