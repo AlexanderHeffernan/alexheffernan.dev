@@ -4,7 +4,7 @@ Alex Heffernan's personal site. SvelteKit 3 (Svelte 5 runes), adapter-node, no d
 **All content is plain files in `content/`.** Updating the site means editing a file, checking it, and shipping.
 
 Alex will usually ask for things like "add X to my site", "I shipped Y", "turn this thread into a post".
-Do the whole job: write it, verify it renders, commit, and (if he's asked you to ship) push.
+Do the whole job: write it, verify it renders, commit, and (if he's asked you to ship) push to `main` and confirm it's live. See "Deploy".
 
 ## Content map
 
@@ -14,6 +14,7 @@ Do the whole job: write it, verify it renders, commit, and (if he's asked you to
 | Projects | `content/projects/<slug>.md` | Front matter + Markdown body. Schema below. |
 | Writing | `content/writing/<slug>.md` | Front matter + Markdown body. Schema below. |
 | Previous portfolios | `content/archive.yaml` + `static/archive/<year>/` | Static snapshots, never edited. Listed under "Past versions" in the footer. |
+| Résumé | `content/resume.pdf` | Served at `/resume.pdf`. One page, no phone number. |
 | Images | `static/projects/`, `static/writing/<slug>/`, `static/images/` | WebP, max 1600px wide (`magick in.png -resize '1600x1600>' -quality 82 out.webp`). |
 
 Everything is bundled at build time, so a change only goes live after a build and deploy.
@@ -120,4 +121,15 @@ Then look at the changed page in a browser (dev server: `amp orb services ensure
 
 ## Deploy
 
-See `deploy/README.md`. A push to `main` goes live a few minutes after its GitHub check passes.
+Push to `main`. GitHub checks and builds the commit, and the Pi publishes it seconds later. Then confirm it's live:
+
+```sh
+git push origin HEAD:main && scripts/wait-live.sh   # prints "Live after 40s", or where to look if it isn't
+```
+
+- Work on `main` directly. Pull requests are only for changes Alex wants to review first.
+- If the check fails, nothing goes live. Fix it and push again.
+- To undo something live, `git revert` it and push.
+- Never push to `live`. GitHub Actions replaces it with each build.
+- When you replace an image or video, give it a new file name. Cloudflare can keep serving the old one under the same name for hours.
+- `deploy/README.md` covers the Pi itself.

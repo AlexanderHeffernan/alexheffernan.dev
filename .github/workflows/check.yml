@@ -1,4 +1,4 @@
-name: Check
+name: Check and publish
 
 on:
   push:
@@ -6,10 +6,15 @@ on:
   pull_request:
 
 permissions:
-  contents: read
+  contents: write
+
+# A newer push replaces one that is still building.
+concurrency:
+  group: ${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  check:
+  site:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -17,18 +22,21 @@ jobs:
         with:
           node-version: 26
           cache: npm
-      - run: npm ci
+      - run: npm ci --no-audit --no-fund
       - run: npm run check
       - run: npm run build
-
-  # The Raspberry Pi publishes the live branch, so only a commit that passed can go live.
-  publish:
-    needs: check
-    if: github.event_name == 'push'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    concurrency: publish
-    steps:
-      - uses: actions/checkout@v7
-      - run: git push origin HEAD:refs/heads/live
+      # The Raspberry Pi runs whatever is on the live branch. Fetching the last build first means
+      # only the files that changed are uploaded.
+      - name: Publish the build to the live branch
+        if: github.event_name == 'push'
+        env:
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_INDEX_FILE: ${{ runner.temp }}/live-index
+        run: |
+          git fetch -q --depth 1 --filter=blob:none origin live || true
+          git add -f build deploy package.json
+          commit=$(git commit-tree "$(git write-tree)" -m "Build of $GITHUB_SHA")
+          git push -f origin "$commit:refs/heads/live"

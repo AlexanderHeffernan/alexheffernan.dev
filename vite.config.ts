@@ -26,6 +26,8 @@ export default defineConfig({
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
 			adapter: adapter(),
+			// Served at /_app/version.json, so scripts/wait-live.sh can tell when a commit is live.
+			version: { name: git('rev-parse HEAD', 'dev') },
 			paths: { relative: false }
 		})
 	]

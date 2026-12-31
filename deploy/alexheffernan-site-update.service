@@ -1,6 +1,11 @@
 [Unit]
 Description=Publish alexheffernan.dev from the live branch
+After=network-online.target
 
 [Service]
-Type=oneshot
-ExecStart=%h/alexheffernan-site/repo/deploy/update.sh
+ExecStart=/bin/sh -c 'while :; do %h/alexheffernan-site/repo/deploy/update.sh; sleep 5; done'
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target
