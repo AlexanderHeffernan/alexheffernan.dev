@@ -1,4 +1,7 @@
 import type { Handle } from '@sveltejs/kit/hooks';
+import { dev } from '$app/env';
+
+const SITE = 'https://alexheffernan.dev';
 
 // Archived portfolios are static files under static/archive/<year>/. Serve the
 // index.html of a snapshot directory for extensionless paths like /archive/2026/writing/.
@@ -16,7 +19,9 @@ export const handle: Handle = async ({ event, resolve }) => {
 			});
 		}
 	}
-	const response = await resolve(event);
+	// In development, share cards come from the preview itself, since the live site may not have them yet.
+	const preview = event.request.headers.get('x-amp-portal-origin') ?? `https://${event.url.host}`;
+	const response = await resolve(event, dev ? { transformPageChunk: ({ html }) => html.replaceAll(`content="${SITE}/og/`, `content="${preview}/og/`) } : {});
 	response.headers.set('x-content-type-options', 'nosniff');
 	response.headers.set('referrer-policy', 'strict-origin-when-cross-origin');
 	return response;
