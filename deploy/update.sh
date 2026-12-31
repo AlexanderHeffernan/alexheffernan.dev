@@ -11,6 +11,7 @@ git -C repo fetch -q --depth 1 origin live 9>&-   # git's background clean-up mu
 new=$(git -C repo rev-parse FETCH_HEAD)
 [ "$new" = "$(cat .published 2>/dev/null)" ] && exit 0
 git -C repo reset -q --hard "$new"
+git -C repo clean -fdxq
 
 # Hard links make the copy instant. Git replaces files instead of editing them, so live/ never changes.
 rm -rf live.next && mkdir live.next
