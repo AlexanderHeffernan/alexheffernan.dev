@@ -30,11 +30,13 @@
 </div>
 
 <style>
-	.intro { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #07091a; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .5s ease-in-out, visibility .5s; }
+	.intro { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #07091a; touch-action: none; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .5s ease-in-out, visibility .5s; }
 	.light { position: relative; width: min(480px, 96vw); translate: 0 16%; transform: scale(1.4); transition: transform .5s ease-in; }
 	svg { width: 100%; display: block; mask-image: radial-gradient(ellipse 50% 43%, black 30%, transparent); }
 	.signature { position: absolute; left: 50%; bottom: 81%; width: 18%; translate: -50% 0; }
 	.signature :global(svg) { width: 100%; height: auto; display: block; overflow: visible; }
+	/* Nothing scrolls behind the loading screen. The gutter keeps the page from shifting when it clears. */
+	:global(html.starting) { overflow: hidden; scrollbar-gutter: stable; background: #07091a; }
 	:global(.starting) .intro { visibility: visible; opacity: 1; pointer-events: auto; }
 	:global(.starting) .light { transform: none; }
 	:global(.starting) .sun { animation: dawn .75s cubic-bezier(.22,.58,.3,1) both; }
