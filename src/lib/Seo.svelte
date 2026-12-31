@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { dev } from '$app/env';
 	import { page } from '$app/state';
 
 	const SITE = 'https://alexheffernan.dev';
@@ -23,7 +24,8 @@
 
 	const canonical = $derived(SITE + page.url.pathname.replace(/\/$/, '') || SITE);
 	const fullTitle = $derived(title.includes('Alex Heffernan') ? title : `${title} · Alex Heffernan`);
-	const imageUrl = $derived(image.startsWith('http') ? image : SITE + image);
+	// A shared preview link shows its own card, since the live site may not have that image yet.
+	const imageUrl = $derived(image.startsWith('http') ? image : (dev ? `https://${page.url.host}` : SITE) + image);
 	// Escape "<" so post text can never close the script tag.
 	const ld = $derived(jsonld.map((j) => JSON.stringify({ '@context': 'https://schema.org', ...j }).replace(/</g, '\\u003c')));
 </script>
