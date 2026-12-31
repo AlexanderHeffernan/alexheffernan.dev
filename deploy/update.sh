@@ -1,14 +1,15 @@
 #!/bin/sh
-# Run every minute by alexheffernan-site-update.timer on the Pi. Publishes whatever is on main.
-# Layout in ~/alexheffernan-site: repo/ (checkout of main), live/ (what the server runs), .env (secrets).
+# Run every minute by alexheffernan-site-update.timer on the Pi. Publishes the live branch,
+# which GitHub Actions moves to the newest commit on main that passes its checks.
+# Layout in ~/alexheffernan-site: repo/ (checkout of live), live/ (what the server runs), .env (secrets).
 set -eu
 cd "$(dirname "$0")/../.."   # ~/alexheffernan-site
 exec 9>.update.lock
 flock -n 9 || exit 0
 
 before=$(git -C repo rev-parse HEAD)
-git -C repo fetch -q origin main
-git -C repo reset -q --hard origin/main
+git -C repo fetch -q origin live
+git -C repo reset -q --hard origin/live
 after=$(git -C repo rev-parse HEAD)
 [ "$before" = "$after" ] && [ -f live/build/index.js ] && exit 0
 

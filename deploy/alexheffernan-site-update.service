@@ -1,5 +1,5 @@
 [Unit]
-Description=Publish alexheffernan.dev from main
+Description=Publish alexheffernan.dev from the live branch
 
 [Service]
 Type=oneshot
