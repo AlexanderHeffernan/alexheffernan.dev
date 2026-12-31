@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Prepares a fresh Amp orb, so a thread can start editing straight away.
+set -euo pipefail
+npm ci --prefer-offline --no-audit --no-fund
+npx svelte-kit sync
