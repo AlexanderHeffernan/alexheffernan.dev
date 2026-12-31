@@ -36,7 +36,8 @@
 	function withSound() {
 		if (!video) return;
 		preview = false;
-		muted = false;
+		// Set on the element too, because phones only allow sound that starts within the tap.
+		muted = video.muted = false;
 		pending = true;
 		video.currentTime = 0;
 		video.play().then(() => { if (!video?.paused) pending = false; }, () => { pending = false; });
@@ -55,8 +56,17 @@
 		wake();
 	}
 	function fullscreen() {
+		wake();
 		if (document.fullscreenElement) document.exitFullscreen();
-		else root?.requestFullscreen?.().catch(() => (video as any)?.webkitEnterFullscreen?.());
+		else if (root?.requestFullscreen) root.requestFullscreen().catch(() => {});
+		// iPhones can't put our controls in full screen, only the video itself.
+		else (video as any)?.webkitEnterFullscreen?.();
+	}
+	// On a touch screen, the first tap brings hidden controls back instead of pausing.
+	let revealing = false;
+	function press(e: PointerEvent) {
+		revealing = idle && e.pointerType !== 'mouse';
+		wake();
 	}
 	function seekTo(e: PointerEvent, bar: HTMLElement) {
 		if (!video || !duration) return;
@@ -66,7 +76,7 @@
 	}
 	function scrub(node: HTMLElement) {
 		const down = (e: PointerEvent) => {
-			if (preview) { preview = false; muted = false; video!.play().catch(() => {}); }
+			if (preview) { preview = false; muted = video!.muted = false; video!.play().catch(() => {}); }
 			scrubbing = true; node.setPointerCapture(e.pointerId); seekTo(e, node);
 		};
 		const move = (e: PointerEvent) => { if (scrubbing) seekTo(e, node); };
@@ -89,7 +99,7 @@
 <svelte:document onfullscreenchange={() => (full = document.fullscreenElement === root)} />
 
 <!-- svelte-ignore a11y_no_static_element_interactions -->
-<div class="player" class:idle class:paused class:preview class:full bind:this={root} onpointermove={wake} onkeydown={keys}>
+<div class="player" class:idle class:paused class:preview class:full bind:this={root} onpointerdown={press} onpointermove={wake} onkeydown={keys}>
 	<!-- svelte-ignore a11y_click_events_have_key_events, a11y_media_has_caption -->
 	<video bind:this={video} {src} {poster} playsinline bind:muted loop={preview} preload="metadata" aria-label={alt}
 		bind:paused bind:currentTime={position} bind:duration
@@ -98,7 +108,7 @@
 		onloadstart={() => (loading = true)} onwaiting={() => (loading = true)}
 		oncanplay={() => (loading = false)} onplaying={() => { loading = false; pending = false; }}
 		ontimeupdate={() => { if (pending && !video?.paused && video!.currentTime > 0.05) { pending = false; loading = false; } }}
-		onclick={toggle}></video>
+		onclick={() => { if (!revealing) toggle(); }}></video>
 
 	{#if preview || pending}
 		<button class="sound" class:busy={loading} onclick={withSound} aria-busy={loading}>
@@ -171,5 +181,6 @@
 	.track:focus-visible { box-shadow: 0 0 0 2px var(--tone, var(--accent)); border-radius: 6px; }
 	.time { flex: none; font: 500 .8rem var(--mono); font-variant-numeric: tabular-nums; margin-right: 4px; }
 	.time span { color: #ffffff80; }
+	@media (pointer: coarse) { .ctl { width: 44px; height: 44px; } .track { height: 44px; } .rail, .track:hover .rail, .track:focus-visible .rail { inset: 20px 0; } .knob { scale: 1; } .bar { gap: 2px; padding: 2px 6px 2px 2px; } }
 	@media (max-width: 560px) { .time span { display: none; } .sound { left: 10px; bottom: 10px; padding: 5px; gap: 0; } .sound .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .disc { width: 26px; height: 26px; } .bar { left: 8px; right: 8px; bottom: 8px; } }
 </style>
