@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<channel>
+<title>Alex Heffernan: Writing</title>
+<link>https://alexheffernan.dev/#writing</link>
+<atom:link href="https://alexheffernan.dev/rss.xml" rel="self" type="application/rss+xml"/>
+<description>Alex Heffernan is an AI software engineer in Wellington, New Zealand. He works on Autohive's AI agent platform and builds open-source developer tools, apps and games.</description>
+<language>en-nz</language>
+<item>
+<title>Why Better AI Development Might Mean More Iteration, Not Less</title>
+<link>https://alexheffernan.dev/writing/better-ai-development-through-iteration</link>
+<guid>https://alexheffernan.dev/writing/better-ai-development-through-iteration</guid>
+<pubDate>Sat, 18 Jul 2026 20:00:00 GMT</pubDate>
+<description>One-shotting entire features with AI is an appealing goal. But while building an automated email system with Amp, I found that shorter collaborative cycles surfaced better product decisions, enabled earlier course correction, and kept engineering judgement where it added the most value.</description>
+<content:encoded><![CDATA[<p>You often see people sharing software they “one-shotted” with AI.</p>
+<p>It is hard not to treat that as the goal: give an agent a feature, let it run through an autonomous loop until it considers the work complete, then come back to a finished implementation.</p>
+<p>This weekend, I used Amp—my current coding agent of choice—with GPT-5.6 Sol while building an automated email system for an existing platform.</p>
+<p>Rather than handing over the entire feature in one prompt, the work moved through a tighter collaborative cycle:</p>
+<p><strong>Discuss → investigate → decide → implement → test → refine</strong></p>
+<p><img src="https://alexheffernan.dev/writing/better-ai-development-through-iteration/figure-1.webp" alt="" loading="lazy" decoding="async"></p>
+<h2 id="letting-working-software-reveal-the-next-decision"><a href="#letting-working-software-reveal-the-next-decision">Letting Working Software Reveal the Next Decision</a></h2>
+<p>Each cycle gave us something concrete to evaluate and naturally surfaced the next decision.</p>
+<p>What should happen when a change to underlying data makes a scheduled email immediately due—send it, disable it, or ask the user?</p>
+<p>When email clients block remotely hosted logos, should delivered emails embed them instead?</p>
+<p>These were normal software decisions, but the best answers emerged from working implementations, real-world testing, and stakeholder feedback.</p>
+<p>This approach let me resolve each question when it became relevant, rather than trying to predict every decision in a single prompt.</p>
+<h2 id="staying-involved-without-supervising-every-line"><a href="#staying-involved-without-supervising-every-line">Staying Involved Without Supervising Every Line</a></h2>
+<p>I remained involved throughout without supervising every line.</p>
+<p>The agent accelerated investigation and implementation while I reviewed its work, provided domain context, incorporated stakeholder feedback, and guided key product and technical decisions.</p>
+<p>The benefit was clear: important questions surfaced earlier, while changing direction was still easy.</p>
+<p>The value was not simply that the work went through more iterations. It was that each cycle produced new evidence, feedback, and context before too much had been built around the wrong assumption.</p>
+<h2 id="what-this-means-for-multiple-agents"><a href="#what-this-means-for-multiple-agents">What This Means for Multiple Agents</a></h2>
+<p>This also changes how I think about working with multiple agents at once.</p>
+<p>The opportunity may not be to hand several features away and wait for completed results. It may be to keep several workstreams moving in parallel, with frequent opportunities to review, redirect, and make the decisions that still require human judgement.</p>
+<p>That creates a different role for the developer.</p>
+<p>Instead of closely watching one agent complete one task, the developer can move between several pieces of work, contributing technical judgement and product context where they currently have the most leverage.</p>
+<h2 id="as-autonomous-capability-expands"><a href="#as-autonomous-capability-expands">As Autonomous Capability Expands</a></h2>
+<p>The amount of collaboration required already depends on the scope of the work.</p>
+<p>Quick bug fixes and smaller features can often be handled autonomously, with little more than initial direction and a final review.</p>
+<p>More complex features still benefit from close human-agent collaboration. As models improve, that boundary will keep moving upward—from implementation details, to whole features, to broader systems and products.</p>
+<p>Collaboration does not disappear. It moves to the level where human judgement adds the most value.</p>
+<p>For now, the goal may not be eliminating iteration.</p>
+<p>It may be making each collaborative cycle faster and more useful: surfacing assumptions sooner, correcting course earlier, and avoiding expensive rework.</p>
+<hr>
+<p>P.S. Yes, the images are AI-generated. I thought they captured the ideas nicely, so I decided to use them.</p>
+]]></content:encoded>
+</item>
+<item>
+<title>Taking Rashun Cross-Platform: CLI on macOS, Linux, and Windows</title>
+<link>https://alexheffernan.dev/writing/taking-rashun-cross-platform</link>
+<guid>https://alexheffernan.dev/writing/taking-rashun-cross-platform</guid>
+<pubDate>Thu, 12 Mar 2026 20:00:00 GMT</pubDate>
+<description>Rashun started as a macOS-only menu bar app. This week I refactored it into three modules, built a cross-platform CLI, and started thinking about what happens when AI agents can check their own quota.</description>
+<content:encoded><![CDATA[<p>Last week I wrote about building Rashun and the free-tier stack I use to access top AI models without paying for any of them. The response was great — but one reaction kept coming up: &quot;Cool, but I&#39;m not on macOS.&quot;</p>
+<p>Fair. So I spent this week making it cross-platform.</p>
+<h2 id="swift-runs-where"><a href="#swift-runs-where">Swift Runs Where?</a></h2>
+<p>Rashun is built in Swift. When I started the project, I assumed that meant macOS only — Swift is Apple&#39;s language, it powers iOS and macOS apps, and that&#39;s where my experience with it ends. But when I started looking into cross-platform support, I discovered that Swift has had Linux support for years, and Windows support has been maturing steadily. The core language and standard library work across all three platforms. It&#39;s the Apple-specific frameworks — AppKit, SwiftUI, the macOS menu bar APIs — that are platform-locked.</p>
+<p>That meant the question wasn&#39;t &quot;can I make this cross-platform?&quot; but &quot;how much of my code is actually platform-specific?&quot;</p>
+<p>The answer: less than I expected. The source fetching logic, the usage models, history storage, forecasting, notification rules — none of that is inherently tied to macOS. It was written in a macOS app, tangled up with UI code and Apple frameworks, but the core logic was portable. I just had to extract it.</p>
+<h2 id="the-refactor"><a href="#the-refactor">The Refactor</a></h2>
+<p>The original codebase was a single module: one macOS app with everything in it. The refactor split it into three:</p>
+<ul>
+<li><strong><code>RashunCore</code></strong> — all the shared, platform-independent logic. Source fetching, usage models, history storage, forecasting, notification rules, update checking. Anything that doesn&#39;t touch a UI framework lives here.</li>
+<li><strong><code>RashunApp</code></strong> — the macOS menu bar app. It imports RashunCore and wraps it in SwiftUI and AppKit for the full desktop experience: menu bar rings, usage charts, preferences, notifications.</li>
+<li><strong><code>RashunCLI</code></strong> — a new cross-platform terminal interface. It imports RashunCore and presents the same data through a terminal-friendly output.</li>
+</ul>
+<p>Extracting <code>RashunCore</code> was the hard part. The original app code had logic woven through view models, UI callbacks, and macOS-specific patterns. Untangling what was genuinely platform-specific from what just happened to live in a platform-specific context took most of the week. Every time I pulled something into <code>RashunCore</code>, I&#39;d find another dependency on an Apple framework that needed to be abstracted or replaced.</p>
+<p>Once <code>RashunCore</code> was solid, building the CLI on top of it was surprisingly straightforward. The same source structs, the same fetching logic, the same usage models — just a different presentation layer. That&#39;s exactly what I was hoping for.</p>
+<p><img src="https://alexheffernan.dev/writing/taking-rashun-cross-platform/figure-1.webp" alt="cli" loading="lazy" decoding="async"></p>
+<h2 id="testing-on-real-hardware"><a href="#testing-on-real-hardware">Testing on Real Hardware</a></h2>
+<p>Getting CI/CD set up to test across all three platforms was its own challenge. GitHub Actions supports macOS, Linux, and Windows runners, so I built a pipeline that runs the full test suite on all three, plus a macOS-specific build and smoke test for the app. When everything passed in CI, I felt pretty good about it.</p>
+<p>Then I got my hands on actual Windows and Linux machines. Things broke.</p>
+<p>CI environments are clean, predictable, and pre-configured. Real machines are not. Issues that didn&#39;t surface in a containerised runner showed up immediately on real hardware — path handling differences, shell environment assumptions, install script edge cases. There&#39;s no substitute for actually sitting in front of the machine and running through the full install-and-use flow yourself.</p>
+<p>I tracked down each issue, fixed them, and the CLI is now tested and working on macOS, Linux, and Windows. The CI pipeline catches regressions, but the initial validation had to happen on real devices.</p>
+<h2 id="what-39-s-cross-platform-now-and-what-isn-39-t"><a href="#what-39-s-cross-platform-now-and-what-isn-39-t">What&#39;s Cross-Platform Now (And What Isn&#39;t)</a></h2>
+<p>The macOS app is still the full experience — menu bar rings, usage history charts with forecasting, configurable notifications, preferences UI, auto-updates. That hasn&#39;t changed.</p>
+<p>The CLI works on all three platforms and gives you the same source data from a terminal:</p>
+<pre tabindex="0"><code>rashun                         # all sources
+rashun status copilot          # specific source
+rashun status copilot --json   # machine-readable output
+</code></pre>
+<p>Of the four built-in sources, three work cross-platform: Amp, Copilot, and Gemini. Codex is currently macOS-only because Codex itself only runs on macOS — Rashun reads from its local session logs, so there&#39;s nothing to fetch on other platforms.</p>
+<p>If you&#39;re a developer with experience building native desktop apps on Windows or Linux, the <code>RashunCore</code> module is there for you. It contains all the logic you&#39;d need — source fetching, usage tracking, history, forecasting, notifications. The project is open source. I&#39;d genuinely love to see someone build a native Windows or Linux app on top of it.</p>
+<h2 id="on-sources"><a href="#on-sources">On Sources</a></h2>
+<p>Rashun ships with four AI sources: Amp, Copilot, Codex, and Gemini. I know there are plenty more out there — Claude, Cursor, and more. And the sources that are shipped have only been tested against free-tier plans.</p>
+<p>The honest reason I haven&#39;t added more: I&#39;m a student, and I don&#39;t have the budget to sign up to every AI tool just to reverse-engineer how to fetch their usage data. Each source requires figuring out where the usage information lives — sometimes it&#39;s a CLI command, sometimes it&#39;s an undocumented API, sometimes it&#39;s a local log file — and you need an active account to do that work.</p>
+<p>But I designed the architecture specifically so that adding a new source is trivial. It&#39;s a single Swift file conforming to the AISource protocol:</p>
+<pre tabindex="0"><code>struct ClaudeSource: AISource {
+    let name = &quot;Claude&quot;
+    let requirements = &quot;Claude CLI installed and authenticated.&quot;
+    let metrics = [AISourceMetric(id: &quot;claude&quot;, title: &quot;Claude&quot;)]
+
+    func fetchUsage(for metricId: String) async throws -&gt; UsageResult {
+        // Fetch remaining and total quota
+        return UsageResult(remaining: 80, limit: 100)
+    }
+}
+</code></pre>
+<p>Drop that file into <code>Sources/RashunCore/AISources/</code>, run the build script, and it&#39;s automatically discovered and registered. No wiring, no configuration changes. If you use a tool that Rashun doesn&#39;t support yet and you&#39;re willing to figure out how to fetch the data, contributions are very welcome.</p>
+<h2 id="what-39-s-next-ai-agents-that-know-their-own-limits"><a href="#what-39-s-next-ai-agents-that-know-their-own-limits">What&#39;s Next: AI Agents That Know Their Own Limits</a></h2>
+<p>This is something I want to work on next week, and I&#39;m genuinely curious what people think about it.</p>
+<p>Right now, AI agents have no awareness of their own quota. You&#39;re deep in a conversation with Amp or Copilot, the agent is mid-task, and suddenly it gets cut off because you&#39;ve hit your usage limit. No warning, no graceful handoff, no summary of where things stand. You just lose the thread.</p>
+<p>What if the agent could check?</p>
+<p>The idea is to build an AI agent skill or MCP server for Rashun. An agent like Amp could query Rashun mid-conversation — &quot;How much usage do I have left?&quot; — and get back real data. If it sees the quota is running low, it could:</p>
+<ul>
+<li>Warn you before it gets cut off, instead of dying mid-sentence.</li>
+<li>Summarise the conversation so you can hand it off to another agent without losing context.</li>
+<li>Suggest which agent to switch to, since it has full visibility into your remaining quota across all sources through Rashun.</li>
+</ul>
+<p>The CLI already supports <code>--json</code> output, which means the data layer is there. The <code>rashun status --json</code> command returns structured usage data for every source — remaining quota, total limits, percentages. An agent skill or MCP server would just need to call that and interpret the result.</p>
+<p>I haven&#39;t started building this yet — it&#39;s a next-week project. But the more I think about it, the more it feels like the kind of thing that could meaningfully change how agents behave under constraints. I&#39;d love to hear whether this resonates with anyone, or if there are angles I&#39;m not seeing.</p>
+<h2 id="try-it"><a href="#try-it">Try It</a></h2>
+<p>Rashun is open source and installs with one command.</p>
+<p>macOS/Linux:</p>
+<pre tabindex="0"><code>curl -fsSL https://raw.githubusercontent.com/alexanderheffernan/rashun/main/install.sh | bash
+</code></pre>
+<p>Windows (PowerShell):</p>
+<pre tabindex="0"><code>irm https://raw.githubusercontent.com/alexanderheffernan/rashun/main/scripts/install/windows.ps1 | iex
+</code></pre>
+<p>Check it out on GitHub, or read more on the project page.</p>
+<p>If you try it and something breaks, I want to hear about it. And if you&#39;re interested in contributing — whether that&#39;s a new AI source, a Linux or Windows app, or thoughts on the agent skill idea — reach out or open a PR.</p>
+]]></content:encoded>
+</item>
+<item>
+<title>How I Use AI Every Day Without Spending a Dollar — And Built a Tool to Make It Work</title>
+<link>https://alexheffernan.dev/writing/using-ai-every-day-without-spending-a-dollar</link>
+<guid>https://alexheffernan.dev/writing/using-ai-every-day-without-spending-a-dollar</guid>
+<pubDate>Wed, 04 Mar 2026 20:00:00 GMT</pubDate>
+<description>A practical breakdown of how I use Amp, Copilot, and Codex to access top-tier AI models every day without spending a dollar — and the menu bar app I built to make it all work.</description>
+<content:encoded><![CDATA[<blockquote>
+<p><strong>Update, December 2026:</strong> I wrote this back in March, when I was a student getting by on free plans, and those plans may have changed since. These days I happily pay for AI. I&#39;ve been on the US$100 plans for many months now, switching between ChatGPT and Claude, and the team at Amp kindly gave me a subscription too.</p>
+<p><a href="https://alexheffernan.dev/projects/rashun">Rashun</a> is still useful day to day. Bigger plans have limits as well, so I check it to see which tool has the most left, and whether I&#39;ve got room to take on something big before a reset.</p>
+</blockquote>
+<p>I use AI coding tools every single day. Opus 4.6, GPT Codex 5.3, Claude Sonnet 4.6 — the same models that developers on $20–$200/month plans are using. And I&#39;m not paying for any of it.</p>
+<p>I&#39;m not saying this to brag. I&#39;m saying it because if you&#39;re a student or a developer on a budget, the barrier to using AI at a high level is lower than you think. You just have to be strategic about it — and I built a tool to help me do exactly that.</p>
+<h2 id="the-problem"><a href="#the-problem">The Problem</a></h2>
+<p>Earlier this year, I wrapped up a summer internship at Autohive where I had unlimited access to the best AI models through the best tooling. Claude Opus 4.6 with Amp and Claude Code, GPT Codex 5.3 — whatever I needed, whenever I needed it. Over those months, AI became a core part of how I work. Not as a replacement for thinking, but as a collaborator that lets me move faster, explore more ideas, and ship higher-quality code than I could alone.</p>
+<p>Then I went back to university, and the unlimited access disappeared.</p>
+<p>I wasn&#39;t willing to lose the skills I&#39;d built, and I wasn&#39;t willing to stop growing. But I also wasn&#39;t going to spend hundreds of dollars a month as a student if I didn&#39;t have to. So I started assembling a stack of free tiers.</p>
+<p><strong>Amp Free</strong> gives you $10 of usage with Claude Opus 4.6 per day. <strong>GitHub Copilot</strong>, through the education plan, provides a monthly quota of premium interactions across basically any model. <strong>Codex</strong> offers a free tier with weekly rate limits that can be surprisingly generous on some days.</p>
+<p>On paper, that&#39;s a lot of AI. In practice, it took about a week before I ran out of Amp every single day and blew through my entire Copilot quota halfway through the month. I was on the verge of giving in and paying for Claude Code when I had a different idea: what if, instead of paying for more, I just got better at managing what I already had?</p>
+<p>That&#39;s how <a href="https://rashun.alexheffernan.dev" rel="noopener">Rashun</a> started.</p>
+<h2 id="the-free-tier-stack"><a href="#the-free-tier-stack">The Free-Tier Stack</a></h2>
+<p>Before I explain what I built, let me break down how the three tools actually complement each other — because the staggered reset windows are what make this work.</p>
+<ul>
+<li><p><strong>Amp Free</strong> resets daily. You get $10 of Opus 4.6 usage every 24 hours. This is your heavy hitter — the model you reach for when a task requires deep reasoning, complex refactors, or multi-step problem-solving. But $10 goes faster than you&#39;d think, so you have to be intentional about when you use it.</p>
+</li>
+<li><p><strong>GitHub Copilot</strong> (education plan) resets monthly. You get a fixed pool of premium interactions for the entire month. Different models have different cost multipliers — Opus 4.6 costs 3x per interaction compared to GPT Codex 5.3. This means your Copilot quota stretches much further if you use cheaper models for simpler tasks and save the expensive ones for when you genuinely need them.</p>
+</li>
+<li><p><strong>Codex</strong> resets weekly. Some days it&#39;s generous, some days it&#39;s tight. When it has capacity, it&#39;s excellent — medium reasoning mode handles most tasks well, and high reasoning is there for the complex ones.</p>
+</li>
+</ul>
+<p>The key insight is that these three sources have different reset cadences — daily, weekly, monthly — which means they naturally stagger. When one runs dry, another is usually available or about to refill. But only if you&#39;re paying attention.</p>
+<h2 id="the-daily-workflow"><a href="#the-daily-workflow">The Daily Workflow</a></h2>
+<p>Here&#39;s how I actually make decisions throughout the day.</p>
+<p>If Codex has quota available, I&#39;ll usually start there. It&#39;s generous when it&#39;s generous, and medium reasoning handles most tasks. For simpler, more routine work — things that don&#39;t need deep reasoning — I&#39;ll use Claude Sonnet 4.6 or GPT Codex 5.3 through Copilot, typically in VS Code or via OpenCode. These models are very capable for straightforward tasks, and they&#39;re cheap on the Copilot quota.</p>
+<p>When a task demands more — complex architecture decisions, tricky debugging, large-scale refactors — that&#39;s when I reach for Amp and Opus 4.6. The daily reset means I don&#39;t have to ration it across a whole month, but I do need to be conscious of how quickly I&#39;m burning through the $10.</p>
+<p>If I exhaust Amp and still have complex work left, I&#39;ll either use Opus 4.6 through Copilot (accepting the 3x multiplier hit) or try GPT Codex 5.3, which is genuinely capable and much cheaper on the Copilot quota.</p>
+<p>The point isn&#39;t that this is seamless — there&#39;s friction when switching between tools, and sometimes a source cuts off mid-task. When that happens, I&#39;ll copy the relevant context from the conversation, paste it into another tool, and tell the new agent to continue where the last one left off. It&#39;s not perfect, but it works.</p>
+<p>What makes all of this manageable is knowing, at any given moment, exactly where I stand across every source. And that&#39;s where Rashun comes in.</p>
+<h2 id="what-i-built"><a href="#what-i-built">What I Built</a></h2>
+<p><a href="https://rashun.alexheffernan.dev" rel="noopener">Rashun</a> is a macOS menu bar app that tracks your AI coding tool quotas in one place. It polls each source on a timer and shows your remaining usage as ring icons in the menu bar — one glance and you know where you stand.</p>
+<p>When you need more detail, click the icon for a dropdown with progress bars and percentages per source. Open the Usage History window for a multi-series chart with daily, weekly, and monthly views, plus forecast projections that estimate when each source will hit zero based on your current burn rate.</p>
+<p>The notifications are what changed my behaviour the most. A notification telling me Amp is below 30% means I should wrap up the current task or switch to something simpler. A pacing alert saying I&#39;m on track to exhaust Copilot before month-end prompts me to lean on cheaper models or shift to other sources. A spike alert telling me I just burned 50% of my Amp quota in five minutes makes me stop and think about whether I&#39;m using AI efficiently for that task — or whether I should step back and think through the problem more carefully myself.</p>
+<p>That last point matters more than it sounds. When you&#39;re paying attention to your consumption, you naturally become more intentional about <em>how</em> you use AI. More on that later.</p>
+<h2 id="the-copilot-problem-and-the-quot-oh-shit-quot-moment"><a href="#the-copilot-problem-and-the-quot-oh-shit-quot-moment">The Copilot Problem — And the &quot;Oh Shit&quot; Moment</a></h2>
+<p>One of the hardest parts of building Rashun was figuring out how to programmatically get Copilot&#39;s remaining usage.</p>
+<p>If you want to check your Copilot quota manually, you go to GitHub&#39;s website, navigate to Settings, and find your &quot;premium usage&quot; number buried in a submenu. There&#39;s no public API for it. I searched extensively — both manually and with AI assistance — and came up empty. No documented endpoint, no CLI command, nothing.</p>
+<p>I was close to dropping Copilot support entirely, which would have made the whole tool significantly less useful to me. But then I remembered something: the GitHub Copilot CLI displays your remaining usage in the corner after you send a message. If the CLI can access that data, the information has to be coming from <em>somewhere</em>.</p>
+<p>I went back to searching for CLI flags or hidden commands that might expose quota data directly. Nothing. That&#39;s when the AI agent I was working with — Claude Opus 4.6 through Amp — had an idea I wouldn&#39;t have thought of: what if we look through the Copilot CLI binary itself and find how it&#39;s accessing the data?</p>
+<p>I&#39;ll be honest — at that point I was ready to give up on the feature entirely. So my reaction was less &quot;that&#39;s brilliant&quot; and more &quot;might as well try.&quot; I approved it, and the agent went to work. After about half an hour of digging through the binary, it found what it was looking for: an internal GitHub API endpoint that returns exactly the data I needed.</p>
+<p>The implementation ended up being remarkably clean. Authenticate via <code>gh auth token</code>, then hit the endpoint:</p>
+<pre tabindex="0"><code class="language-swift">var request = URLRequest(url: URL(string: &quot;https://api.github.com/copilot_internal/user&quot;)!)
+request.httpMethod = &quot;GET&quot;
+request.addValue(&quot;Bearer \(token)&quot;, forHTTPHeaderField: &quot;Authorization&quot;)
+request.addValue(&quot;application/vnd.github.v3+json&quot;, forHTTPHeaderField: &quot;Accept&quot;)
+</code></pre>
+<p>The response includes a <code>quota_snapshots</code> object with <code>premium_interactions</code> — containing your <code>remaining</code> count and total <code>entitlement</code>. Everything I needed.</p>
+<p>Yes, <code>copilot_internal</code> in the path is a flag that this isn&#39;t a public API. It could change without notice. But it&#39;s been stable for over six months based on community usage, and Rashun&#39;s architecture makes swapping in a different implementation trivial — each source is a single file conforming to a protocol. If GitHub publishes a public endpoint tomorrow, it&#39;s a five-minute change.</p>
+<p>But the moment that sticks with me isn&#39;t the endpoint itself — it&#39;s the process. I was stuck. I had exhausted every conventional approach. And the AI agent, given the right context about my problem, came up with a creative, unconventional solution that I wouldn&#39;t have reached on my own. That&#39;s what good AI collaboration looks like — not replacing your thinking, but extending it into territory you wouldn&#39;t have explored alone.</p>
+<h2 id="the-unexpected-benefit-of-constraints"><a href="#the-unexpected-benefit-of-constraints">The Unexpected Benefit of Constraints</a></h2>
+<p>Here&#39;s something I didn&#39;t expect: working within free-tier constraints has actually made me a more intentional AI user.</p>
+<p>When you have unlimited access, there&#39;s a gravitational pull toward using AI for everything. Every small task, every trivial question, every piece of code you could have written in thirty seconds. It&#39;s efficient in the moment, but over time it can erode the deep engagement that makes you a better developer. I wrote about this tension <a href="https://alexheffernan.dev/writing/using-ai-as-a-developer" rel="noopener">after my internship at Autohive</a> — the risk isn&#39;t that AI replaces you, it&#39;s that you stop maintaining your own context and agency.</p>
+<p>Free tiers impose a natural budget. When you know Amp resets tomorrow and you only have 20% left, you think harder about whether the next task really needs Opus 4.6 or whether you can handle it yourself. When you&#39;re watching your Copilot quota deplete on the usage chart, you start scoping your prompts more carefully — giving better context upfront, being more specific about what you need, reducing wasted back-and-forth.</p>
+<p>Being forced to bounce between tools also keeps you aware of what you&#39;re doing and how you&#39;re doing it. You can&#39;t just open one tool and zone out for eight hours. Every switch is a small moment of reflection: what am I working on, what does this task actually need, and am I using the right tool for it?</p>
+<p>There&#39;s an irony here. The developers most at risk of the &quot;vibe coding&quot; trap — generating code without understanding it — are arguably the ones with unlimited access. Constraints force intentionality, and intentionality is exactly what separates developers who use AI well from developers who are used by it.</p>
+<p>I&#39;m not saying everyone should use free tiers. If you can afford a subscription and you use AI responsibly, you should absolutely pay for the tools that make you productive. But if you&#39;re a student, or you&#39;re on a budget, or you&#39;re just starting to explore AI-assisted development — don&#39;t let the price tag stop you. The free tiers available right now are genuinely powerful. You just need to manage them.</p>
+<h2 id="try-it-yourself"><a href="#try-it-yourself">Try It Yourself</a></h2>
+<p>If any of this resonates, <a href="https://rashun.alexheffernan.dev" rel="noopener">Rashun</a> is open source and installs with one command:</p>
+<pre tabindex="0"><code class="language-bash">curl -fsSL https://raw.githubusercontent.com/alexanderheffernan/rashun/main/install.sh | bash
+</code></pre>
+<p>It ships with support for Amp, GitHub Copilot, Codex, and Gemini CLI. Adding a new source is only <a href="https://github.com/alexanderheffernan/rashun" rel="noopener">a single Swift file and a pull request</a> away. If you&#39;re managing multiple AI tools and want to stop guessing where your quota stands, give it a try.</p>
+<p>And if you&#39;re a student wondering whether you can keep up with AI without a subscription — you can. You just have to be strategic about it. That constraint might even make you better.</p>
+]]></content:encoded>
+</item>
+<item>
+<title>My Last Day at Autohive: What I Learned About Using AI Without Losing Yourself as a Developer</title>
+<link>https://alexheffernan.dev/writing/using-ai-as-a-developer</link>
+<guid>https://alexheffernan.dev/writing/using-ai-as-a-developer</guid>
+<pubDate>Fri, 13 Feb 2026 20:00:00 GMT</pubDate>
+<description>After an impactful internship at Autohive shipping real AI features, I reflect on the biggest lesson: AI amplifies developers who stay in control and maintain deep context — but it can erode skills if treated as a replacement.</description>
+<content:encoded><![CDATA[<p>Today marks my last day as an intern at Autohive before I head back to university for my final year of a Bachelor of Engineering in Software Engineering (with an AI specialisation) at Victoria University of Wellington.</p>
+<p>Over the past few months, I had the incredible opportunity to contribute meaningfully to Autohive&#39;s AI agent platform. I helped ship integrations with Facebook and Instagram, brought in cutting-edge AI capabilities like Veo 3.1 for video generation and Nano Banana Pro for image generation, refined the chat UI based on feedback from our design team, built systems to handle multi-modality billing and new pricing models, added support for multi-file integrations, implemented comprehensive audit logs for agent activity tracking, and published more than 10 agents to the marketplace.
+It was fast-paced, hands-on work—and I shipped real features that users are now interacting with. But looking back, the most valuable lessons I took away had surprisingly little to do with any single integration or line of code.</p>
+<h2 id="the-anxiety-is-real-and-i-felt-it-too"><a href="#the-anxiety-is-real-and-i-felt-it-too">The Anxiety Is Real–And I Felt It Too</a></h2>
+<p>There&#39;s a sense of unease among developers right now. The rapid advancement of AI has sparked legitimate fears: Will I be replaced? Am I losing the craft I&#39;ve spent years honing? Could AI render deep technical understanding obsolete?</p>
+<p>I completely understand these concerns—because I lived them during my time at Autohive.</p>
+<p>With access to some of the most powerful models available (like Claude Opus 4.6 and GPT Codex 5.3) through top-tier tooling (Cursor, Claude Code, Amp, and others that have become staples for AI-assisted development in 2026), AI quickly became central to my workflow. By December, most of the code I was committing was either drafted or heavily shaped by these models. On the surface, it felt incredibly productive—I was moving faster than ever.</p>
+<p>But something didn&#39;t sit right. I started noticing I was losing track of the bigger picture. What exactly was I building? Why did certain decisions get made? I was falling into what is now being called &quot;vibe coding&quot;—generating code that looked good and worked in the moment, but without the deep context that turns good code into great architecture. The output was there, but the ownership felt diluted.</p>
+<h2 id="shifting-from-replacement-to-collaboration"><a href="#shifting-from-replacement-to-collaboration">Shifting from Replacement to Collaboration</a></h2>
+<p>After some serious reflection (and a few humbling code reviews), I made a deliberate change in how I approached AI.</p>
+<p>Instead of treating it as a near-autonomous replacement for my thinking, I reframed it as a highly capable collaborator—one that could brainstorm, prototype, and accelerate, but never fully own the work.</p>
+<p>My new workflow looked like this:</p>
+<ul>
+<li>I&#39;d describe the problem in detail and let the model ask clarifying questions.</li>
+<li>We&#39;d iterate together on approaches, trade-offs, and edge cases.</li>
+<li>It would often get me 80%-90% of the way there incredibly fast.</li>
+<li>But I always took the wheel for the final stretch: refining architecture, ensuring alignment with our system&#39;s constraints, and making the hard judgement calls.</li>
+</ul>
+<p>Crucially, I committed to a non-negotiable rule: If I push a pull request, I must understand every line in it, top to bottom. If a reviewer asks a question I can&#39;t confidently answer, that&#39;s a failure on my part—not the model&#39;s. AI can multiply your output dramatically, but if you lose your own context, you end up multiplying confusion, bugs, and technical debt.</p>
+<h2 id="the-real-risk-isn-39-t-ai-it-39-s-surrendering-control"><a href="#the-real-risk-isn-39-t-ai-it-39-s-surrendering-control">The Real Risk Isn&#39;t AI–It&#39;s Surrendering Control</a></h2>
+<p>The danger isn&#39;t that AI will replace developers outright. The danger is developers who let go of their own context and agency.</p>
+<p>Those who treat AI as a tool to direct—maintaining deep understanding, setting the strategic direction, and staying responsible for the final product—will thrive. They&#39;ll ship faster, explore more ambitious ideas, and produce higher-quality work.</p>
+<p>But those who lean too heavily on autopilot, who stop questioning or learning because &quot;the model handles it,&quot; risk becoming passengers in their own careers. And ironically, those are the ones most vulnerable to being outpaced.</p>
+<p>AI won&#39;t replace developers who know how to use it well. It will amplify them. The ones who stay in control, keep learning, and direct the process thoughtfully are the ones who will come out ahead.</p>
+<h2 id="gratitude-and-what-39-s-next"><a href="#gratitude-and-what-39-s-next">Gratitude and What&#39;s Next</a></h2>
+<p>None of this would have been possible without the exceptional team at Autohive. A huge thank you to John-Daniel Trask for creating a culture where interns are trusted to ship real, impactful features. To Sumitra Manga, whose guidance and support made every stage of the internship smoother and more meaningful. And to Hamish Taylor and Reilly Oldham—whenever I hit a wall on an engineering problem, they were the first people I turned to, and their advice was always spot-on.</p>
+<p>As I wrap up this chapter, I&#39;m excited to return to my studies and apply everything I&#39;ve learned in a more academic, foundational context. The final year promises to be intense, but I&#39;m carrying forward a clearer sense of how to wield AI as a force multiplier rather than a crutch.</p>
+<p>P.S. The image was generated using the Nano Banana Pro integration I built for Autohive, and features the Autohive bee mascot.</p>
+]]></content:encoded>
+</item>
+<item>
+<title>The Art of Polish: How Dozens of Small Decisions Create a Great User Experience</title>
+<link>https://alexheffernan.dev/writing/the-art-of-polish</link>
+<guid>https://alexheffernan.dev/writing/the-art-of-polish</guid>
+<pubDate>Thu, 05 Feb 2026 20:00:00 GMT</pubDate>
+<description>There's a difference between "it works" and "it actually feels good to use." A reflection on refining Autohive's chat interface and what I learned about building polished software.</description>
+<content:encoded><![CDATA[<p>There&#39;s a difference between &quot;it works&quot; and &quot;it actually feels good to use.&quot;</p>
+<p>Our team at Autohive was honest about it: our chat UI worked, but it just didn&#39;t feel right. It was missing that sense of polish that makes you want to come back to it.</p>
+<p>We decided to fix that. Designer Jasmine Economu led the design side, laying out improvements and gathering feedback from CEO John-Daniel Trask and myself. Once we felt confident, I took the new designs and rolled them out across the whole platform in one week.</p>
+<p>That week of development was just the start. What I learned through this process is that polish isn&#39;t one big decision—it&#39;s dozens of small ones, each carefully considered. Here&#39;s what that actually looks like in practice.</p>
+<h2 id="message-grouping-visual-hierarchy-through-code"><a href="#message-grouping-visual-hierarchy-through-code">Message Grouping: Visual Hierarchy Through Code</a></h2>
+<p>Before the redesign, every message appeared separately. If an agent sent three messages in a row, you&#39;d see three separate message bubbles with three avatars and three names. Visual clutter.</p>
+<p>The solution sounds simple: group consecutive messages from the same sender. But the implementation required thinking through edge cases:</p>
+<ul>
+<li>How much time between messages before starting a new group?</li>
+<li>What about different message types (text vs. tool outputs)?</li>
+<li>How do you handle multiple agents responding in quick succession?</li>
+<li>What&#39;s the mobile experience when screen space is limited?</li>
+</ul>
+<pre tabindex="0"><code class="language-javascript">// The grouping logic
+const shouldGroupMessages = (currentMsg, previousMsg) =&gt; {
+  return (
+    currentMsg.senderId === previousMsg.senderId &amp;&amp;
+    currentMsg.timestamp - previousMsg.timestamp &lt; GROUPING_THRESHOLD &amp;&amp;
+    currentMsg.type === previousMsg.type
+  );
+};
+</code></pre>
+<p>The code is straightforward, but getting the <code>GROUPING_THRESHOLD</code> right took iteration. Too short and you break groups unnecessarily. Too long and unrelated messages cluster together.</p>
+<p>I implemented this using CSS classes and data attributes on the server-side rendered markup:</p>
+<pre tabindex="0"><code class="language-css">/* Hide avatar and name for grouped messages */
+.message-bubble[data-is-grouped=&quot;true&quot;] .message-avatar,
+.message-bubble[data-is-grouped=&quot;true&quot;] .message-sender-name {
+  display: none;
+}
+
+/* Reduce spacing between grouped messages */
+.message-bubble[data-is-grouped=&quot;true&quot;] {
+  margin-top: 4px;
+}
+</code></pre>
+<p>This small change—grouping consecutive messages—dramatically reduced visual noise and made conversations easier to follow.</p>
+<h2 id="scroll-behavior-keeping-context-visible"><a href="#scroll-behavior-keeping-context-visible">Scroll Behavior: Keeping Context Visible</a></h2>
+<p>Auto-scrolling in chat interfaces is deceptively hard. The naive approach: scroll to bottom when a new message arrives. But this breaks down quickly:</p>
+<ul>
+<li>What if the user is scrolled up reading old messages?</li>
+<li>What if a message is still rendering when you scroll?</li>
+<li>What about when the <em>user</em> sends a message vs. when they <em>receive</em> one?</li>
+</ul>
+<p>For user-sent messages, I implemented a &quot;scroll-pin&quot; mode: when you send a message, it pins to the top of the viewport while the agent responds below. This keeps your message visible for context while you watch the response stream in.</p>
+<pre tabindex="0"><code class="language-javascript">function handleUserMessageSent() {
+  // Pin the user&#39;s message at the top
+  const userMessage = document.querySelector(&#39;.message-bubble:last-child&#39;);
+  const scrollOffset = userMessage.offsetTop - HEADER_HEIGHT;
+  
+  chatContainer.scrollTo({
+    top: scrollOffset,
+    behavior: &#39;smooth&#39;
+  });
+  
+  // Mark as scroll-pinned
+  chatContainer.classList.add(&#39;scroll-pinned&#39;);
+}
+</code></pre>
+<p>For incoming messages, I used <code>requestAnimationFrame</code> to wait for the DOM to fully render before scrolling:</p>
+<pre tabindex="0"><code class="language-javascript">function handleNewMessage() {
+  requestAnimationFrame(() =&gt; {
+    const chatContainer = document.querySelector(&#39;.chat-messages&#39;);
+    if (chatContainer) {
+      chatContainer.scrollTo({ 
+        top: chatContainer.scrollHeight, 
+        behavior: &#39;smooth&#39; 
+      });
+    }
+  });
+}
+</code></pre>
+<p>Again, invisible when done right. The interface just &quot;feels&quot; natural.</p>
+<h2 id="mobile-responsiveness-different-rules-for-small-screens"><a href="#mobile-responsiveness-different-rules-for-small-screens">Mobile Responsiveness: Different Rules for Small Screens</a></h2>
+<p>On mobile, different rules apply. Tooltips don&#39;t work well (no hover state). Spacing needs to be tighter. Timestamps need to be always visible because you can&#39;t hover to reveal them.</p>
+<p>I implemented mobile-specific timestamp display:</p>
+<pre tabindex="0"><code class="language-css">/* Desktop: timestamps in tooltips */
+@media (min-width: 768px) {
+  .message-timestamp-mobile {
+    display: none;
+  }
+}
+
+/* Mobile: timestamps always visible */
+@media (max-width: 767px) {
+  .message-timestamp-mobile {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-tertiary);
+    margin-top: 4px;
+  }
+  
+  .message-bubble {
+    max-width: 85%; /* More space on mobile */
+  }
+}
+</code></pre>
+<p>Each platform gets the experience that makes sense for it, rather than forcing one design to work everywhere.</p>
+<h2 id="the-post-launch-refinement-period"><a href="#the-post-launch-refinement-period">The Post-Launch Refinement Period</a></h2>
+<p>Here&#39;s the thing about polish: you can&#39;t get it all right in the initial implementation. You need real usage to surface the rough edges.</p>
+<p>After shipping the redesign, I spent several days deep in feedback and bug reports from the team. Action buttons not appearing until page reload. Embedded chat views with alignment issues. ResizeObserver errors flooding our error logs.</p>
+<p>What stood out to me was that Autohive actually supported me taking that time. For the next few days, I was dedicated to refinement—making sure everything felt right. Every big UI change has side effects, especially in a fast-moving environment. You have to stick with it, listen, and keep refining.</p>
+<p>This aligns with CEO John-Daniel Trask&#39;s transparency that Autohive&#39;s roadmap this year has a major focus on refining what&#39;s already built, not just adding new features.</p>
+<h2 id="what-i-learned-about-quality"><a href="#what-i-learned-about-quality">What I Learned About Quality</a></h2>
+<p>Roadmaps are full of new features, but they rarely include time to refine what already exists. Yet the features people use every day—the ones that define your product—those are the ones that deserve the most attention.</p>
+<p>Chat is core to Autohive. It&#39;s where our users spend most of their time. So making it feel great isn&#39;t a nice-to-have, it&#39;s essential.</p>
+<p>Each decision is small. Together, they create an experience that just <em>feels right</em>.</p>
+<p>As an intern, being trusted with this kind of work and given the space to follow through properly taught me a lot about how quality actually gets built. It&#39;s not about having more time—it&#39;s about using the time you have to care about the details.</p>
+<hr>
+<p>If you haven&#39;t checked out Autohive lately, <a href="https://autohive.com" rel="noopener">give it a try</a>. You might not notice exactly what changed, but hopefully you&#39;ll feel it.</p>
+]]></content:encoded>
+</item>
+</channel>
+</rss>

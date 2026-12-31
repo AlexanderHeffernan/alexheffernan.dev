@@ -1,0 +1,494 @@
+{
+  ".svelte-kit/generated/build/env/config.js": {
+    "file": "env.js",
+    "name": "env",
+    "src": ".svelte-kit/generated/build/env/config.js",
+    "isEntry": true,
+    "imports": [
+      "_config.js"
+    ]
+  },
+  "_CopyLink.BwwwNEhF.css": {
+    "file": "_app/immutable/assets/CopyLink.BwwwNEhF.css",
+    "src": "_CopyLink.BwwwNEhF.css"
+  },
+  "_CopyLink.js": {
+    "file": "chunks/CopyLink.js",
+    "name": "CopyLink",
+    "imports": [
+      "_server2.js",
+      "_state.js"
+    ],
+    "css": [
+      "_app/immutable/assets/CopyLink.BwwwNEhF.css"
+    ]
+  },
+  "_Seo.js": {
+    "file": "chunks/Seo.js",
+    "name": "Seo",
+    "imports": [
+      "_server2.js",
+      "_state.js"
+    ]
+  },
+  "_adapter-node-env.js": {
+    "file": "adapter-node-env.js",
+    "name": "env"
+  },
+  "_adapter-node-handler.js": {
+    "file": "adapter-node-handler.js",
+    "name": "handler",
+    "imports": [
+      "_shared.js",
+      "_functions.js",
+      "_adapter-node-env.js"
+    ]
+  },
+  "_config.js": {
+    "file": "chunks/config.js",
+    "name": "config"
+  },
+  "_content.js": {
+    "file": "chunks/content.js",
+    "name": "content"
+  },
+  "_exports.js": {
+    "file": "chunks/exports.js",
+    "name": "exports",
+    "imports": [
+      "_shared.js",
+      "_server-errors.js"
+    ]
+  },
+  "_functions.js": {
+    "file": "chunks/functions.js",
+    "name": "functions",
+    "imports": [
+      "_server-errors.js"
+    ]
+  },
+  "_internal.js": {
+    "file": "chunks/internal.js",
+    "name": "internal",
+    "imports": [
+      "_exports.js",
+      "_shared.js",
+      "_server-errors.js",
+      "_functions.js"
+    ]
+  },
+  "_navigation.js": {
+    "file": "chunks/navigation.js",
+    "name": "navigation",
+    "imports": [
+      "_functions.js"
+    ]
+  },
+  "_remote.js": {
+    "file": "chunks/remote.js",
+    "name": "remote",
+    "imports": [
+      "_exports.js",
+      "_internal.js",
+      "_server-errors.js",
+      "_shared.js",
+      "_functions.js",
+      "_server.js"
+    ]
+  },
+  "_reveal.js": {
+    "file": "chunks/reveal.js",
+    "name": "reveal"
+  },
+  "_server-errors.js": {
+    "file": "chunks/server-errors.js",
+    "name": "server-errors"
+  },
+  "_server.js": {
+    "file": "chunks/server.js",
+    "name": "server"
+  },
+  "_server2.js": {
+    "file": "chunks/server2.js",
+    "name": "server"
+  },
+  "_shared.js": {
+    "file": "chunks/shared.js",
+    "name": "shared"
+  },
+  "_state.js": {
+    "file": "chunks/state.js",
+    "name": "state",
+    "imports": [
+      "_server2.js"
+    ]
+  },
+  "_theme.js": {
+    "file": "chunks/theme.js",
+    "name": "theme",
+    "imports": [
+      "_server2.js",
+      "_state.js"
+    ]
+  },
+  "content/resume.pdf": {
+    "file": "_app/immutable/assets/resume.D0gfZzx4.pdf",
+    "src": "content/resume.pdf"
+  },
+  "node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-ext-wght-normal.woff2": {
+    "file": "_app/immutable/assets/bricolage-grotesque-latin-ext-wght-normal.CcLUaPy7.woff2",
+    "src": "node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2": {
+    "file": "_app/immutable/assets/bricolage-grotesque-latin-wght-normal.DLoelf7F.woff2",
+    "src": "node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-vietnamese-wght-normal.woff2": {
+    "file": "_app/immutable/assets/bricolage-grotesque-vietnamese-wght-normal.BUzh504Q.woff2",
+    "src": "node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-vietnamese-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/geist-mono/files/geist-mono-cyrillic-ext-wght-normal.woff2": {
+    "file": "_app/immutable/assets/geist-mono-cyrillic-ext-wght-normal.X_5orZeX.woff2",
+    "src": "node_modules/@fontsource-variable/geist-mono/files/geist-mono-cyrillic-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/geist-mono/files/geist-mono-cyrillic-wght-normal.woff2": {
+    "file": "_app/immutable/assets/geist-mono-cyrillic-wght-normal.DiZS0aHC.woff2",
+    "src": "node_modules/@fontsource-variable/geist-mono/files/geist-mono-cyrillic-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-ext-wght-normal.woff2": {
+    "file": "_app/immutable/assets/geist-mono-latin-ext-wght-normal.Bwz-egvJ.woff2",
+    "src": "node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2": {
+    "file": "_app/immutable/assets/geist-mono-latin-wght-normal.XN7g48iV.woff2",
+    "src": "node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/geist-mono/files/geist-mono-symbols2-wght-normal.woff2": {
+    "file": "_app/immutable/assets/geist-mono-symbols2-wght-normal.CO5SzqOn.woff2",
+    "src": "node_modules/@fontsource-variable/geist-mono/files/geist-mono-symbols2-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/geist-mono/files/geist-mono-vietnamese-wght-normal.woff2": {
+    "file": "_app/immutable/assets/geist-mono-vietnamese-wght-normal.DadHysG0.woff2",
+    "src": "node_modules/@fontsource-variable/geist-mono/files/geist-mono-vietnamese-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/geist/files/geist-cyrillic-ext-wght-normal.woff2": {
+    "file": "_app/immutable/assets/geist-cyrillic-ext-wght-normal.DjL33-gN.woff2",
+    "src": "node_modules/@fontsource-variable/geist/files/geist-cyrillic-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/geist/files/geist-cyrillic-wght-normal.woff2": {
+    "file": "_app/immutable/assets/geist-cyrillic-wght-normal.BEAKL7Jp.woff2",
+    "src": "node_modules/@fontsource-variable/geist/files/geist-cyrillic-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/geist/files/geist-latin-ext-wght-normal.woff2": {
+    "file": "_app/immutable/assets/geist-latin-ext-wght-normal.DC-KSUi6.woff2",
+    "src": "node_modules/@fontsource-variable/geist/files/geist-latin-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2": {
+    "file": "_app/immutable/assets/geist-latin-wght-normal.BgDaEnEv.woff2",
+    "src": "node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/geist/files/geist-vietnamese-wght-normal.woff2": {
+    "file": "_app/immutable/assets/geist-vietnamese-wght-normal.6IgcOCM7.woff2",
+    "src": "node_modules/@fontsource-variable/geist/files/geist-vietnamese-wght-normal.woff2"
+  },
+  "node_modules/@sveltejs/adapter-node/src/env.js": {
+    "file": "adapter-env.js",
+    "name": "adapter-env",
+    "src": "node_modules/@sveltejs/adapter-node/src/env.js",
+    "isEntry": true,
+    "imports": [
+      "_adapter-node-env.js"
+    ]
+  },
+  "node_modules/@sveltejs/adapter-node/src/handler.js": {
+    "file": "handler.js",
+    "name": "handler",
+    "src": "node_modules/@sveltejs/adapter-node/src/handler.js",
+    "isEntry": true,
+    "imports": [
+      "_adapter-node-handler.js"
+    ]
+  },
+  "node_modules/@sveltejs/adapter-node/src/index.js": {
+    "file": "adapter-index.js",
+    "name": "adapter-index",
+    "src": "node_modules/@sveltejs/adapter-node/src/index.js",
+    "isEntry": true,
+    "imports": [
+      "_adapter-node-handler.js",
+      "_adapter-node-env.js"
+    ]
+  },
+  "node_modules/@sveltejs/kit/src/runtime/app/server/remote/index.js": {
+    "file": "remote-entry.js",
+    "name": "remote-entry",
+    "src": "node_modules/@sveltejs/kit/src/runtime/app/server/remote/index.js",
+    "isEntry": true,
+    "imports": [
+      "_remote.js"
+    ]
+  },
+  "node_modules/@sveltejs/kit/src/runtime/server/index.js": {
+    "file": "index.js",
+    "name": "index",
+    "src": "node_modules/@sveltejs/kit/src/runtime/server/index.js",
+    "isEntry": true,
+    "imports": [
+      "_server.js",
+      "_exports.js",
+      "_internal.js"
+    ],
+    "dynamicImports": [
+      "node_modules/@sveltejs/kit/src/runtime/server/instance.js"
+    ]
+  },
+  "node_modules/@sveltejs/kit/src/runtime/server/instance.js": {
+    "file": "chunks/instance.js",
+    "name": "instance",
+    "src": "node_modules/@sveltejs/kit/src/runtime/server/instance.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_functions.js",
+      "_exports.js",
+      "_shared.js",
+      "_internal.js",
+      "_server-errors.js",
+      "_config.js",
+      "_server2.js",
+      "_navigation.js"
+    ],
+    "dynamicImports": [
+      "src/hooks.server.ts"
+    ]
+  },
+  "src/hooks.server.ts": {
+    "file": "entries/hooks.server.js",
+    "name": "entries/hooks.server",
+    "src": "src/hooks.server.ts",
+    "isEntry": true
+  },
+  "src/lib/Workstation.svelte": {
+    "file": "chunks/Workstation.js",
+    "name": "Workstation",
+    "src": "src/lib/Workstation.svelte",
+    "isDynamicEntry": true,
+    "imports": [
+      "_server2.js"
+    ],
+    "css": [
+      "_app/immutable/assets/Workstation.QNuBlDmh.css"
+    ]
+  },
+  "src/routes/+error.svelte": {
+    "file": "entries/pages/_error.svelte.js",
+    "name": "entries/pages/_error.svelte",
+    "src": "src/routes/+error.svelte",
+    "isEntry": true,
+    "imports": [
+      "_server2.js",
+      "_state.js"
+    ],
+    "css": [
+      "_app/immutable/assets/_error.B0Yuqypu.css"
+    ]
+  },
+  "src/routes/+layout.server.ts": {
+    "file": "entries/pages/_layout.server.ts.js",
+    "name": "entries/pages/_layout.server.ts",
+    "src": "src/routes/+layout.server.ts",
+    "isEntry": true,
+    "imports": [
+      "_content.js"
+    ]
+  },
+  "src/routes/+layout.svelte": {
+    "file": "entries/pages/_layout.svelte.js",
+    "name": "entries/pages/_layout.svelte",
+    "src": "src/routes/+layout.svelte",
+    "isEntry": true,
+    "imports": [
+      "_server2.js",
+      "_state.js",
+      "_theme.js",
+      "_reveal.js",
+      "_navigation.js"
+    ],
+    "css": [
+      "_app/immutable/assets/_layout.DgIT5XqB.css"
+    ],
+    "assets": [
+      "_app/immutable/assets/bricolage-grotesque-latin-wght-normal.DLoelf7F.woff2",
+      "_app/immutable/assets/geist-latin-wght-normal.BgDaEnEv.woff2",
+      "_app/immutable/assets/bricolage-grotesque-vietnamese-wght-normal.BUzh504Q.woff2",
+      "_app/immutable/assets/bricolage-grotesque-latin-ext-wght-normal.CcLUaPy7.woff2",
+      "_app/immutable/assets/geist-cyrillic-ext-wght-normal.DjL33-gN.woff2",
+      "_app/immutable/assets/geist-cyrillic-wght-normal.BEAKL7Jp.woff2",
+      "_app/immutable/assets/geist-vietnamese-wght-normal.6IgcOCM7.woff2",
+      "_app/immutable/assets/geist-latin-ext-wght-normal.DC-KSUi6.woff2",
+      "_app/immutable/assets/geist-mono-cyrillic-ext-wght-normal.X_5orZeX.woff2",
+      "_app/immutable/assets/geist-mono-cyrillic-wght-normal.DiZS0aHC.woff2",
+      "_app/immutable/assets/geist-mono-symbols2-wght-normal.CO5SzqOn.woff2",
+      "_app/immutable/assets/geist-mono-vietnamese-wght-normal.DadHysG0.woff2",
+      "_app/immutable/assets/geist-mono-latin-ext-wght-normal.Bwz-egvJ.woff2",
+      "_app/immutable/assets/geist-mono-latin-wght-normal.XN7g48iV.woff2"
+    ]
+  },
+  "src/routes/+page.server.ts": {
+    "file": "entries/pages/_page.server.ts.js",
+    "name": "entries/pages/_page.server.ts",
+    "src": "src/routes/+page.server.ts",
+    "isEntry": true,
+    "imports": [
+      "_content.js"
+    ]
+  },
+  "src/routes/+page.svelte": {
+    "file": "entries/pages/_page.svelte.js",
+    "name": "entries/pages/_page.svelte",
+    "src": "src/routes/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_server2.js",
+      "_Seo.js",
+      "_state.js",
+      "_theme.js",
+      "_reveal.js"
+    ],
+    "dynamicImports": [
+      "src/lib/Workstation.svelte"
+    ],
+    "css": [
+      "_app/immutable/assets/_page.CQ7hTPDU.css"
+    ]
+  },
+  "src/routes/activity.json/+server.ts": {
+    "file": "entries/endpoints/activity.json/_server.ts.js",
+    "name": "entries/endpoints/activity.json/_server.ts",
+    "src": "src/routes/activity.json/+server.ts",
+    "isEntry": true,
+    "imports": [
+      "_exports.js",
+      "_content.js"
+    ]
+  },
+  "src/routes/archive/2026/projects/server-watch/serverwatch.alexheffernan.dev/+server.ts": {
+    "file": "entries/endpoints/archive/2026/projects/server-watch/serverwatch.alexheffernan.dev/_server.ts.js",
+    "name": "entries/endpoints/archive/2026/projects/server-watch/serverwatch.alexheffernan.dev/_server.ts",
+    "src": "src/routes/archive/2026/projects/server-watch/serverwatch.alexheffernan.dev/+server.ts",
+    "isEntry": true,
+    "imports": [
+      "_exports.js"
+    ]
+  },
+  "src/routes/llms.txt/+server.ts": {
+    "file": "entries/endpoints/llms.txt/_server.ts.js",
+    "name": "entries/endpoints/llms.txt/_server.ts",
+    "src": "src/routes/llms.txt/+server.ts",
+    "isEntry": true,
+    "imports": [
+      "_content.js"
+    ]
+  },
+  "src/routes/og/[...path]/+server.ts": {
+    "file": "entries/endpoints/og/_...path_/_server.ts.js",
+    "name": "entries/endpoints/og/_...path_/_server.ts",
+    "src": "src/routes/og/[...path]/+server.ts",
+    "isEntry": true,
+    "imports": [
+      "_exports.js",
+      "_content.js",
+      "_reveal.js"
+    ]
+  },
+  "src/routes/projects/[slug]/+page.server.ts": {
+    "file": "entries/pages/projects/_slug_/_page.server.ts.js",
+    "name": "entries/pages/projects/_slug_/_page.server.ts",
+    "src": "src/routes/projects/[slug]/+page.server.ts",
+    "isEntry": true,
+    "imports": [
+      "_exports.js",
+      "_content.js"
+    ]
+  },
+  "src/routes/projects/[slug]/+page.svelte": {
+    "file": "entries/pages/projects/_slug_/_page.svelte.js",
+    "name": "entries/pages/projects/_slug_/_page.svelte",
+    "src": "src/routes/projects/[slug]/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_server2.js",
+      "_Seo.js",
+      "_CopyLink.js",
+      "_state.js",
+      "_reveal.js"
+    ],
+    "css": [
+      "_app/immutable/assets/_page.BXJ6-8sM.css"
+    ]
+  },
+  "src/routes/resume.pdf/+server.ts": {
+    "file": "entries/endpoints/resume.pdf/_server.ts.js",
+    "name": "entries/endpoints/resume.pdf/_server.ts",
+    "src": "src/routes/resume.pdf/+server.ts",
+    "isEntry": true,
+    "imports": [
+      "_internal.js",
+      "_server-errors.js",
+      "_exports.js",
+      "_remote.js"
+    ],
+    "assets": [
+      "_app/immutable/assets/resume.D0gfZzx4.pdf"
+    ]
+  },
+  "src/routes/robots.txt/+server.ts": {
+    "file": "entries/endpoints/robots.txt/_server.ts.js",
+    "name": "entries/endpoints/robots.txt/_server.ts",
+    "src": "src/routes/robots.txt/+server.ts",
+    "isEntry": true
+  },
+  "src/routes/rss.xml/+server.ts": {
+    "file": "entries/endpoints/rss.xml/_server.ts.js",
+    "name": "entries/endpoints/rss.xml/_server.ts",
+    "src": "src/routes/rss.xml/+server.ts",
+    "isEntry": true,
+    "imports": [
+      "_content.js"
+    ]
+  },
+  "src/routes/sitemap.xml/+server.ts": {
+    "file": "entries/endpoints/sitemap.xml/_server.ts.js",
+    "name": "entries/endpoints/sitemap.xml/_server.ts",
+    "src": "src/routes/sitemap.xml/+server.ts",
+    "isEntry": true,
+    "imports": [
+      "_content.js"
+    ]
+  },
+  "src/routes/writing/[slug]/+page.server.ts": {
+    "file": "entries/pages/writing/_slug_/_page.server.ts.js",
+    "name": "entries/pages/writing/_slug_/_page.server.ts",
+    "src": "src/routes/writing/[slug]/+page.server.ts",
+    "isEntry": true,
+    "imports": [
+      "_exports.js",
+      "_content.js"
+    ]
+  },
+  "src/routes/writing/[slug]/+page.svelte": {
+    "file": "entries/pages/writing/_slug_/_page.svelte.js",
+    "name": "entries/pages/writing/_slug_/_page.svelte",
+    "src": "src/routes/writing/[slug]/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_server2.js",
+      "_Seo.js",
+      "_CopyLink.js",
+      "_state.js",
+      "_reveal.js"
+    ],
+    "css": [
+      "_app/immutable/assets/_page.DTonF7AJ.css"
+    ]
+  }
+}

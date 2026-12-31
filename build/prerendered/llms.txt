@@ -1,0 +1,31 @@
+# Alexander Heffernan
+
+> Alex Heffernan is an AI software engineer in Wellington, New Zealand. He works on Autohive's AI agent platform and builds open-source developer tools, apps and games.
+
+I’m a software engineer at Autohive. I’m fascinated by what small teams can already achieve with AI, and I want to build the tools that let us aim even higher.
+
+Location: Wellington, New Zealand. Email: heffernan.alexander@icloud.com. GitHub: https://github.com/AlexanderHeffernan. X: https://x.com/AlexH2035. LinkedIn: https://www.linkedin.com/in/alexander-heffernan. Résumé: https://alexheffernan.dev/resume.pdf
+
+## Experience
+- Autohive: AI Software Engineer (2026-11–now), AI Agent Developer (2025-11–2026-02). Autohive helps businesses build AI agents and put them to work. I'm back for my second summer. Last time I started out building agents, then moved into working on the platform itself, and that's what I'm doing now.
+- HomeStagedIT: Software Engineer (contract) (2024-03–now). Home staging companies furnish houses before they're sold, and HomeStagedIT is the software they use to run it all. I started on their web platform in 2024. For my honours project I built the API behind their new mobile app, and now I help look after the app too.
+- External Reporting Board (XRB): Website Administrator / Office Assistant (2020-12–2024-03). The XRB sets New Zealand's accounting and auditing standards. It was my first job, at 15, and where I learned to work with people who aren't technical.
+
+## Education
+- Victoria University of Wellington: Bachelor of Engineering with Honours in Software Engineering (First Class Honours), 2023–2026. Specialised in Artificial Intelligence. Dean's List in 2023 and 2024.
+- St Patrick's College Silverstream: NCEA Level 3 with Excellence (Dux, first in school), 2018–2022. Digital technology, maths, English, economics, history and accounting.
+
+## Projects
+- [LastPeek](https://alexheffernan.dev/projects/lastpeek): Write a post for X or LinkedIn, send friends one link, and get their feedback before it goes out. They don't need an account.
+- [Stoke](https://alexheffernan.dev/projects/stoke): A small Mac and Windows app that shows your GitHub activity for the day, keeps your streak going, and lets you see how your friends are doing.
+- [The Last Light](https://alexheffernan.dev/projects/the-last-light): A zombie survival game you can play in your browser, on your own or with a friend. Hold your outpost through the night and see how long you last.
+- [HomeStagedIT API](https://alexheffernan.dev/projects/homestagedit-api): The API that connects HomeStagedIT's mobile app to the data its customers already had. I built it for my honours project, and it now handles about 124k requests a month.
+- [HomeStagedIT Mobile](https://alexheffernan.dev/projects/homestagedit-mobile): The iOS and Android app home staging teams use to plan jobs and keep track of their furniture. I built the API behind it, and now I help look after the app too.
+- [Rashun](https://alexheffernan.dev/projects/rashun): AI coding tools cut you off when you hit your limit. Rashun shows how much you have left on each one from your Mac's menu bar, and warns you before you run out.
+
+## Writing
+- [Why Better AI Development Might Mean More Iteration, Not Less](https://alexheffernan.dev/writing/better-ai-development-through-iteration): One-shotting entire features with AI is an appealing goal. But while building an automated email system with Amp, I found that shorter collaborative cycles surfaced better product decisions, enabled earlier course correction, and kept engineering judgement where it added the most value.
+- [Taking Rashun Cross-Platform: CLI on macOS, Linux, and Windows](https://alexheffernan.dev/writing/taking-rashun-cross-platform): Rashun started as a macOS-only menu bar app. This week I refactored it into three modules, built a cross-platform CLI, and started thinking about what happens when AI agents can check their own quota.
+- [How I Use AI Every Day Without Spending a Dollar — And Built a Tool to Make It Work](https://alexheffernan.dev/writing/using-ai-every-day-without-spending-a-dollar): A practical breakdown of how I use Amp, Copilot, and Codex to access top-tier AI models every day without spending a dollar — and the menu bar app I built to make it all work.
+- [My Last Day at Autohive: What I Learned About Using AI Without Losing Yourself as a Developer](https://alexheffernan.dev/writing/using-ai-as-a-developer): After an impactful internship at Autohive shipping real AI features, I reflect on the biggest lesson: AI amplifies developers who stay in control and maintain deep context — but it can erode skills if treated as a replacement.
+- [The Art of Polish: How Dozens of Small Decisions Create a Great User Experience](https://alexheffernan.dev/writing/the-art-of-polish): There's a difference between "it works" and "it actually feels good to use." A reflection on refining Autohive's chat interface and what I learned about building polished software.

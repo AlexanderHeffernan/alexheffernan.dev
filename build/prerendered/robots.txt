@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /archive/2025/
+Disallow: /archive/2026/
+
+Sitemap: https://alexheffernan.dev/sitemap.xml
