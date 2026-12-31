@@ -1,17 +1,29 @@
 # alexheffernan.dev
 
-Alex Heffernan's personal site. SvelteKit (Svelte 5), adapter-node, content in plain files, no CMS.
+My personal site: what I've built, where I've worked and what I've written. It lives at [alexheffernan.dev](https://alexheffernan.dev).
 
-- **Hero and footer scenes** are hand-built SVG (`src/lib/Harbour.svelte`, `Bay.svelte`, `Desk.svelte`). Clicking the sun or moon swaps day and night across the whole site.
-- **Projects** live in `content/projects/`. Each has a card loop in `static/projects/motion/` and a project page with films and screenshots.
-- **Writing** lives in `content/writing/`. Experience and education live in `content/profile.yaml`.
+![The home page, with a cable car climbing above Wellington Harbour at sunset](.github/home.webp)
 
-To update it, open an Amp thread on this repo and ask ("add my new project", "I shipped X", "draft a post about Y"). `AGENTS.md` explains the content model, the voice rules and the checks. `deploy/README.md` explains hosting.
+I wanted it to feel like Wellington, so the home page opens on the harbour from the top of the cable car. It follows the time of day here, and clicking the sun or moon switches the whole site between day and night.
+
+## How it works
+
+- **SvelteKit 3, Svelte 5 and TypeScript**, with few other dependencies.
+- **The scenes are hand-built SVG and CSS.** [`Harbour.svelte`](src/lib/Harbour.svelte) is a good place to start.
+- **There's no database or CMS.** Projects and posts are Markdown files in [`content/`](content), and my experience and education are in [`profile.yaml`](content/profile.yaml).
+- **Project pages, posts, social cards and feeds are built ahead of time.** The GitHub activity on the home page is live.
+- **Older versions of the site** are kept as static snapshots in [`static/archive/`](static/archive), linked from the footer.
+- **It runs on a Raspberry Pi at home.** GitHub Actions checks every push, and the Pi publishes the ones that pass. See [`deploy/`](deploy).
+
+I build and update it with [Amp](https://ampcode.com). [`AGENTS.md`](AGENTS.md) is the guide its agents follow, including how I like things written.
+
+## Run it
+
+You'll need Node 22.12 or newer.
 
 ```sh
 npm install
-npm run dev      # or: amp orb services ensure
-npm run check && npm run build
+npm run dev
 ```
 
-Previous versions of the site are under "Past versions" in the footer, served from `static/archive/`.
+`npm run check` checks the types, and `npm run build` makes the production build.

@@ -74,9 +74,10 @@ Source: his X/LinkedIn history in LastPeek (`lastpeek` MCP: `list_drafts`) and h
 - Use his Amp threads and posts to understand a project, then write from that understanding. Don't retell what's in them: a detail from a thread only goes in if a first-time reader would care.
 - Technical depth is welcome when it starts from a problem the reader can picture. Skip lists of internals, tool names and counts.
 - Small edits to his own words, not rewrites. If he gave rough notes, tighten them, don't replace them.
-- **Never**: hype words (game-changer, revolutionary, unleash, supercharge), "procurement", "putting tokens to use", "it's not X, it's Y" constructions, em dashes in headlines, emoji in UI, hashtags, sales pitches for Autohive or Amp.
-- Don't name teammates, customers, internal codenames, PR numbers or internal metrics unless Alex says so. Autohive's internal usage data is private.
-- He likes Amp a lot but this site is about *his* work. Don't parrot Amp's own lines ("company of the future", "features are meaningless"). Show it through what he ships.
+- **Never**: hype words (game-changer, revolutionary, unleash, supercharge), "it's not X, it's Y" constructions, em dashes in headlines, emoji in UI, hashtags, sales pitches.
+- Don't name teammates, customers, internal codenames, PR numbers or internal metrics unless Alex says so.
+- This repo is public. Keep private details out of copy, screenshots, image metadata and commit messages.
+- This site is about *his* work. Don't repeat the slogans of the tools he uses.
 - No emoji.
 - Don't lead with commit counts, streaks or contribution stats. They aren't what this site is about.
 
@@ -119,4 +120,4 @@ Then look at the changed page in a browser (dev server: `amp orb services ensure
 
 ## Deploy
 
-See `deploy/README.md`. Pushing to `main` publishes within about a minute.
+See `deploy/README.md`. A push to `main` goes live a few minutes after its GitHub check passes.
